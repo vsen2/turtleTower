@@ -6,9 +6,14 @@ extends Sprite2D
 
 @export var spot_id: String = ""
 @export var unlocked: bool = false
-@export var hasWorker: bool = false
+@export var hasWorker: bool = false:
+	set(value):
+		hasWorker = value
+		if is_node_ready():
+			updateUiState()  # show/hide the + button whenever a worker comes or goes
 	
-var unlock_button: TextureButton
+var unlockButton: TextureButton
+var addButton: TextureButton
 var unlockCost
 var unlockCostLabel: Label
 	
@@ -21,34 +26,55 @@ func _ready() -> void:
 	print("unlock cost multi" + str(unlockCostMultiplier))
 
 func createUnlockButton() -> void:
-	unlock_button = TextureButton.new()
-	unlock_button.texture_normal = BUTTON_NORMAL_TEXTURE
-	unlock_button.texture_hover = BUTTON_HOVER_TEXTURE
-	unlock_button.z_index = 19
-	unlock_button.top_level = true
-	unlock_button.ignore_texture_size = true
-	unlock_button.stretch_mode = TextureButton.STRETCH_SCALE
-	unlock_button.custom_minimum_size = Vector2(100, 100)
-	unlock_button.size = Vector2(100, 100)
-	add_child(unlock_button)
-	unlock_button.global_position = (global_position + buttonOffset)
+	unlockButton = TextureButton.new()
+	unlockButton.texture_normal = BUTTON_NORMAL_TEXTURE
+	unlockButton.texture_hover = BUTTON_HOVER_TEXTURE
+	unlockButton.z_index = 19
+	unlockButton.top_level = true
+	unlockButton.ignore_texture_size = true
+	unlockButton.stretch_mode = TextureButton.STRETCH_SCALE
+	unlockButton.custom_minimum_size = Vector2(100, 100)
+	unlockButton.size = Vector2(100, 100)
+	add_child(unlockButton)
+	unlockButton.global_position = (global_position + buttonOffset)
 	#print("globalpos" + str(global_position) + " " + str(buttonOffset))
 	
-	unlock_button.pressed.connect(onSpotPlusPressed)
+	unlockButton.pressed.connect(onSpotPlusPressed)
+	
+func createAddButton() -> void:
+	addButton = TextureButton.new()
+	addButton.texture_normal = BUTTON_NORMAL_TEXTURE
+	addButton.texture_hover = BUTTON_HOVER_TEXTURE
+	addButton.z_index = 19
+	addButton.top_level = true
+	addButton.ignore_texture_size = true
+	addButton.stretch_mode = TextureButton.STRETCH_SCALE
+	addButton.custom_minimum_size = Vector2(60, 60)
+	addButton.size = Vector2(60, 60)
+	add_child(addButton)
+	addButton.global_position = (global_position + buttonOffset + Vector2(30,30))
+	
+	addButton.pressed.connect(onSpotPlusPressed)
 	
 func onSpotPlusPressed() -> void:
-	if is_instance_valid(unlock_button) and GameManager.spendCoins(unlockCost):
-		unlock_button.queue_free()
-		unlock_button = null
+	var main: Node = get_tree().current_scene
+	if is_instance_valid(unlockButton) and GameManager.spendCoins(unlockCost):
+		unlockButton.queue_free()
+		unlockButton = null
 		unlockCostLabel.queue_free()
 		unlockCostLabel = null
 		unlocked = true
 		modulate = Color.WHITE
 		refresh()
-		var main: Node = get_tree().current_scene
+		updateUiState()  # swap the unlock button for the add-worker button
 		# Save right away so the unlock isn't lost if no turtle gets assigned
 		if main and main.has_method("saveGame"):
 			main.saveGame()
+		if main and main.has_method("beginSpotAssignment"):
+			main.beginSpotAssignment(self)
+	elif is_instance_valid(addButton):
+		# Keep the button until a turtle is actually assigned;
+		# the hasWorker setter removes it then.
 		if main and main.has_method("beginSpotAssignment"):
 			main.beginSpotAssignment(self)
 
@@ -59,14 +85,20 @@ func refresh() -> void:
 func updateUiState() -> void:
 	if unlocked:
 		modulate = Color.WHITE
-		if is_instance_valid(unlock_button):
-			unlock_button.queue_free()
-			unlock_button = null
+		if is_instance_valid(unlockButton):
+			unlockButton.queue_free()
+			unlockButton = null
 		if is_instance_valid(unlockCostLabel):
 			unlockCostLabel.queue_free()
 			unlockCostLabel = null
+		if hasWorker:
+			if is_instance_valid(addButton):
+				addButton.queue_free()
+				addButton = null
+		elif not is_instance_valid(addButton):
+			createAddButton()
 	else:
-		if not is_instance_valid(unlock_button):
+		if not is_instance_valid(unlockButton):
 			createUnlockButton()
 		if not is_instance_valid(unlockCostLabel):
 			createUnlockCostLabel()
@@ -82,7 +114,7 @@ func createUnlockCostLabel() -> void:
 	unlockCostLabel.add_theme_color_override("font_color", Color(0.0, 0.0, 0.0, 1.0)) # color
 	unlockCostLabel.add_theme_font_size_override("font_size", 25)
 
-	unlock_button.add_child(unlockCostLabel)
+	unlockButton.add_child(unlockCostLabel)
 	
 func getSpotSaveData() -> Dictionary:
 	return {"spot_id": spot_id, "unlocked": unlocked, "has_worker": hasWorker}

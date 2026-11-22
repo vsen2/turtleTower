@@ -47,6 +47,8 @@ var upgrade5Cost = 100
 func _ready() -> void:
 	super()
 	updateLabels()
+	floorType = "workFloor"
+	turtleType = "basic"
 	water.play("default")
 	server.play("default")
 	addEel(randomPointIn(getPenBounds()))
@@ -67,7 +69,7 @@ func updateLabels() -> void:
 	power.value = upgrade1Multiplier*10  
 	codeCooldown = 10 / ((upgrade1Multiplier + upgrade3Multiplier)/2)
 	amountEarned = 2 * upgrade4Multiplier * (upgrade5Multiplier+1)
-	codeCooldownLabel.text = "coding cooldown: %.2fx" % codeCooldown
+	codeCooldownLabel.text = "coding cooldown: %.2fs" % codeCooldown
 	
 
 func onUpgradesOfficePressed() -> void:

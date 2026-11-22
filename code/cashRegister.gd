@@ -44,7 +44,8 @@ func _process(_delta: float) -> void:
 	timer_label.add_theme_font_size_override("font_size", 25)
 	timer_label.global_position = global_position + Vector2(230, -166)
 	if customer_timer.is_stopped() and hasWorker:
-		customer_timer.start()
+		# First wait is random so registers don't all send customers at once.
+		customer_timer.start(customer_timer.wait_time * randf_range(0.3, 1.0))
 
 func spawnCustomerTurtle() -> void:
 	if not customer_turtle_scene:

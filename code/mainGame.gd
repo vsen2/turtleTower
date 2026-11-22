@@ -14,7 +14,7 @@ const SAVE_PATH: String = "user://savegame.json"
 @onready var floorSlider: VSlider = $CanvasLayer/floorSlider
 @onready var floorLabel: Label = $CanvasLayer/floorLabel
 
-var floorLimits = Vector2(4,-4)
+var floorLimits = Vector2(5,-3)
 var floorLevel: int = 0
 
 # menu for changing turtles
@@ -184,7 +184,6 @@ func getSpotIndex(spot: Node) -> int:
 		return -1
 	return floor_node.getSpots().find(spot)
 
-
 func beginSpotAssignment(spot: Node) -> void:
 	pending_spot = spot
 	showTurtleUi()
@@ -224,10 +223,20 @@ func onTurtleMenuChosen(id: int) -> void:
 		TurtleAction.JOB:
 			showFloorChooser.call_deferred(turtle)
 		TurtleAction.PEN:
-			#turtle.returnToPen(getPenBounds())
+			sendTurtleToPen(turtle)
 			saveGame()
 		TurtleAction.HAT:
 			showHatMenu.call_deferred(turtle)
+
+## Turtles are children of the pen they were bought in, so that's their home.
+func sendTurtleToPen(turtle: Node) -> void:
+	var pen: Node = getFloorOf(turtle)
+	if pen == null or not pen.has_method("getPenBounds"):
+		print("sendTurtleToPen: couldn't find the turtle's pen")
+		return
+	var penBounds: Rect2 = pen.getPenBounds()
+	turtle.returnToPen(penBounds)
+	turtle.global_position = pen.randomPointIn(penBounds)
 
 func showHatMenu(turtle: Node) -> void:
 	if hat_menu == null:

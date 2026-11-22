@@ -6,18 +6,23 @@ extends "res://code/workstation.gd"
 @onready var rock: AnimatedSprite2D = $rock
 
 var hasCart: bool = false
+var cartDelay: float = randf_range(0.0, 1.5)  # random pause before the next cart, so tracks don't sync up
 
 func _ready() -> void:
 	super()
 	add_to_group("job_spots")
 	z_index = 10
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	pickaxe.speed_scale = get_parent().feedWorkersMultiplier
 	if hasWorker:
 		pickaxe.visible = true
-		pickaxe.play("DEFAULT")
-		rock.play("mining")
+		if not pickaxe.is_playing():
+			pickaxe.play("DEFAULT")
+			rock.play("mining")
+			# Start partway through the animation so pickaxes swing at different times.
+			randomizeFrame(pickaxe)
+			randomizeFrame(rock)
 	else:
 		pickaxe.pause()
 		pickaxe.visible = false
@@ -25,8 +30,16 @@ func _process(_delta: float) -> void:
 	if not hasWorker:
 		return
 	if hasCart:
+		cartDelay = randf_range(0.0, 1.5)
 		return
-	spawnNewCart()
+	cartDelay -= delta
+	if cartDelay <= 0.0:
+		spawnNewCart()
+
+func randomizeFrame(anim: AnimatedSprite2D) -> void:
+	var count: int = anim.sprite_frames.get_frame_count(anim.animation)
+	if count > 1:
+		anim.set_frame_and_progress(randi_range(0, count - 1), randf())
 			
 func spawnNewCart() -> void:
 	if not cart:

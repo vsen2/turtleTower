@@ -23,6 +23,7 @@ var hats = GameManager.hats
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
+	floorType = "pen"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_to_group("turtlePens")
 	addTurtle.pressed.connect(onAddTurtlePressed)

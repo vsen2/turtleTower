@@ -34,6 +34,8 @@ var extraCartCost = 100
 	
 func _ready() -> void:
 	super()
+	floorType = "workFloor"
+	turtleType = "basic"
 	updateLabels()
 
 func updateLabels() -> void:

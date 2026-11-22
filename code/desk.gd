@@ -47,7 +47,9 @@ func _process(_delta: float) -> void:
 	if (unlocked and hasWorker):
 		customer_timer.wait_time = get_parent().codeCooldown
 		if customer_timer.is_stopped() and hasWorker:
-			customer_timer.start()
+			# First wait is random so desks don't all pay out at the same moment.
+			# After that, the timer repeats using wait_time as normal.
+			customer_timer.start(customer_timer.wait_time * randf_range(0.3, 1.0))
 	
 func spawnCode() -> void:
 	spawnCodeLabel("code code code! +$", Color(0.0, 0.439, 0.0, 1.0), -120)

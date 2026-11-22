@@ -37,8 +37,9 @@ var upgrade5Cost = 100
 
 func _ready() -> void:
 	super()
+	floorType = "workFloor"
+	turtleType = "sea"
 	updateLabels()
-
 
 func updateLabels() -> void:
 	upgrade1CostLabel.text = "Cost: $%d" % upgrade1Cost

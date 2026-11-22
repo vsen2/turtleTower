@@ -59,7 +59,7 @@ var owned_hats: Array[int] = []
 	preload("res://assets/hatCentered-Christmas.png"),
 	preload("res://assets/hatCentered-MagicChristmas.png"),
 	preload("res://assets/hatCentered-SandBucket.png"),
-	preload("res://assets/hatCentered-jackOLantern.png"),
+	preload("res://assets/hatCentered-JackOLantern.png"),
 	preload("res://assets/hatCentered-Halo.png"),
 	preload("res://assets/hatCentered-Dino.png"),
 	preload("res://assets/hatCentered-IceCream.png"),

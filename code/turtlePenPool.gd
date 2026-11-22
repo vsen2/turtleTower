@@ -13,7 +13,7 @@ var directions: Array[int] = []
 
 func _ready() -> void:
 	super()
-
+	turtleType = "sea"
 	kelp1.play("default")
 	kelp2.play("default")
 	kelp3.play("default")

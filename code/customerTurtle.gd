@@ -24,7 +24,7 @@ func _ready() -> void:
 	
 	for i in range(appleMultiplier):
 		var newApple := Sprite2D.new()
-		newApple.texture = load("res://assets/apple.png")
+		newApple.texture = load("res://assets/store-apple.png")
 		newApple.position = Vector2(45*(i+1), -58)
 		newApple.z_index = 10
 		newApple.scale = Vector2(0.15, 0.15)

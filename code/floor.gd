@@ -1,19 +1,11 @@
 extends Control
 
-# Base class for a tower "floor" (the mine, the store, a pen level, ...).
-#
-# A floor owns a set of *job spots* -- registers, train tracks, etc. -- that
-# turtles can be assigned to, plus its own upgrade stats. Each floor saves and
-# loads itself as one self-contained unit, so a floor can later become its own
-# .tscn scene without changing the save format: on instantiation it just calls
-# loadSaveData() with its slice of the save file.
-	
-## Stable id used as this floor's key in the save file. Defaults to the node
-## name (snake_cased) if left blank, so it still works out of the box.
+# base for different floors
 @export var floor_id: String = ""
 @export var worker_offset: Vector2 = Vector2(-200, -60)
 @export var worker_flip: bool = false
-
+@export var floorType: String = ""
+@export var turtleType: String = ""
 @export var buttonOffset: Vector2
 
 ##TEMPORARY
