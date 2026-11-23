@@ -16,6 +16,8 @@ var assigned_floor_id: String = ""
 var assigned_spot_index: int = -1
 var hat_from_inventory: bool = false
 var home_pen_id: String = ""
+var normalScale: Vector2 = Vector2.ONE   # the turtle's size before any job changed it
+var _normalScaleSaved: bool = false
 
 var hats = GameManager.hats
 
@@ -35,13 +37,32 @@ func sendToStation(target_pos: Vector2, floor_id: String, spot_index: int, spot_
 	setFacing(flip)
 	sprite.stop()
 	assigned_station = spot_node
+	if spot_node != null and "worker" in spot_node:
+		spot_node.worker = self  # so the station can move its worker around
 	assigned_floor_id = floor_id
 	assigned_spot_index = spot_index
 	is_assigned_to_store = true
+	rememberNormalScale()
+	scale = normalScale * getWorkerScaleFor(spot_node)
 	current_job = "%s #%d" % [floor_id.capitalize(), spot_index + 1]
 	global_position = target_pos
 	if status_label:
 		status_label.text = current_job
+
+## Saves the turtle's real size the first time it's needed.
+func rememberNormalScale() -> void:
+	if not _normalScaleSaved:
+		normalScale = scale
+		_normalScaleSaved = true
+
+## The workerScale of the floor this spot is on (1.0 if none).
+func getWorkerScaleFor(spot: Node) -> float:
+	var n: Node = spot
+	while n != null:
+		if n.is_in_group("floors") and "workerScale" in n:
+			return n.workerScale
+		n = n.get_parent()
+	return 1.0
 
 func returnToPen(new_bounds: Rect2) -> void:
 	if is_instance_valid(assigned_station):
@@ -51,6 +72,8 @@ func returnToPen(new_bounds: Rect2) -> void:
 	assigned_floor_id = ""
 	assigned_spot_index = -1
 	is_assigned_to_store = false
+	rememberNormalScale()
+	scale = normalScale  # back to normal size
 	bounds = new_bounds
 	sprite.play("default")
 	pickRandomDirection()

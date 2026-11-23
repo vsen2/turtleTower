@@ -9,9 +9,15 @@ extends Sprite2D
 @export var hasWorker: bool = false:
 	set(value):
 		hasWorker = value
+		if not value:
+			worker = null
 		if is_node_ready():
 			updateUiState()  # show/hide the + button whenever a worker comes or goes
 	
+## The turtle working here right now (null if nobody).
+## Move it around from a station script, e.g. worker.global_position.x -= 2
+var worker: Node2D = null
+
 var unlockButton: TextureButton
 var addButton: TextureButton
 var unlockCost
@@ -70,13 +76,13 @@ func onSpotPlusPressed() -> void:
 		# Save right away so the unlock isn't lost if no turtle gets assigned
 		if main and main.has_method("saveGame"):
 			main.saveGame()
-		if main and main.has_method("beginSpotAssignment"):
-			main.beginSpotAssignment(self)
+		if main and main.get("turtleMenus"):
+			main.turtleMenus.beginSpotAssignment(self)
 	elif is_instance_valid(addButton):
 		# Keep the button until a turtle is actually assigned;
 		# the hasWorker setter removes it then.
-		if main and main.has_method("beginSpotAssignment"):
-			main.beginSpotAssignment(self)
+		if main and main.get("turtleMenus"):
+			main.turtleMenus.beginSpotAssignment(self)
 
 ## Override in spots that change how they look when unlocked (desks, trees).
 func refresh() -> void:

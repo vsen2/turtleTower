@@ -65,7 +65,7 @@ func addTurtleIconToGrid(turtle: Node, hatID: int) -> void:
 	status_label.add_theme_color_override("font_color", Color.BLACK)
 
 	turtle.status_label = status_label
-	button.pressed.connect(get_parent().onTurtleIconSelected.bind(turtle))
+	button.pressed.connect(get_parent().turtleMenus.onTurtleIconSelected.bind(turtle))
 
 	
 	item_container.add_child(button)
@@ -90,8 +90,8 @@ func instantiateTurtle(pos: Vector2, hat_id: int, assigned_floor: String, assign
 			var spots: Array = floor_node.getSpots()
 			if assigned_spot < spots.size():
 				var spot: Node = spots[assigned_spot]
-				var target: Vector2 = main.getWorkerPosition(spot)
-				new_turtle.sendToStation(target, assigned_floor, assigned_spot, spot, main.getWorkerFlip(spot))
+				var target: Vector2 = floor_node.getWorkerPosition(spot)
+				new_turtle.sendToStation(target, assigned_floor, assigned_spot, spot, floor_node.worker_flip)
 				spot.hasWorker = true
 	return new_turtle
 	

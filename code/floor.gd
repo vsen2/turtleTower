@@ -7,6 +7,9 @@ extends Control
 @export var floorType: String = ""
 @export var turtleType: String = ""
 @export var buttonOffset: Vector2
+## Size of turtles while they work on this floor (1 = normal). They go back to
+## normal size when they leave.
+@export var workerScale: float = 1.0
 
 ##TEMPORARY
 @export var floorDifficulty: int = 1 ## priceChanging 
@@ -47,6 +50,14 @@ func collectSpots(node: Node, out: Array[Node]) -> void:
 		if child.is_in_group("job_spots"):
 			out.append(child)
 		collectSpots(child, out)
+
+## Where a spot is in this floor's list (used for saving which turtle works where).
+func getSpotIndex(spot: Node) -> int:
+	return getSpots().find(spot)
+
+## Where a turtle stands when it works at this spot.
+func getWorkerPosition(spot: Node) -> Vector2:
+	return spot.global_position + worker_offset
 
 ## Unlocked spots that don't currently have a turtle working them.
 func getFreeSpots() -> Array[Node]:
