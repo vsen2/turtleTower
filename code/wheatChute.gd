@@ -51,6 +51,9 @@ func _ready() -> void:
 	super()
 	add_to_group("job_spots")
 	z_index = 10
+	# Wheat plants draw at 9 (10 - 1) and the scythe at 16 (10 + 6),
+	# so the worker goes in between: in front of the wheat, behind the scythe.
+	workerZIndex = z_index + 3
 	for wheat in wheatPlants:
 		_baseScales.append(wheat.scale)
 	_update_visible_plants()

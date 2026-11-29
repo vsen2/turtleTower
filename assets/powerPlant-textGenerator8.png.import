@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kxeyodrxuhsj"
-path="res://.godot/imported/beach-garbage.png-a0c92c2420b321a0559d62ca13cb48a4.ctex"
+uid="uid://cn2s6vpxal767"
+path="res://.godot/imported/powerPlant-textGenerator8.png-2dbd1cae5d339d7d66d7469ad4ce243b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/beach-garbage.png"
-dest_files=["res://.godot/imported/beach-garbage.png-a0c92c2420b321a0559d62ca13cb48a4.ctex"]
+source_file="res://assets/powerPlant-textGenerator8.png"
+dest_files=["res://.godot/imported/powerPlant-textGenerator8.png-2dbd1cae5d339d7d66d7469ad4ce243b.ctex"]
 
 [params]
 

@@ -5,6 +5,21 @@ signal hats_changed
 var turtle_coins: int = 100000
 var hat_coins: int = 0
 var owned_hats: Array[int] = []
+## How many special (magic) hats you've ever got. Goes up in addHat().
+var special_hats: int = 0
+## Hat numbers that count as special: 17 = Magic Christmas, 29 = Magic Steampunk.
+const SPECIAL_HAT_IDS: Array[int] = [17, 29]
+
+func coinCount(amount: int) -> String:
+	var num = ""
+	var multi = ""
+	if (amount > 1000000000):
+		return "%.2fb" % (amount / 1000000000.0)
+	elif (amount > 1000000):
+		return "%.2fm" % (amount / 1000000.0)
+	elif(amount > 1000):
+		return "%.2fk" % (amount / 1000.0)
+	else: return str(amount)
 
 @export var hats: Array[Texture2D] = [
 	preload("res://assets/hat-Chef.png"),
@@ -38,7 +53,6 @@ var owned_hats: Array[int] = []
 	preload("res://assets/hat-Steampunk.png"),
 	preload("res://assets/hat-MagicSteampunk.png")]
 	
-	
 @export var hatsCentered: Array[Texture2D] = [
 	preload("res://assets/hatCentered-Chef.png"),
 	preload("res://assets/hatCentered-Dunce.png"),
@@ -70,10 +84,11 @@ var owned_hats: Array[int] = []
 	preload("res://assets/hatCentered-Skull.png"),
 	preload("res://assets/hatCentered-Steampunk.png"),
 	preload("res://assets/hatCentered-MagicSteampunk.png")]
+	
 @export var hatNames: Array[String] = [
 	"Chef Hat","Dunce Hat","Nest Hat","Fishbowl Hat","Fishing Rod Hat","Joyful Hat","Eyes Hat","King Crown","Leaf Hat","Plunger Hat",
 	"Queen Crown","Sombrero Hat","Top Hat","Traffic Cone Hat","Cowboy Hat","Beard Hat","Christmas Tree Hat","Special Christmas Hat",
-	"Sand Bucket Hat","Jack O Lantern","Halo","Dino", "Ice Cream", "Beanie", "Banana", "Bat", "Drink Hat", "Steampunk", "Steampunk rare"
+	"Sand Bucket Hat","Jack O Lantern","Halo","Dino Hat", "Ice Cream Hat", "Beanie", "Banana Hat", "Bat Hat", "Drink Hat", "Skull", "Steampunk Hat", "Special Steampunk Hat"
 	]
 		
 @export var numHats = hats.size()
@@ -84,6 +99,9 @@ func addCoins(amount: int) -> void:
 	turtle_coins += amount
 	coins_changed.emit(turtle_coins)
 
+func getGlobalMultiplier() -> float:
+	return special_hats*0.10 + 1
+	
 func spendCoins(amount: int) -> bool:
 	if turtle_coins >= amount:
 		turtle_coins -= amount
@@ -102,6 +120,7 @@ func spendHatCoins(amount: int) -> bool:
 
 func addHat(hat_id: int) -> void:
 	owned_hats.append(hat_id)
+	recountSpecialHats()
 	hats_changed.emit()
 
 func setOwnedHats(list: Array) -> void:
@@ -109,6 +128,24 @@ func setOwnedHats(list: Array) -> void:
 	for h in list:
 		owned_hats.append(int(h))  # JSON loads numbers as floats
 	hats_changed.emit()
+
+func isSpecialHat(hat_id: int) -> bool:
+	if hat_id < 0 or hat_id >= hats.size():
+		return false
+	return "Magic" in hats[hat_id].resource_path
+
+## Counts every magic hat: the ones in your hat inventory
+## plus the ones turtles are wearing in every pen.
+func recountSpecialHats() -> void:
+	var count: int = 0
+	for hat_id in owned_hats:
+		if isSpecialHat(hat_id):
+			count += 1
+	for pen in get_tree().get_nodes_in_group("turtlePens"):
+		for turtle in pen.getPenTurtles():
+			if "random_hat" in turtle and isSpecialHat(turtle.random_hat):
+				count += 1
+	special_hats = count
 	
 func removeHat(hat_id: int) -> bool:
 	var idx: int = owned_hats.find(hat_id)

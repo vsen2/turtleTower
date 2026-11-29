@@ -11,6 +11,7 @@ var drag_offset: Vector2 = Vector2.ZERO
 var current_job: String = "Idle"
 var assigned_station: Node2D = null
 var status_label: Label = null
+var icon_hat: TextureRect = null  # the hat on this turtle's icon in the turtle menu
 var random_hat: int = -1
 var assigned_floor_id: String = ""
 var assigned_spot_index: int = -1
@@ -44,6 +45,13 @@ func sendToStation(target_pos: Vector2, floor_id: String, spot_index: int, spot_
 	is_assigned_to_store = true
 	rememberNormalScale()
 	scale = normalScale * getWorkerScaleFor(spot_node)
+	# Some stations put their worker on a special screen layer.
+	if spot_node != null and "workerZIndex" in spot_node and spot_node.workerZIndex >= 0:
+		z_as_relative = false
+		z_index = spot_node.workerZIndex
+	else:
+		z_as_relative = true
+		z_index = 5
 	current_job = "%s #%d" % [floor_id.capitalize(), spot_index + 1]
 	global_position = target_pos
 	if status_label:
@@ -74,6 +82,8 @@ func returnToPen(new_bounds: Rect2) -> void:
 	is_assigned_to_store = false
 	rememberNormalScale()
 	scale = normalScale  # back to normal size
+	z_as_relative = true
+	z_index = 5  # back to its normal layer
 	bounds = new_bounds
 	sprite.play("default")
 	pickRandomDirection()
@@ -87,6 +97,10 @@ func setHat(hat_id: int, from_inventory: bool) -> void:
 	hat_from_inventory = from_inventory
 	turtleHat.texture = hats[hat_id]
 	turtleHat.visible = true
+	if icon_hat:
+		icon_hat.texture = hats[hat_id]
+		icon_hat.visible = true
+	GameManager.recountSpecialHats()  # hat changed, so recount the magic ones
 
 # Override these in each turtle type.
 func setFacing(_flip: bool) -> void:

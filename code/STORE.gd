@@ -2,35 +2,35 @@ extends "res://code/floor.gd"
 
 @onready var storeUI: Control = $StoreUI
 
-@onready var fasterCustomers: TextureButton = $StoreUI/fasterCustomers
-@onready var feedWorkers: TextureButton = $StoreUI/feedWorkers
-@onready var betterApples: TextureButton = $StoreUI/betterApples
-@onready var timer: TextureButton = $StoreUI/timer
-@onready var extraApples: TextureButton = $StoreUI/extraApples
+@onready var upgrade1: TextureButton = $StoreUI/upgrade1 # FASTER CUSTOMERS
+@onready var upgrade2: TextureButton = $StoreUI/upgrade2 # FEED WORKERS
+@onready var upgrade3: TextureButton = $StoreUI/upgrade3 # BETTER APPLES
+@onready var upgrade4: TextureButton = $StoreUI/upgrade4 # TIMER
+@onready var upgrade5: TextureButton = $StoreUI/upgrade5 # EXTRA APPLES
 
-@onready var customerSpeedCostLabel: Label = $StoreUI/customerSpeedCost
-@onready var feedWorkersCostLabel: Label = $StoreUI/feedWorkersCost
-@onready var betterFruitCostLabel: Label = $StoreUI/betterFruitCost
-@onready var timerCostLabel: Label = $StoreUI/timerCost
-@onready var extraAppleCostLabel: Label = $StoreUI/extraAppleCost
+@onready var upgrade1CostLabel: Label = $StoreUI/upgrade1Cost
+@onready var upgrade2CostLabel: Label = $StoreUI/upgrade2Cost
+@onready var upgrade3CostLabel: Label = $StoreUI/upgrade3Cost
+@onready var upgrade4CostLabel: Label = $StoreUI/upgrade4Cost
+@onready var upgrade5CostLabel: Label = $StoreUI/upgrade5Cost
 
-@onready var customerSpeedValueLabel: Label = $StoreUI/customerSpeedValue
-@onready var feedWorkersValueLabel: Label = $StoreUI/feedWorkersValue
-@onready var betterFruitValueLabel: Label = $StoreUI/betterFruitValue
-@onready var timerValueLabel: Label = $StoreUI/timerValue
-@onready var extraAppleValueLabel: Label = $StoreUI/extraAppleValue
+@onready var upgrade1ValueLabel: Label = $StoreUI/upgrade1Value
+@onready var upgrade2ValueLabel: Label = $StoreUI/upgrade2Value
+@onready var upgrade3ValueLabel: Label = $StoreUI/upgrade3Value
+@onready var upgrade4ValueLabel: Label = $StoreUI/upgrade4Value
+@onready var upgrade5ValueLabel: Label = $StoreUI/upgrade5Value
 
-var customerSpeedCost = 5
-var feedWorkersCost = 5
-var betterFruitCost = 5
-var timerCost = 5
-var extraAppleCost = 100
+var upgrade1Cost = 5
+var upgrade2Cost = 5
+var upgrade3Cost = 5
+var upgrade4Cost = 5
+var upgrade5Cost = 100
 
-@export var customerSpeedMultiplier = 1.0
-@export var feedWorkersMultiplier = 1.0
-@export var betterFruitMultiplier = 1.0
-@export var timerMultiplier = 1.0
-@export var appleMultiplier = 1
+@export var upgrade1Multiplier: float = 1.0 # customer walking speed
+@export var upgrade2Multiplier: float = 1.0 # how fast customers eat
+@export var upgrade3Multiplier: float = 1.0 # coins per apple
+@export var upgrade4Multiplier: float = 1.0 # timer
+@export var upgrade5Multiplier: int = 1     # apples per customer
 
 func _ready() -> void:
 	super()
@@ -39,78 +39,82 @@ func _ready() -> void:
 	updateLabels()
 
 func updateLabels() -> void:
-	customerSpeedCostLabel.text = "Cost: $%d" % customerSpeedCost
-	customerSpeedValueLabel.text = "current multiplier: %.2fx" % customerSpeedMultiplier
-	feedWorkersCostLabel.text = "Cost: $%d" % feedWorkersCost
-	feedWorkersValueLabel.text = "current multiplier: %.2fx" % feedWorkersMultiplier
-	betterFruitCostLabel.text = "Cost: $%d" % betterFruitCost
-	betterFruitValueLabel.text = "current multiplier: %.2fx" % betterFruitMultiplier
-	timerCostLabel.text = "Cost: $%d" % timerCost
-	timerValueLabel.text = "current multiplier: %.2fx" % timerMultiplier
-	extraAppleCostLabel.text = "Cost: $%d" % extraAppleCost
-	extraAppleValueLabel.text = "current multiplier: %dx" % appleMultiplier
+	upgrade1CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade1Cost)
+	upgrade2CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade2Cost)
+	upgrade3CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade3Cost)
+	upgrade4CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade4Cost)
+	upgrade5CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade5Cost)
+	upgrade1ValueLabel.text = "current multiplier: %.2fx" % upgrade1Multiplier
+	upgrade2ValueLabel.text = "current multiplier: %.2fx" % upgrade2Multiplier
+	upgrade3ValueLabel.text = "current multiplier: %.2fx" % upgrade3Multiplier
+	upgrade4ValueLabel.text = "current multiplier: %.2fx" % upgrade4Multiplier
+	upgrade5ValueLabel.text = "current multiplier: %dx" % upgrade5Multiplier
 
 func onUpgradesStorePressed() -> void:
 	storeUI.visible = not storeUI.visible
 
-func onFasterCustomersPressed() -> void:
-	if GameManager.spendCoins(customerSpeedCost):
-		customerSpeedCost = customerSpeedCost * 2
-		customerSpeedMultiplier += 0.25
+func onUpgrade1Pressed() -> void:
+	if GameManager.spendCoins(upgrade1Cost):
+		upgrade1Cost = upgrade1Cost * 2
+		upgrade1Multiplier += 0.25
 		updateLabels()
 		requestSave()
 
-func onFeedWorkersPressed() -> void:
-	if GameManager.spendCoins(feedWorkersCost):
-		feedWorkersCost = feedWorkersCost * 2
-		feedWorkersMultiplier += 0.25
+func onUpgrade2Pressed() -> void:
+	if GameManager.spendCoins(upgrade2Cost):
+		upgrade2Cost = upgrade2Cost * 2
+		upgrade2Multiplier += 0.25
 		updateLabels()
 		requestSave()
 
-func onBetterApplesPressed() -> void:
-	if GameManager.spendCoins(betterFruitCost):
-		betterFruitCost = betterFruitCost * 2
-		betterFruitMultiplier += 0.25
+func onUpgrade3Pressed() -> void:
+	if GameManager.spendCoins(upgrade3Cost):
+		upgrade3Cost = upgrade3Cost * 2
+		upgrade3Multiplier += 0.25
 		updateLabels()
 		requestSave()
 
-func onTimerPressed() -> void:
-	if GameManager.spendCoins(timerCost):
-		timerCost = timerCost * 2
-		timerMultiplier += 0.25
+func onUpgrade4Pressed() -> void:
+	if GameManager.spendCoins(upgrade4Cost):
+		upgrade4Cost = upgrade4Cost * 2
+		upgrade4Multiplier += 0.25
 		updateLabels()
 		requestSave()
 
-func onExtraApplesPressed() -> void:
-	if GameManager.spendCoins(extraAppleCost):
-		extraAppleCost = extraAppleCost * 10
-		appleMultiplier += 1
+func onUpgrade5Pressed() -> void:
+	if GameManager.spendCoins(upgrade5Cost):
+		upgrade5Cost = upgrade5Cost * 10
+		upgrade5Multiplier += 1
 		updateLabels()
 		requestSave()
 
 func getUpgradesData() -> Dictionary:
 	return {
-		"customerSpeedCost": customerSpeedCost,
-		"feedWorkersCost": feedWorkersCost,
-		"betterFruitCost": betterFruitCost,
-		"timerCost": timerCost,
-		"extraAppleCost": extraAppleCost,
-		"customerSpeedMultiplier": customerSpeedMultiplier,
-		"feedWorkersMultiplier": feedWorkersMultiplier,
-		"betterFruitMultiplier": betterFruitMultiplier,
-		"timerMultiplier": timerMultiplier,
-		"appleMultiplier": appleMultiplier
+		"upgrade1Cost": upgrade1Cost,
+		"upgrade2Cost": upgrade2Cost,
+		"upgrade3Cost": upgrade3Cost,
+		"upgrade4Cost": upgrade4Cost,
+		"upgrade5Cost": upgrade5Cost,
+		"upgrade1Multiplier": upgrade1Multiplier,
+		"upgrade2Multiplier": upgrade2Multiplier,
+		"upgrade3Multiplier": upgrade3Multiplier,
+		"upgrade4Multiplier": upgrade4Multiplier,
+		"upgrade5Multiplier": upgrade5Multiplier,
 	}
 
+## Reads the new key, or the old name from saves made before the rename.
+func _read(data: Dictionary, key: String, oldKey: String, fallback):
+	return data.get(key, data.get(oldKey, fallback))
+
 func loadUpgradesData(data: Dictionary) -> void:
-	if data.has("customerSpeedCost"): customerSpeedCost = int(data["customerSpeedCost"])
-	if data.has("feedWorkersCost"): feedWorkersCost = int(data["feedWorkersCost"])
-	if data.has("betterFruitCost"): betterFruitCost = int(data["betterFruitCost"])
-	if data.has("timerCost"): timerCost = int(data["timerCost"])
-	if data.has("extraAppleCost"): extraAppleCost = int(data["extraAppleCost"])
-	if data.has("customerSpeedMultiplier"): customerSpeedMultiplier = float(data["customerSpeedMultiplier"])
-	if data.has("feedWorkersMultiplier"): feedWorkersMultiplier = float(data["feedWorkersMultiplier"])
-	if data.has("betterFruitMultiplier"): betterFruitMultiplier = float(data["betterFruitMultiplier"])
-	if data.has("timerMultiplier"): timerMultiplier = float(data["timerMultiplier"])
-	if data.has("appleMultiplier"): appleMultiplier = int(data["appleMultiplier"])
+	upgrade1Cost = int(_read(data, "upgrade1Cost", "customerSpeedCost", upgrade1Cost))
+	upgrade2Cost = int(_read(data, "upgrade2Cost", "feedWorkersCost", upgrade2Cost))
+	upgrade3Cost = int(_read(data, "upgrade3Cost", "betterFruitCost", upgrade3Cost))
+	upgrade4Cost = int(_read(data, "upgrade4Cost", "timerCost", upgrade4Cost))
+	upgrade5Cost = int(_read(data, "upgrade5Cost", "extraAppleCost", upgrade5Cost))
+	upgrade1Multiplier = float(_read(data, "upgrade1Multiplier", "customerSpeedMultiplier", upgrade1Multiplier))
+	upgrade2Multiplier = float(_read(data, "upgrade2Multiplier", "feedWorkersMultiplier", upgrade2Multiplier))
+	upgrade3Multiplier = float(_read(data, "upgrade3Multiplier", "betterFruitMultiplier", upgrade3Multiplier))
+	upgrade4Multiplier = float(_read(data, "upgrade4Multiplier", "timerMultiplier", upgrade4Multiplier))
+	upgrade5Multiplier = int(_read(data, "upgrade5Multiplier", "appleMultiplier", upgrade5Multiplier))
 	updateLabels()

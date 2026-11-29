@@ -17,6 +17,8 @@ extends Sprite2D
 ## The turtle working here right now (null if nobody).
 ## Move it around from a station script, e.g. worker.global_position.x -= 2
 var worker: Node2D = null
+## Screen layer for the worker while it works here. -1 = keep its normal layer.
+var workerZIndex: int = -1
 
 var unlockButton: TextureButton
 var addButton: TextureButton
@@ -112,7 +114,7 @@ func updateUiState() -> void:
 func createUnlockCostLabel() -> void:
 	unlockCostLabel = Label.new()
 	unlockCostLabel.name = "unlockCostLabel"
-	unlockCostLabel.text = "Cost: %d" % unlockCost
+	unlockCostLabel.text = "Cost: %s" % GameManager.coinCount(unlockCost)
 	unlockCostLabel.top_level = true
 	unlockCostLabel.global_position.x = global_position.x + buttonOffset.x - 7
 	unlockCostLabel.global_position.y = global_position.y + buttonOffset.y - 40
@@ -128,3 +130,8 @@ func getSpotSaveData() -> Dictionary:
 func loadSpotSaveData(data: Dictionary) -> void:
 	unlocked = bool(data.get("unlocked", false))
 	hasWorker = bool(data.get("has_worker", false))
+	# Update how the spot looks now that we know if it's unlocked
+	# (otherwise it stays grey from when _ready() ran with unlocked = false).
+	if is_node_ready():
+		refresh()
+		updateUiState()

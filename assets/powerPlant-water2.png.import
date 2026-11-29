@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://catb1fw2oanfc"
-path="res://.godot/imported/2026_11_20_0r0_Kleki.png-5186fd33fa9747252362a9ab301f3cab.ctex"
+uid="uid://0e5jp0q7u8q5"
+path="res://.godot/imported/powerPlant-water2.png-ed7742878e732552efbcf05a6d22c6bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/2026_11_20_0r0_Kleki.png"
-dest_files=["res://.godot/imported/2026_11_20_0r0_Kleki.png-5186fd33fa9747252362a9ab301f3cab.ctex"]
+source_file="res://assets/powerPlant-water2.png"
+dest_files=["res://.godot/imported/powerPlant-water2.png-ed7742878e732552efbcf05a6d22c6bc.ctex"]
 
 [params]
 

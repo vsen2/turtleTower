@@ -14,7 +14,7 @@ func _ready() -> void:
 	z_index = 10
 
 func _process(delta: float) -> void:
-	pickaxe.speed_scale = get_parent().feedWorkersMultiplier
+	pickaxe.speed_scale = get_parent().upgrade2Multiplier
 	if hasWorker:
 		pickaxe.visible = true
 		if not pickaxe.is_playing():
@@ -47,9 +47,9 @@ func spawnNewCart() -> void:
 	var newCart: Node2D = cart.instantiate()
 	var spawn_x: float = get_viewport_rect().size.x
 	var spawn_y: float = global_position.y + 15
-	newCart.speedMultiplier = get_parent().cartSpeedMultiplier
-	newCart.gemMultiplier = get_parent().gemsMultiplier
-	newCart.cartMultiplier = get_parent().extraCartMultiplier
+	newCart.speedMultiplier = get_parent().upgrade1Multiplier
+	newCart.gemMultiplier = get_parent().upgrade3Multiplier
+	newCart.cartMultiplier = get_parent().upgrade5Multiplier
 	newCart.z_index = 20
 	newCart.top_level = true
 	newCart.scale = Vector2(0.4, 0.4)

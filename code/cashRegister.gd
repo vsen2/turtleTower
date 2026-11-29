@@ -36,7 +36,7 @@ func _process(_delta: float) -> void:
 		customer_timer.wait_time = wait_time
 		return
 	var timer_mult: float = 1.0
-	customer_timer.wait_time = wait_time / timer_mult
+	customer_timer.wait_time = wait_time / get_parent().upgrade4Multiplier
 	timer_label.z_index = 13
 	timer_label.top_level = true
 	timer_label.visible = true
@@ -51,9 +51,9 @@ func spawnCustomerTurtle() -> void:
 	if not customer_turtle_scene:
 		return
 	var customer: Node2D = customer_turtle_scene.instantiate()
-	customer.speedMultiplier = get_parent().customerSpeedMultiplier
-	customer.feedWorkersMultiplier = get_parent().feedWorkersMultiplier
-	customer.fruitMultiplier = get_parent().betterFruitMultiplier
-	customer.appleMultiplier = get_parent().appleMultiplier
+	customer.speedMultiplier = get_parent().upgrade1Multiplier
+	customer.feedWorkersMultiplier = get_parent().upgrade2Multiplier
+	customer.fruitMultiplier = get_parent().upgrade3Multiplier
+	customer.appleMultiplier = get_parent().upgrade5Multiplier
 	get_parent().add_child(customer)
 	customer.global_position = Vector2(get_viewport_rect().size.x, global_position.y)

@@ -13,6 +13,7 @@ var _save_loaded: bool = false
 func saveGame() -> void:
 	if not _save_loaded:
 		return
+	GameManager.recountSpecialHats()  # make sure the saved number is up to date
 	print("saved game")
 	var allTurtlesData: Dictionary = {}
 	var penData: Dictionary = {}
@@ -31,6 +32,7 @@ func saveGame() -> void:
 	var data: Dictionary = {
 		"turtle_coins": GameManager.turtle_coins,
 		"hat_coins": GameManager.hat_coins,
+		"special_hats": GameManager.special_hats,
 		"owned_hats": GameManager.owned_hats,
 		"pens": penData,
 		"floors": floors_data,
@@ -54,6 +56,7 @@ func loadGame() -> void:
 		GameManager.turtle_coins = int(data["turtle_coins"])
 	if data.has("hat_coins"):
 		GameManager.hat_coins = int(data["hat_coins"])
+	GameManager.special_hats = int(data.get("special_hats", 0))
 
 	GameManager.setOwnedHats(data.get("owned_hats", []))
 
@@ -89,13 +92,15 @@ func loadGame() -> void:
 		pen.turtleCount = list.size()
 		pen.updateLabels()
 
+	GameManager.recountSpecialHats()  # all hats and turtles are loaded now
 	_save_loaded = true
 
 ## Wipes the save and restarts the scene.
 func clearData() -> void:
 	GameManager.setOwnedHats([])
 	GameManager.hat_coins = 0
+	GameManager.special_hats = 0
 	if FileAccess.file_exists(SAVE_PATH):
 		DirAccess.remove_absolute(SAVE_PATH)
 	get_tree().reload_current_scene()
-	GameManager.turtle_coins = 999
+	GameManager.turtle_coins = 10000000

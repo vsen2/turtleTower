@@ -7,7 +7,7 @@ var camera: Camera2D
 var slider: VSlider
 var label: Label
 
-var floorLimits = Vector2(5, -3)   # x = highest floor, y = lowest floor
+var floorLimits = Vector2(7, -3)   # x = highest floor, y = lowest floor
 var floorLevel: int = 0
 
 var cameraStartY: float = 0.0

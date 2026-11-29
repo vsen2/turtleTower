@@ -49,15 +49,19 @@ func addTurtleIconToGrid(turtle: Node, hatID: int) -> void:
 	button.ignore_texture_size = true
 	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	
-	if hatID > 0:
-		var hat := TextureRect.new()
+	# Always make the hat picture so setHat() can update it later.
+	var hat := TextureRect.new()
+	hat.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hat.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hat.size = Vector2(120, 120)
+	hat.position = Vector2(-40, -36)
+	hat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(hat)
+	turtle.icon_hat = hat
+	if hatID >= 0 and hatID < hats.size():
 		hat.texture = hats[hatID]
-		hat.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		hat.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		hat.size = Vector2(120, 120)
-		hat.position = Vector2(-40, -36)
-		hat.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		button.add_child(hat)
+	else:
+		hat.visible = false
 	
 	var status_label: Label = Label.new()
 	status_label.text = "Idle"
@@ -81,7 +85,8 @@ func instantiateTurtle(pos: Vector2, hat_id: int, assigned_floor: String, assign
 		new_turtle.random_hat = hat_id
 	add_child(new_turtle)
 	new_turtle.global_position = pos
-	addTurtleIconToGrid(new_turtle, hat_id)
+	addTurtleIconToGrid(new_turtle, new_turtle.random_hat)  # the hat it actually picked in _ready()
+	GameManager.recountSpecialHats()  # the new turtle might be wearing a magic hat
 
 	if assigned_floor != "" and assigned_spot >= 0:
 		var main = get_tree().current_scene

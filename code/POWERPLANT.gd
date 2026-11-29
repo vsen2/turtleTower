@@ -1,20 +1,17 @@
 extends "res://code/floor.gd"
 
-var upgrade1Cost = 5
-var upgrade2Cost = 5
-var upgrade3Cost = 5
-var upgrade4Cost = 5
-var upgrade5Cost = 100
+@onready var generator1 = $generator1
+@onready var generator2 = $generator2
+@onready var generator3 = $generator3
+@onready var generator4 = $generator4
+@onready var generator5 = $generator5
+@onready var generator6 = $generator6
+@onready var generator7 = $generator7
+@onready var generator8 = $generator8
 
-@export var upgrade1Multiplier: float = 1
-@export var upgrade2Multiplier: float = 1
-@export var upgrade3Multiplier: float = 1.0
-@export var upgrade4Multiplier: float = 1.0
-@export var upgrade5Multiplier: int = 0
 
+@onready var totalPower = $totalPowerLabel
 @export var amountEarned: int = 0
-
-var max: String = ""
 
 func _ready() -> void:
 	super()
@@ -23,41 +20,48 @@ func _ready() -> void:
 	workerScale = 0.4
 	
 func _process(delta: float) -> void:
-	return
-	
-func spawnProcessedWheat() -> void:
-	# pay the player
-	GameManager.addCoins(amountEarned)
-	GameManager.spawnFloatingLabel(self, "+$%d" % amountEarned, global_position + Vector2(200, 1100), Color.BLACK, 25)
-	
-func onUpgrade1Pressed() -> void:
-	if GameManager.spendCoins(upgrade1Cost):
-		upgrade1Cost = upgrade1Cost * 2
-		upgrade1Multiplier += 0.25
-		requestSave()
+	totalPower.text = ("Output: " + GameManager.coinCount(generator1.powerOutput + generator2.powerOutput + generator3.powerOutput + 
+	generator4.powerOutput + generator5.powerOutput + generator6.powerOutput + generator7.powerOutput + generator8.powerOutput) + "w")
 	
 func getUpgradesData() -> Dictionary:
 	return {
-		"upgrade1Cost": upgrade1Cost,
-		"upgrade2Cost": upgrade2Cost,
-		"upgrade3Cost": upgrade3Cost,
-		"upgrade4Cost": upgrade4Cost,
-		"upgrade5Cost": upgrade5Cost,
-		"upgrade1Multiplier": upgrade1Multiplier,
-		"upgrade2Multiplier": upgrade2Multiplier,
-		"upgrade3Multiplier": upgrade3Multiplier,
-		"upgrade4Multiplier": upgrade4Multiplier,
-		"upgrade5Multiplier": upgrade5Multiplier,
+		"upgrade1Cost": generator1.upgradeCost,
+		"upgrade2Cost": generator2.upgradeCost,
+		"upgrade3Cost": generator3.upgradeCost,
+		"upgrade4Cost": generator4.upgradeCost,
+		"upgrade5Cost": generator5.upgradeCost,
+		"upgrade6Cost": generator6.upgradeCost,
+		"upgrade7Cost": generator7.upgradeCost,
+		"upgrade8Cost": generator8.upgradeCost,
+		"upgrade1Multiplier": generator1.generatorLevel,
+		"upgrade2Multiplier": generator2.generatorLevel,
+		"upgrade3Multiplier": generator3.generatorLevel,
+		"upgrade4Multiplier": generator4.generatorLevel,
+		"upgrade5Multiplier": generator5.generatorLevel,
+		"upgrade6Multiplier": generator6.generatorLevel,
+		"upgrade7Multiplier": generator7.generatorLevel,
+		"upgrade8Multiplier": generator8.generatorLevel,
 	}
 
 func loadUpgradesData(data: Dictionary) -> void:
-	if data.has("upgrade1Cost"): upgrade1Cost = int(data["upgrade1Cost"])
-	if data.has("upgrade2Cost"): upgrade2Cost = int(data["upgrade2Cost"])
-	if data.has("upgrade3Cost"): upgrade3Cost = int(data["upgrade3Cost"])
-	if data.has("upgrade4Cost"): upgrade4Cost = int(data["upgrade4Cost"])
-	if data.has("upgrade5Cost"): upgrade5Cost = int(data["upgrade5Cost"])
-	if data.has("upgrade1Multiplier"): upgrade1Multiplier = float(data["upgrade1Multiplier"])
-	if data.has("upgrade2Multiplier"): upgrade2Multiplier = float(data["upgrade2Multiplier"])
-	if data.has("upgrade3Multiplier"): upgrade3Multiplier = float(data["upgrade3Multiplier"])
-	if data.has("upgrade4Multiplier"): upgrade4Multiplier = float(data["upgrade4Multiplier"])
-	if data.has("upgrade5Multiplier"): upgrade5Multiplier = int(data["upgrade5Multiplier"])
+	if data.has("upgrade1Cost"): generator1.upgradeCost = int(data["upgrade1Cost"])
+	if data.has("upgrade2Cost"): generator2.upgradeCost = int(data["upgrade2Cost"])
+	if data.has("upgrade3Cost"): generator3.upgradeCost = int(data["upgrade3Cost"])
+	if data.has("upgrade4Cost"): generator4.upgradeCost = int(data["upgrade4Cost"])
+	if data.has("upgrade5Cost"): generator5.upgradeCost = int(data["upgrade5Cost"])
+	if data.has("upgrade6Cost"): generator6.upgradeCost = int(data["upgrade6Cost"])
+	if data.has("upgrade7Cost"): generator7.upgradeCost = int(data["upgrade7Cost"])
+	if data.has("upgrade8Cost"): generator8.upgradeCost = int(data["upgrade8Cost"])
+	if data.has("upgrade1Multiplier"): generator1.generatorLevel = int(data["upgrade1Multiplier"])
+	if data.has("upgrade2Multiplier"): generator2.generatorLevel = int(data["upgrade2Multiplier"])
+	if data.has("upgrade3Multiplier"): generator3.generatorLevel = int(data["upgrade3Multiplier"])
+	if data.has("upgrade4Multiplier"): generator4.generatorLevel = int(data["upgrade4Multiplier"])
+	if data.has("upgrade5Multiplier"): generator5.generatorLevel = int(data["upgrade5Multiplier"])
+	if data.has("upgrade6Multiplier"): generator6.generatorLevel = int(data["upgrade6Multiplier"])
+	if data.has("upgrade7Multiplier"): generator7.generatorLevel = int(data["upgrade7Multiplier"])
+	if data.has("upgrade8Multiplier"): generator8.generatorLevel = int(data["upgrade8Multiplier"])
+	# Each generator only shows its labels if it's unlocked (see _updateLabels).
+	for generator in [generator1, generator2, generator3, generator4,
+			generator5, generator6, generator7, generator8]:
+		generator._updateLabels()
+	

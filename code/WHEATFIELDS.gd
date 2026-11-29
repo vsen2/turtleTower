@@ -68,11 +68,11 @@ func _process(delta: float) -> void:
 		
 
 func updateLabels() -> void:
-	upgrade1CostLabel.text = "Cost: $%d" % upgrade1Cost
-	upgrade2CostLabel.text = "Cost: $%d" % upgrade2Cost
-	upgrade3CostLabel.text = "Cost: $%d" % upgrade3Cost
-	upgrade4CostLabel.text = "Cost: $%d" % upgrade4Cost
-	upgrade5CostLabel.text = "Cost: $%d" % upgrade5Cost
+	upgrade1CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade1Cost)
+	upgrade2CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade2Cost)
+	upgrade3CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade3Cost)
+	upgrade4CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade4Cost)
+	upgrade5CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade5Cost)
 	upgrade1ValueLabel.text = "current power: %.2f" % upgrade1Multiplier
 	upgrade2ValueLabel.text = "current multiplier: %.2fx" % upgrade2Multiplier
 	upgrade3ValueLabel.text = "current multiplier: %.2fx" % upgrade3Multiplier

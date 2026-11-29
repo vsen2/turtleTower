@@ -14,18 +14,21 @@ var hatCoinCost: int = 100
 @onready var turtleFile2: Sprite2D = $TurtleUI/File2
 @onready var turtleFile3: Sprite2D = $TurtleUI/File3
 
+@onready var menu: Sprite2D = $menu
+@onready var globalMulti: Label = $menu/globalMultiplierLabel
 func _ready() -> void:
 	hatCoin.text = "Hat Coins: %d" % GameManager.hat_coins
 	hatCost.text = "COST: %d" % hatCoinCost
 	GameManager.coins_spent.connect(spawnSpentCoinsLabel)
 
 func _process(_delta: float) -> void:
-	turtleCoinsLabel.text = "Turtle Coins: %d" % GameManager.turtle_coins
+	turtleCoinsLabel.text = "Turtle Coins: " + GameManager.coinCount(GameManager.turtle_coins)
+	globalMulti.text = "%.2fx" % GameManager.getGlobalMultiplier()
 
 func spawnSpentCoinsLabel(coins: int) -> void:
 	# Same layer as the coin counter so it stays on screen.
 	var pos: Vector2 = turtleCoinsLabel.position + Vector2(turtleCoinsLabel.size.x + 5, 0)
-	GameManager.spawnFloatingLabel(self, "-%d Coins" % coins, pos,
+	GameManager.spawnFloatingLabel(self, "-" + GameManager.coinCount(coins), pos,
 		Color(1.0, 0.26, 0.201, 1.0), 15, "SpentMoney")
 
 # ------------------------------------------------------------ shop
@@ -43,7 +46,7 @@ func onBuyPressed() -> void:
 		GameManager.hat_coins += 1
 		print(GameManager.hat_coins)
 		hatCoin.text = "Hat Coins: %d" % GameManager.hat_coins
-		hatCost.text = "COST: %d" % hatCoinCost
+		hatCost.text = "COST: " + GameManager.coinCount(hatCoinCost)
 
 # ------------------------------------------------------------ turtle menu
 
@@ -100,3 +103,8 @@ func updateTurtleUiPages() -> void:
 	var file2OnTop: bool = turtleFile2.z_index == 50
 	$TurtleUI/File2/TextHats.visible = file2OnTop
 	$TurtleUI/File2/hatContainer.visible = file2OnTop
+	
+
+
+func _onPressedMenu() -> void:
+	menu.visible = true

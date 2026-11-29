@@ -48,6 +48,7 @@ func _process(delta: float) -> void:
 			prizeNo = randi_range(0, numHats - 1)
 			$HatMachinePrizeBall/HatPrize.texture = hatsCentered[prizeNo]			
 			prize = true
+			# Magic hats are counted in GameManager.addHat() when the prize is collected.
 		
 func onSpinnerButtonDown() -> void:
 	if GameManager.hat_coins > 0:

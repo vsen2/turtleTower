@@ -26,10 +26,10 @@ var upgrade3Cost = 5
 var upgrade4Cost = 5
 var upgrade5Cost = 100
 
-@export var upgrade1Multiplier: int = 1
-@export var upgrade2Multiplier: int = 1
+@export var upgrade1Multiplier: float = 1.0
+@export var upgrade2Multiplier: float = 1.0
 @export var upgrade3Multiplier: float = 1.0
-@export var upgrade4Multiplier: float = 1.0
+@export var upgrade4Multiplier: int = 0
 @export var upgrade5Multiplier: int = 0
 
 @export var codeCooldown: float = 10
@@ -42,14 +42,14 @@ func _ready() -> void:
 	updateLabels()
 
 func updateLabels() -> void:
-	upgrade1CostLabel.text = "Cost: $%d" % upgrade1Cost
-	upgrade2CostLabel.text = "Cost: $%d" % upgrade2Cost
-	upgrade3CostLabel.text = "Cost: $%d" % upgrade3Cost
-	upgrade4CostLabel.text = "Cost: $%d" % upgrade4Cost
-	upgrade5CostLabel.text = "Cost: $%d" % upgrade5Cost
-	upgrade1ValueLabel.text = "current power: %d/10" % upgrade1Multiplier
-	upgrade2ValueLabel.text = "current multiplier: %.2fx" % upgrade2Multiplier
-	upgrade3ValueLabel.text = "current multiplier: %.2fx" % upgrade3Multiplier
+	upgrade1CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade1Cost)
+	upgrade2CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade2Cost)
+	upgrade3CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade3Cost)
+	upgrade4CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade4Cost)
+	upgrade5CostLabel.text = "Cost: $%s" % GameManager.coinCount(upgrade5Cost)
+	upgrade1ValueLabel.text = "current multiplier: %dx" % upgrade1Multiplier # turtle walk speed
+	upgrade2ValueLabel.text = "current multiplier: %.2fx" % upgrade2Multiplier # more better garbage (cans and stuff)
+	upgrade3ValueLabel.text = "current multiplier: %.2fx" % upgrade3Multiplier # stronger turtle for the carry portion
 	upgrade4ValueLabel.text = "current multiplier: %dx" % upgrade4Multiplier
 	upgrade5ValueLabel.text = "current multiplier: %dx" % upgrade5Multiplier
 	codeCooldown = 10 / ((upgrade1Multiplier + upgrade3Multiplier)/2)
@@ -69,10 +69,10 @@ func onUpgrade1Pressed() -> void:
 	updateLabels()
 	requestSave()
 		
-func onUpgrade2Pressed() -> void:
+func onUpgrade2Pressed() -> void: # button for doing what
 	if GameManager.spendCoins(upgrade2Cost):
 		upgrade2Cost = upgrade2Cost * 2
-		upgrade2Multiplier += 1
+		upgrade2Multiplier += 0.25
 		updateLabels()
 		requestSave()
 		
@@ -86,14 +86,11 @@ func onUpgrade3Pressed() -> void:
 func onUpgrade4Pressed() -> void:
 	if GameManager.spendCoins(upgrade4Cost):
 		upgrade4Cost = upgrade4Cost * 2
-		upgrade4Multiplier += 0.25
+		upgrade4Multiplier += 1
 		updateLabels()
 		requestSave()
 		
 func onUpgrade5Pressed() -> void:
-	if upgrade5Multiplier >= 6:
-		GameManager.spawnNopeLabel("Desk is full of coffee!")
-		return
 	if GameManager.spendCoins(upgrade5Cost):
 		upgrade5Cost = upgrade5Cost * 2
 		upgrade5Multiplier += 1 
