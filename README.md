@@ -5,7 +5,7 @@ Every job earns **turtle coins**, and turtle coins buy more turtles, more jobs a
 
 I made it because I like turtles and laptops. 🐢💻
 
-> 🚧 **Still a work in progress!** New floors and features are added often.
+> 🚧 **Still a work in progress!** New floors and features are added weekly.
 
 ## ▶️ Play it
 
