@@ -1,7 +1,6 @@
 extends Node
 
-## Moves the camera between floors with the side slider and the mouse wheel.
-## The main scene creates this and fills in camera, slider and label.
+signal floor_changed(new_floor: int)
 
 var camera: Camera2D
 var slider: VSlider
@@ -93,6 +92,10 @@ func goToFloor(level: int, instant: bool = false) -> void:
 
 	slider.set_value_no_signal(floorLevel)
 	updateFloorLabel()
+	slider.set_value_no_signal(floorLevel)
+	updateFloorLabel()
+	if floorLevel != old_level:       # <-- ADD THESE TWO LINES
+		floor_changed.emit(floorLevel)
 
 func updateFloorLabel() -> void:
 	label.text = "%d" % floorLevel

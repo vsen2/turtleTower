@@ -36,7 +36,7 @@ func _process(_delta: float) -> void:
 		customer_timer.wait_time = wait_time
 		return
 	var timer_mult: float = 1.0
-	customer_timer.wait_time = wait_time / get_parent().upgrade4Multiplier
+	customer_timer.wait_time = wait_time / (get_parent().upgrade4Multiplier + 1)
 	timer_label.z_index = 13
 	timer_label.top_level = true
 	timer_label.visible = true

@@ -36,9 +36,8 @@ func _ready() -> void:
 	floorNavigator.slider = $CanvasLayer/floorSlider
 	floorNavigator.label = $CanvasLayer/floorLabel
 	add_child(floorNavigator)
-
-	saveSystem.loadGame()
-	GameManager.hats_changed.connect(saveGame)
+	floorNavigator.floor_changed.connect(ui.updateSpecialHats)
+	ui.updateSpecialHats(floorNavigator.floorLevel)
 
 	# Autosave every 5 seconds so earned coins aren't lost.
 	var autosave := Timer.new()
@@ -51,7 +50,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
 		saveGame()
 
-## Other scripts call this (floors, workstations), so it stays here as a shortcut.
+## Other scripts call this (floors, workstations), so it stays here as a shortcut. what 
 func saveGame() -> void:
 	if saveSystem:
 		saveSystem.saveGame()

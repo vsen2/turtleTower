@@ -26,6 +26,7 @@ var floorNumber
 func _ready() -> void:
 	hatCoin.text = "Hat Coins: %d" % GameManager.hat_coins
 	hatCost.text = "COST: %d" % hatCoinCost
+	
 	GameManager.coins_spent.connect(spawnSpentCoinsLabel)
 
 func getFloorByNumber(number: int) -> Node:
@@ -34,16 +35,18 @@ func getFloorByNumber(number: int) -> Node:
 			return f
 	return null
 	
-func _process(_delta: float) -> void:
-	var floor_node: Node = getFloorByNumber(int($floorSlider.value))
-	turtleCoinsLabel.text = "Turtle Coins: " + GameManager.coinCount(GameManager.turtle_coins)
-	globalMulti.text = "%.2fx" % GameManager.getGlobalMultiplier()
+func updateSpecialHats(new_floor: int) -> void:
+	var floor_node: Node = getFloorByNumber(new_floor)
 	if floor_node == null or not "floorSpecialHats" in floor_node or floor_node.floorSpecialHats.size() < 3:
 		return
 	hatSpace1.texture = GameManager.hatsCentered[floor_node.floorSpecialHats[0]]
 	hatSpace2.texture = GameManager.hatsCentered[floor_node.floorSpecialHats[1]]
 	hatSpace3.texture = GameManager.hatsCentered[floor_node.floorSpecialHats[2]]
-		
+
+func _process(_delta: float) -> void:
+	turtleCoinsLabel.text = "Turtle Coins: " + GameManager.coinCount(GameManager.turtle_coins)
+	globalMulti.text = "%.2fx" % GameManager.getGlobalMultiplier()
+	
 
 func spawnSpentCoinsLabel(coins: int) -> void:
 	# Same layer as the coin counter so it stays on screen.

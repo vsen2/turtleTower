@@ -3,10 +3,10 @@ extends "res://code/floor.gd"
 @onready var officeUI: Control = $BeachUI
 
 @onready var upgrade1: TextureButton = $BeachUI/upgrade1
-@onready var upgrade2: TextureButton = $BeachUI/upgrade1
-@onready var upgrade3: TextureButton = $BeachUI/upgrade1
-@onready var upgrade4: TextureButton = $BeachUI/upgrade1
-@onready var upgrade5: TextureButton = $BeachUI/upgrade1
+@onready var upgrade2: TextureButton = $BeachUI/upgrade2
+@onready var upgrade3: TextureButton = $BeachUI/upgrade3
+@onready var upgrade4: TextureButton = $BeachUI/upgrade4
+@onready var upgrade5: TextureButton = $BeachUI/upgrade5
 
 @onready var upgrade1CostLabel: Label = $BeachUI/upgrade1Cost
 @onready var upgrade2CostLabel: Label = $BeachUI/upgrade2Cost
