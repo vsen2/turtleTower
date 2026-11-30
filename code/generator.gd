@@ -9,10 +9,18 @@ var turbineSpeed: int = 1
 var waterSpeed: float = 0.3
 var nuclearSpeed: int = 1
 var powerOutput: float = 0
+var on: bool = true
 
 @export var difficultyMultiplier = 1 # increases for each generator to make it more expensive
 
 @export var upgradeBaseCost = 2
+
+@onready var onOffButton = $onOffButton
+@export var on1: Texture2D = preload("res://assets/powerPlant-buttonOn.png")
+@export var on2: Texture2D = preload("res://assets/powerPlant-buttonOnHover.png")
+@export var off1: Texture2D = preload("res://assets/powerPlant-buttonOff.png")
+@export var off2: Texture2D = preload("res://assets/powerPlant-buttonOffHover.png")
+var onPowerMulti: int = 1
 
 @onready var levelLabel = $levelLabel
 @onready var wattLabel = $wattLabel
@@ -52,6 +60,9 @@ func _ready() -> void:
 	add_to_group("job_spots")
 	z_index = 10
 	upgradeButton.pressed.connect(_onUpgradePressed)
+	# Put the on/off button on top of the generator pictures, so they can't block clicks on it.
+	onOffButton.move_to_front()
+	setOn(on)
 	refresh()
 	
 	
@@ -69,7 +80,7 @@ func _process(delta: float) -> void:
 
 func _updateLabels() -> void:
 	generatorType = (generatorLevel/5)+1
-	powerOutput = roundi(2**(generatorLevel/2.0))
+	powerOutput = roundi(2**(generatorLevel/2.0)*onPowerMulti)
 	upgradeCost = upgradeBaseCost**generatorLevel*difficultyMultiplier
 	# Only show the labels and button on generators that are unlocked.
 	upgradeButton.visible = unlocked
@@ -77,40 +88,55 @@ func _updateLabels() -> void:
 	levelLabel.visible = unlocked
 	wattLabel.visible = unlocked
 	costLabel.visible = unlocked
+	onOffButton.visible = unlocked
 	levelLabel.text = ("Level: " + str(generatorLevel))
 	wattLabel.text = (GameManager.coinCount(powerOutput) + "W")
 	costLabel.text = ("cost: " + GameManager.coinCount(upgradeCost) + ' coins')
 	
 	
 func activateGenerator(delta: float) -> void:
+	if on: 
+		onPowerMulti = 1
+	else:
+		onPowerMulti = 0
 	if generatorType == 1: # hamster wheel
 		hamsterWheel.visible = true
-		hamster.play("default")
-		wheel.rotation_degrees += -wheelSpeed
+		if on: 
+			hamster.play("default")
+			wheel.rotation_degrees += -wheelSpeed
 	elif generatorType == 2: # furnace
 		furnace.visible = true
 		hamsterWheel.visible = false
-		smokeTimer -= delta
-		if smokeTimer <= 0.0:
-			smokeTimer = smokeSpeed
-			spawnSmoke(delta)
+		$furnace/fire.visible = on
+		if on: 
+			smokeTimer -= delta
+			if smokeTimer <= 0.0:
+				smokeTimer = smokeSpeed
+				spawnSmoke(delta)
 	elif generatorType == 3: # wind turbine
 		furnace.visible = false
 		windTurbine.visible = true
-		blade.rotation_degrees += turbineSpeed
+		if on: 
+			blade.rotation_degrees += turbineSpeed
 	elif generatorType == 4: # water wheel
 		windTurbine.visible = false
 		waterWheel.visible = true
-		waterWheelWater.play("defualt")
-		waterWheelWheel.rotation_degrees += waterSpeed
+		waterWheelWater.visible = on
+		if on: 
+			waterWheelWater.play("default")
+			waterWheelWheel.rotation_degrees += waterSpeed
 	elif generatorType == 5: # portable generator
 		portableGenerator.visible = true
 		waterWheel.visible = false
-		energy.play("default")
+		energy.visible = on
+		if on:
+			energy.play("default")
 	elif generatorType == 6: # portable generator
 		nuclearGenerator.visible = true
 		portableGenerator.visible  = false
-		nuclearEnergy.rotation_degrees += nuclearSpeed
+		nuclearEnergy.visible = on
+		if on:
+			nuclearEnergy.rotation_degrees += nuclearSpeed
 		
 func spawnSmoke(delta: float) -> void:
 	var smoke: Sprite2D = Sprite2D.new()
@@ -125,7 +151,7 @@ func spawnSmoke(delta: float) -> void:
 	tween.tween_property(smoke, "global_position:y", smoke.global_position.y - 50, 2)
 	tween.tween_property(smoke, "modulate:a", 0.0, 2)
 	tween.chain().tween_callback(smoke.queue_free)
-	### code code code code cod e ocde oadsasd
+	### 
 
 func available() -> bool:
 	return unlocked and hasWorker
@@ -136,4 +162,34 @@ func _onUpgradePressed() -> void:
 			generatorLevel += 1
 			_updateLabels()
 			
-			
+func _on_on_off_button_pressed() -> void:
+	setOn(not on)
+
+## Turns the generator on or off and makes the button picture match.
+## Also used when loading a save.
+func setOn(value: bool) -> void:
+	on = value
+	onPowerMulti = 1 if on else 0
+	if on:
+		onOffButton.texture_normal = on1
+		onOffButton.texture_hover = on2
+	else:
+		onOffButton.texture_normal = off1
+		onOffButton.texture_hover = off2
+	if is_node_ready():
+		_updateLabels()
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

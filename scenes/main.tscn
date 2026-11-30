@@ -133,10 +133,12 @@
 [ext_resource type="Texture2D" uid="uid://csmgkx0gcn2c7" path="res://assets/powerPlant-hamsterWheel.png" id="85_uya8e"]
 [ext_resource type="Texture2D" uid="uid://cvjvw47cg7yum" path="res://assets/UI-upgradeButton.png" id="86_0n3pv"]
 [ext_resource type="Texture2D" uid="uid://btbtusvqe8rw7" path="res://assets/powerPlant-hamster3.png" id="86_2tiby"]
+[ext_resource type="Texture2D" uid="uid://f4ihpssqvpa5" path="res://assets/powerPlant-buttonOn.png" id="86_54fa5"]
 [ext_resource type="Texture2D" uid="uid://dxhvnbdrvb3cb" path="res://assets/office_table.png" id="86_63lxy"]
 [ext_resource type="Texture2D" uid="uid://bn4q3ox4xdjlw" path="res://assets/powerPlant-hamster1.png" id="87_1m7le"]
 [ext_resource type="Texture2D" uid="uid://c3ttsmga7kyh5" path="res://assets/office-text.png" id="87_fjhjs"]
 [ext_resource type="Texture2D" uid="uid://b8kpwudk7wwk" path="res://assets/UI-buttonUpgradePresed.png" id="87_lgnnt"]
+[ext_resource type="Texture2D" uid="uid://3w0nfe6peiwc" path="res://assets/powerPlant-buttonOnHover.png" id="87_m2f0f"]
 [ext_resource type="Texture2D" uid="uid://b3vliknitcf56" path="res://assets/powerPlant-hamster2.png" id="88_qqwal"]
 [ext_resource type="Texture2D" uid="uid://fedfdwi0cq3w" path="res://assets/powerPlant-turbineShaft.png" id="89_qr8e4"]
 [ext_resource type="Texture2D" uid="uid://dxot21ukmssyp" path="res://assets/powerPlant-turbineBlade.png" id="90_d7502"]
@@ -180,11 +182,22 @@
 [ext_resource type="Texture2D" uid="uid://gyivlyybsw3e" path="res://assets/UI-menuNormal.png" id="153_aiee3"]
 [ext_resource type="Texture2D" uid="uid://dwmynqlfcxw7v" path="res://assets/UI-menu.png" id="154_8ojta"]
 [ext_resource type="Texture2D" uid="uid://ct1mp3d40fbqk" path="res://assets/UI-menuBackground.png" id="155_f4wrh"]
+[ext_resource type="Texture2D" uid="uid://5d2xsrp8vkbd" path="res://assets/beach-buttonSpeed.png" id="155_lwxg6"]
+[ext_resource type="Texture2D" uid="uid://dho1nuym76mm0" path="res://assets/beach-buttonSpeedHover.png" id="156_2b86i"]
 [ext_resource type="Texture2D" uid="uid://bq8twbq7xgwx0" path="res://assets/UI-textMenu.png" id="156_smy15"]
 [ext_resource type="Texture2D" uid="uid://cmkc6hbeyf5ki" path="res://assets/UI-textMusic.png" id="157_d51im"]
+[ext_resource type="Texture2D" uid="uid://6aeq5b3q04aj" path="res://assets/beach-buttonCola.png" id="157_hkub5"]
+[ext_resource type="Texture2D" uid="uid://drqxfce5mrkx0" path="res://assets/beach-buttonColaHover.png" id="158_b6g1r"]
 [ext_resource type="Texture2D" uid="uid://8vel4hkxs16l" path="res://assets/UI-textSoundEffects.png" id="158_og54j"]
 [ext_resource type="Texture2D" uid="uid://wnt1qnpsbtj5" path="res://assets/UI-textVolume.png" id="159_404go"]
+[ext_resource type="Texture2D" uid="uid://bi6o5px6ytab3" path="res://assets/beach-buttonStrength.png" id="159_hyoe7"]
+[ext_resource type="Texture2D" uid="uid://brbe8aswa5kx6" path="res://assets/beach-buttonStrengthHover.png" id="160_b7yds"]
 [ext_resource type="Texture2D" uid="uid://cms0frokpkvp4" path="res://assets/UI-textGlobalMulti.png" id="160_smy15"]
+[ext_resource type="Texture2D" uid="uid://cbevjtkmc2qmp" path="res://assets/beach-buttonHidden.png" id="161_mnra2"]
+[ext_resource type="Texture2D" uid="uid://c0jscn4nvxo5o" path="res://assets/beach-buttonHiddenHover.png" id="162_jjh0s"]
+[ext_resource type="Texture2D" uid="uid://d3ttw0uuxd0yy" path="res://assets/beach-buttonMoreGarbage.png" id="163_34ffc"]
+[ext_resource type="Texture2D" uid="uid://bkc5yrp33xws1" path="res://assets/beach-buttonMoreGarbageHover.png" id="164_5eoch"]
+[ext_resource type="Texture2D" uid="uid://dwqmnuorq5ge2" path="res://assets/UI-textFloorHatMultiplier.png" id="175_dl2iq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dwrc3"]
 animations = [{
@@ -2060,7 +2073,18 @@ scale = Vector2(0.119978875, 0.13528883)
 texture = ExtResource("84_8jwmc")
 script = ExtResource("84_avynn")
 
+[node name="onOffButton" type="TextureButton" parent="POWERPLANT/generator1" unique_id=232802015]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
 [node name="Numbers1" type="Sprite2D" parent="POWERPLANT/generator1" unique_id=1662462704]
+visible = false
 position = Vector2(537.5947, 4.1640625)
 scale = Vector2(0.5429359, 0.5494889)
 texture = ExtResource("145_redio")
@@ -2204,7 +2228,7 @@ scale = Vector2(7.730189, 7.2401433)
 position = Vector2(107.28235, 218.2876)
 scale = Vector2(0.17464966, 0.053552907)
 sprite_frames = SubResource("SpriteFrames_v0dhe")
-frame_progress = 0.5578961
+frame_progress = 0.9077727
 
 [node name="base" type="Sprite2D" parent="POWERPLANT/generator1/waterWheel" unique_id=594287772]
 position = Vector2(148.7049, 195.11588)
@@ -2480,6 +2504,16 @@ scale = Vector2(1.5423014, 1.7832938)
 texture = ExtResource("94_kec7f")
 offset = Vector2(-10, -15)
 
+[node name="onOffButton" type="TextureButton" parent="POWERPLANT/generator2" unique_id=756465989]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
 [node name="generator3" type="Sprite2D" parent="POWERPLANT" unique_id=1144507949]
 position = Vector2(69.75001, 418.4374)
 scale = Vector2(0.119978875, 0.13528883)
@@ -2692,6 +2726,16 @@ position = Vector2(1599.807, 1884.2706)
 scale = Vector2(1.5423014, 1.7832938)
 texture = ExtResource("94_kec7f")
 offset = Vector2(-10, -15)
+
+[node name="onOffButton" type="TextureButton" parent="POWERPLANT/generator3" unique_id=1889640274]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
 
 [node name="generator4" type="Sprite2D" parent="POWERPLANT" unique_id=1998614096]
 position = Vector2(433.5, 423.8749)
@@ -2906,6 +2950,16 @@ scale = Vector2(1.5423014, 1.7832938)
 texture = ExtResource("94_kec7f")
 offset = Vector2(-10, -15)
 
+[node name="onOffButton" type="TextureButton" parent="POWERPLANT/generator4" unique_id=1162785253]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
 [node name="generator5" type="Sprite2D" parent="POWERPLANT" unique_id=1894827960]
 position = Vector2(67.75001, 701.43744)
 scale = Vector2(0.119978875, 0.13528883)
@@ -3118,6 +3172,16 @@ position = Vector2(1599.807, 1884.2706)
 scale = Vector2(1.5423014, 1.7832938)
 texture = ExtResource("94_kec7f")
 offset = Vector2(-10, -15)
+
+[node name="onOffButton" type="TextureButton" parent="POWERPLANT/generator5" unique_id=1510100610]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
 
 [node name="generator6" type="Sprite2D" parent="POWERPLANT" unique_id=2128415664]
 position = Vector2(431.5, 706.87494)
@@ -3332,6 +3396,16 @@ scale = Vector2(1.5423014, 1.7832938)
 texture = ExtResource("94_kec7f")
 offset = Vector2(-10, -15)
 
+[node name="onOffButton" type="TextureButton" parent="POWERPLANT/generator6" unique_id=187211383]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
 [node name="generator7" type="Sprite2D" parent="POWERPLANT" unique_id=1992886201]
 position = Vector2(65.75001, 973.4375)
 scale = Vector2(0.119978875, 0.13528883)
@@ -3342,6 +3416,16 @@ script = ExtResource("84_avynn")
 position = Vector2(527.1761, 4.1601563)
 scale = Vector2(0.45906654, 0.47731927)
 texture = ExtResource("114_404go")
+
+[node name="onOffButton" type="TextureButton" parent="POWERPLANT/generator7" unique_id=1537304666]
+visible = false
+offset_left = -477.16724
+offset_top = 372.8164
+offset_right = 410.83276
+offset_bottom = 795.8164
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
 
 [node name="cost" type="Label" parent="POWERPLANT/generator7" unique_id=512056044]
 visible = false
@@ -3469,7 +3553,6 @@ texture = ExtResource("90_d7502")
 offset = Vector2(0, -30)
 
 [node name="waterWheel" type="Control" parent="POWERPLANT/generator7" unique_id=1930220325]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -477.1673
@@ -3479,8 +3562,8 @@ offset_bottom = 146.53581
 scale = Vector2(7.730189, 7.2401433)
 
 [node name="water" type="AnimatedSprite2D" parent="POWERPLANT/generator7/waterWheel" unique_id=1171163044]
-position = Vector2(103.21735, 218.2876)
-scale = Vector2(0.2137681, 0.053552907)
+position = Vector2(87.90262, 218.2876)
+scale = Vector2(0.19504593, 0.053552907)
 sprite_frames = SubResource("SpriteFrames_v0dhe")
 frame_progress = 0.8203731
 
@@ -3497,7 +3580,7 @@ texture = ExtResource("94_avynn")
 offset = Vector2(15, 5)
 
 [node name="line" type="Sprite2D" parent="POWERPLANT/generator7/waterWheel" unique_id=1096021979]
-position = Vector2(279.29395, 223.7168)
+position = Vector2(248.52841, 225.75066)
 rotation = 1.5707964
 scale = Vector2(0.03349415, 0.122696094)
 texture = ExtResource("8_xljpf")
@@ -3682,7 +3765,6 @@ texture = ExtResource("90_d7502")
 offset = Vector2(0, -30)
 
 [node name="waterWheel" type="Control" parent="POWERPLANT/generator8" unique_id=995723241]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -477.1673
@@ -3692,8 +3774,8 @@ offset_bottom = 146.53581
 scale = Vector2(7.730189, 7.2401433)
 
 [node name="water" type="AnimatedSprite2D" parent="POWERPLANT/generator8/waterWheel" unique_id=1704715307]
-position = Vector2(103.21735, 218.2876)
-scale = Vector2(0.2137681, 0.053552907)
+position = Vector2(88.5765, 218.2876)
+scale = Vector2(0.19586976, 0.053552907)
 sprite_frames = SubResource("SpriteFrames_v0dhe")
 frame_progress = 0.6231414
 
@@ -3710,7 +3792,7 @@ texture = ExtResource("94_avynn")
 offset = Vector2(15, 5)
 
 [node name="line" type="Sprite2D" parent="POWERPLANT/generator8/waterWheel" unique_id=1453360398]
-position = Vector2(279.29395, 223.7168)
+position = Vector2(247.71973, 226.32492)
 rotation = 1.5707964
 scale = Vector2(0.03349415, 0.122696094)
 texture = ExtResource("8_xljpf")
@@ -3758,6 +3840,16 @@ scale = Vector2(1.5423014, 1.7832938)
 texture = ExtResource("94_kec7f")
 offset = Vector2(-10, -15)
 
+[node name="onOffButton" type="TextureButton" parent="POWERPLANT/generator8" unique_id=61255073]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
 [node name="totalPowerLabel" type="Label" parent="POWERPLANT" unique_id=1113539170]
 layout_mode = 0
 offset_left = 323.0
@@ -3777,6 +3869,7 @@ offset_top = 1277.0
 offset_right = 718.0
 offset_bottom = 2558.0
 script = ExtResource("45_mlv25")
+floorSpecialHats = Array[int]([23, 10, 27])
 buttonOffset = Vector2(-300, -60)
 
 [node name="StoreNoBg" type="Sprite2D" parent="STORE" unique_id=1229957735]
@@ -5719,8 +5812,8 @@ offset_top = 174.34644
 offset_right = 1342.48
 offset_bottom = 1343.3464
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("35_73205")
-texture_hover = ExtResource("36_0tljd")
+texture_normal = ExtResource("155_lwxg6")
+texture_hover = ExtResource("156_2b86i")
 
 [node name="upgrade2" type="TextureButton" parent="BEACH/BeachUI" unique_id=170162363]
 z_index = 21
@@ -5730,8 +5823,8 @@ offset_top = 315.72266
 offset_right = 1342.942
 offset_bottom = 1484.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("37_mgpkq")
-texture_hover = ExtResource("38_xmrkg")
+texture_normal = ExtResource("157_hkub5")
+texture_hover = ExtResource("158_b6g1r")
 
 [node name="upgrade3" type="TextureButton" parent="BEACH/BeachUI" unique_id=784462260]
 z_index = 21
@@ -5741,8 +5834,8 @@ offset_top = 462.72266
 offset_right = 1343.942
 offset_bottom = 1631.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("39_wvlrk")
-texture_hover = ExtResource("40_engxj")
+texture_normal = ExtResource("159_hyoe7")
+texture_hover = ExtResource("160_b7yds")
 
 [node name="upgrade4" type="TextureButton" parent="BEACH/BeachUI" unique_id=1700639222]
 z_index = 21
@@ -5752,8 +5845,8 @@ offset_top = 607.72266
 offset_right = 1344.942
 offset_bottom = 1776.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("49_ga3rw")
-texture_hover = ExtResource("50_f5chs")
+texture_normal = ExtResource("161_mnra2")
+texture_hover = ExtResource("162_jjh0s")
 
 [node name="upgrade5" type="TextureButton" parent="BEACH/BeachUI" unique_id=1468395788]
 z_index = 21
@@ -5763,8 +5856,8 @@ offset_top = 764.72266
 offset_right = 1344.942
 offset_bottom = 1933.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("43_gm02q")
-texture_hover = ExtResource("44_07pt3")
+texture_normal = ExtResource("163_34ffc")
+texture_hover = ExtResource("164_5eoch")
 
 [node name="upgrade1Cost" type="Label" parent="BEACH/BeachUI" unique_id=1574109508]
 z_index = 22
@@ -5936,10 +6029,10 @@ text = "current speed: XXX"
 
 [node name="xButton" type="TextureButton" parent="BEACH/BeachUI" unique_id=1928397335]
 layout_mode = 0
-offset_left = 610.0
-offset_top = -13.0
-offset_right = 965.0
-offset_bottom = 328.0
+offset_left = 609.0
+offset_top = -12.0
+offset_right = 964.0
+offset_bottom = 329.0
 scale = Vector2(0.1531572, 0.1365385)
 texture_normal = ExtResource("62_683hg")
 texture_hover = ExtResource("63_ow8of")
@@ -5963,7 +6056,6 @@ texture_normal = ExtResource("153_aiee3")
 texture_hover = ExtResource("154_8ojta")
 
 [node name="menu" type="Sprite2D" parent="CanvasLayer" unique_id=624598921]
-visible = false
 position = Vector2(350.99997, 671)
 scale = Vector2(1.2172414, 1.470665)
 texture = ExtResource("155_f4wrh")
@@ -6021,6 +6113,40 @@ scale = Vector2(0.1531572, 0.1365385)
 texture_normal = ExtResource("62_683hg")
 texture_hover = ExtResource("63_ow8of")
 script = ExtResource("71_m4o51")
+
+[node name="hatMultiplierText" type="Sprite2D" parent="CanvasLayer/menu" unique_id=466782484]
+position = Vector2(-110.49573, -55.672085)
+scale = Vector2(0.17556886, 0.16380963)
+texture = ExtResource("175_dl2iq")
+
+[node name="hatMultiplier" type="Label" parent="CanvasLayer/menu" unique_id=1774810361]
+offset_left = -1.643034
+offset_top = -67.99645
+offset_right = 58.356964
+offset_bottom = -32.996452
+theme_override_font_sizes/font_size = 20
+text = ": XXX"
+
+[node name="hatMultiplier2" type="Label" parent="CanvasLayer/menu" unique_id=1825177471]
+offset_left = -216.06229
+offset_top = -43.517727
+offset_right = 4.9377136
+offset_bottom = -8.517727
+scale = Vector2(0.813359, 0.6376642)
+theme_override_font_sizes/font_size = 20
+text = "special hats: (per floor)"
+
+[node name="featuredHat1" type="Sprite2D" parent="CanvasLayer/menu" unique_id=29997754]
+position = Vector2(-181.39122, 8.5125885)
+scale = Vector2(0.096442506, 0.08465231)
+
+[node name="featuredHat2" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1335066358]
+position = Vector2(-101.869675, 9.519504)
+scale = Vector2(0.096442506, 0.08465231)
+
+[node name="featuredHat3" type="Sprite2D" parent="CanvasLayer/menu" unique_id=664149849]
+position = Vector2(-25.467396, 10.879433)
+scale = Vector2(0.096442506, 0.08465231)
 
 [node name="turtleCoins" type="Label" parent="CanvasLayer" unique_id=1745811126]
 unique_name_in_owner = true
@@ -6368,6 +6494,14 @@ texture_hover = ExtResource("93_4ue30")
 [connection signal="pressed" from="WHEATFIELDS/wheatUI/upgrade5" to="WHEATFIELDS" method="onUpgrade5Pressed"]
 [connection signal="pressed" from="WHEATFIELDS/wheatUI/xButton" to="WHEATFIELDS/wheatUI/xButton" method="_onPressed"]
 [connection signal="pressed" from="WHEATFIELDS/upgradesWheatfield" to="WHEATFIELDS" method="onUpgradesWheatfieldPressed"]
+[connection signal="pressed" from="POWERPLANT/generator1/onOffButton" to="POWERPLANT/generator1" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="POWERPLANT/generator2/onOffButton" to="POWERPLANT/generator2" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="POWERPLANT/generator3/onOffButton" to="POWERPLANT/generator3" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="POWERPLANT/generator4/onOffButton" to="POWERPLANT/generator4" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="POWERPLANT/generator5/onOffButton" to="POWERPLANT/generator5" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="POWERPLANT/generator6/onOffButton" to="POWERPLANT/generator6" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="POWERPLANT/generator7/onOffButton" to="POWERPLANT/generator7" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="POWERPLANT/generator8/onOffButton" to="POWERPLANT/generator8" method="_on_on_off_button_pressed"]
 [connection signal="pressed" from="STORE/upgradesStore" to="STORE" method="onUpgradesStorePressed"]
 [connection signal="pressed" from="STORE/StoreUI/upgrade1" to="STORE" method="onUpgrade1Pressed"]
 [connection signal="pressed" from="STORE/StoreUI/upgrade2" to="STORE" method="onUpgrade2Pressed"]

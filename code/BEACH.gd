@@ -37,6 +37,7 @@ var upgrade5Cost = 100
 
 func _ready() -> void:
 	super()
+
 	floorType = "workFloor"
 	turtleType = "sea"
 	updateLabels()
@@ -72,7 +73,7 @@ func onUpgrade1Pressed() -> void:
 func onUpgrade2Pressed() -> void: # button for doing what
 	if GameManager.spendCoins(upgrade2Cost):
 		upgrade2Cost = upgrade2Cost * 2
-		upgrade2Multiplier += 0.25
+		upgrade2Multiplier += 0.5
 		updateLabels()
 		requestSave()
 		

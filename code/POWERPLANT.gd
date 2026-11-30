@@ -41,6 +41,14 @@ func getUpgradesData() -> Dictionary:
 		"upgrade6Multiplier": generator6.generatorLevel,
 		"upgrade7Multiplier": generator7.generatorLevel,
 		"upgrade8Multiplier": generator8.generatorLevel,
+		"generator1On": generator1.on,
+		"generator2On": generator2.on,
+		"generator3On": generator3.on,
+		"generator4On": generator4.on,
+		"generator5On": generator5.on,
+		"generator6On": generator6.on,
+		"generator7On": generator7.on,
+		"generator8On": generator8.on,
 	}
 
 func loadUpgradesData(data: Dictionary) -> void:
@@ -60,6 +68,15 @@ func loadUpgradesData(data: Dictionary) -> void:
 	if data.has("upgrade6Multiplier"): generator6.generatorLevel = int(data["upgrade6Multiplier"])
 	if data.has("upgrade7Multiplier"): generator7.generatorLevel = int(data["upgrade7Multiplier"])
 	if data.has("upgrade8Multiplier"): generator8.generatorLevel = int(data["upgrade8Multiplier"])
+	if data.has("generator1On"): generator1.setOn(bool(data["generator1On"]))
+	if data.has("generator2On"): generator2.setOn(bool(data["generator2On"]))
+	if data.has("generator3On"): generator3.setOn(bool(data["generator3On"]))
+	if data.has("generator4On"): generator4.setOn(bool(data["generator4On"]))
+	if data.has("generator5On"): generator5.setOn(bool(data["generator5On"]))
+	if data.has("generator6On"): generator6.setOn(bool(data["generator6On"]))
+	if data.has("generator7On"): generator7.setOn(bool(data["generator7On"]))
+	if data.has("generator8On"): generator8.setOn(bool(data["generator8On"]))
+	
 	# Each generator only shows its labels if it's unlocked (see _updateLabels).
 	for generator in [generator1, generator2, generator3, generator4,
 			generator5, generator6, generator7, generator8]:

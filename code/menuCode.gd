@@ -16,14 +16,34 @@ var hatCoinCost: int = 100
 
 @onready var menu: Sprite2D = $menu
 @onready var globalMulti: Label = $menu/globalMultiplierLabel
+
+@onready var hatSpace1: Sprite2D = $menu/featuredHat1
+@onready var hatSpace2: Sprite2D = $menu/featuredHat2
+@onready var hatSpace3: Sprite2D = $menu/featuredHat3
+
+var floorNumber
+
 func _ready() -> void:
 	hatCoin.text = "Hat Coins: %d" % GameManager.hat_coins
 	hatCost.text = "COST: %d" % hatCoinCost
 	GameManager.coins_spent.connect(spawnSpentCoinsLabel)
 
+func getFloorByNumber(number: int) -> Node:
+	for f in get_parent().getFloors():
+		if f.floorNumber == number:
+			return f
+	return null
+	
 func _process(_delta: float) -> void:
+	var floor_node: Node = getFloorByNumber(int($floorSlider.value))
 	turtleCoinsLabel.text = "Turtle Coins: " + GameManager.coinCount(GameManager.turtle_coins)
 	globalMulti.text = "%.2fx" % GameManager.getGlobalMultiplier()
+	if floor_node == null or not "floorSpecialHats" in floor_node or floor_node.floorSpecialHats.size() < 3:
+		return
+	hatSpace1.texture = GameManager.hatsCentered[floor_node.floorSpecialHats[0]]
+	hatSpace2.texture = GameManager.hatsCentered[floor_node.floorSpecialHats[1]]
+	hatSpace3.texture = GameManager.hatsCentered[floor_node.floorSpecialHats[2]]
+		
 
 func spawnSpentCoinsLabel(coins: int) -> void:
 	# Same layer as the coin counter so it stays on screen.
@@ -31,7 +51,7 @@ func spawnSpentCoinsLabel(coins: int) -> void:
 	GameManager.spawnFloatingLabel(self, "-" + GameManager.coinCount(coins), pos,
 		Color(1.0, 0.26, 0.201, 1.0), 15, "SpentMoney")
 
-# ------------------------------------------------------------ shop
+# ------------------------------------------------------------ shop code code coed 
 
 func onXButtonPressed() -> void:
 	shopUI.visible = false
@@ -103,8 +123,8 @@ func updateTurtleUiPages() -> void:
 	var file2OnTop: bool = turtleFile2.z_index == 50
 	$TurtleUI/File2/TextHats.visible = file2OnTop
 	$TurtleUI/File2/hatContainer.visible = file2OnTop
-	
+
 
 
 func _onPressedMenu() -> void:
-	menu.visible = true
+	menu.visible = not menu.visible

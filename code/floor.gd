@@ -1,11 +1,17 @@
 extends Control
 
+@export var floorNumber: int = 0
+
 # base for different floors
 @export var floor_id: String = ""
 @export var worker_offset: Vector2 = Vector2(-200, -60)
 @export var worker_flip: bool = false
 @export var floorType: String = ""
 @export var turtleType: String = ""
+## What kind of floor this is, e.g. "powerplant". Every floor of the same kind
+## has the same value, even if there's more than one of it.
+
+@export var floorSpecialHats: Array[int] = [0,0,0]
 @export var buttonOffset: Vector2
 ## Size of turtles while they work on this floor (1 = normal). They go back to
 ## normal size when they leave.
