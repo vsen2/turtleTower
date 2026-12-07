@@ -1,0 +1,530 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Script" uid="uid://c7dfifirs85k7" path="res://code/MINE.gd" id="19_y57op"]
+[ext_resource type="Texture2D" uid="uid://b8t0t5p5iev1r" path="res://assets/mine-text.png" id="20_63lxy"]
+[ext_resource type="Texture2D" uid="uid://vyqe1wm4urll" path="res://assets/mine-trainTracks.png" id="22_bfu41"]
+[ext_resource type="Script" uid="uid://cx6bc568n7brl" path="res://code/trainTracks.gd" id="23_y57op"]
+[ext_resource type="Texture2D" uid="uid://dryjp60s56dq" path="res://assets/mine-rock1.png" id="24_v0wtd"]
+[ext_resource type="Texture2D" uid="uid://b2jy34fyrd45w" path="res://assets/mine-rock2.png" id="25_sgvw8"]
+[ext_resource type="Texture2D" uid="uid://dt22hjwkxwc5x" path="res://assets/mine-rock4.png" id="26_6nfnn"]
+[ext_resource type="Texture2D" uid="uid://bd4bkjlglpm3r" path="res://assets/mine-rock3.png" id="27_4ue30"]
+[ext_resource type="Texture2D" uid="uid://cfluikwes0fpe" path="res://assets/mine-pickaxe1.png" id="28_k42av"]
+[ext_resource type="Texture2D" uid="uid://dop4uaie1qgbp" path="res://assets/mine-pickaxe2.png" id="29_gr8w0"]
+[ext_resource type="Texture2D" uid="uid://dq742xpeqyiwr" path="res://assets/mine-pickaxe3.png" id="30_673bd"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI-upgradesHover.png" id="32_vrx01"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI-upgradesText.png" id="34_tc087"]
+[ext_resource type="Texture2D" uid="uid://d4a07son86dqf" path="res://assets/store-speedyTurtle.png" id="35_73205"]
+[ext_resource type="Texture2D" uid="uid://bnjwv8r8p11qm" path="res://assets/store-speedyTurtleHover.png" id="36_0tljd"]
+[ext_resource type="Texture2D" uid="uid://bxhr842gb1oe0" path="res://assets/store-feedWorkers.png" id="37_mgpkq"]
+[ext_resource type="Texture2D" uid="uid://c357puwdbyomg" path="res://assets/store-feedWorkersHover.png" id="38_xmrkg"]
+[ext_resource type="Texture2D" uid="uid://b8onj4rhd0mia" path="res://assets/store-betterApplesWhite.png" id="39_wvlrk"]
+[ext_resource type="Texture2D" uid="uid://7vxplco8ch6u" path="res://assets/store-betterApplesGrey.png" id="40_engxj"]
+[ext_resource type="Texture2D" uid="uid://cqnxglyi6bl8y" path="res://assets/mine-jackpotWhite.png" id="41_raiwf"]
+[ext_resource type="Texture2D" uid="uid://82wk4yu305vt" path="res://assets/mine-jackpotGrey.png" id="42_roort"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI-upgradesBG.png" id="43_07pt3"]
+[ext_resource type="Texture2D" uid="uid://b0ae226bpkb6l" path="res://assets/store-moreApples.png" id="43_gm02q"]
+[ext_resource type="Texture2D" uid="uid://c26tfcuf3xgsb" path="res://assets/store-moreApplesGrey.png" id="44_07pt3"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/xButton.gd" id="71_m4o51"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gm02q"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6snss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_v0wtd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_sgvw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_6nfnn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_4ue30")
+}],
+"loop": 1,
+"name": &"mining",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_v0wtd")
+}],
+"loop": 1,
+"name": &"notMining",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k8oh1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_k42av")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_gr8w0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_673bd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_gr8w0")
+}],
+"loop": 1,
+"name": &"DEFAULT",
+"speed": 4.0
+}]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
+
+[node name="MINE" type="Control" unique_id=561868939]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 9.0
+offset_right = 725.0
+offset_bottom = 1288.0
+script = ExtResource("19_y57op")
+worker_offset = Vector2(-135, -45)
+worker_flip = true
+buttonOffset = Vector2(-250, -99)
+
+[node name="TheMine" type="Sprite2D" parent="." unique_id=1775904572]
+position = Vector2(169, 60)
+scale = Vector2(0.18038498, 0.15711285)
+texture = ExtResource("20_63lxy")
+
+[node name="Rocks" type="Sprite2D" parent="." unique_id=42756874]
+visible = false
+position = Vector2(354.125, 2986.3127)
+scale = Vector2(0.37261903, 0.15412623)
+texture = SubResource("CompressedTexture2D_gm02q")
+
+[node name="Rocks3" type="Sprite2D" parent="." unique_id=1812265107]
+visible = false
+position = Vector2(354.125, 3476.3127)
+scale = Vector2(0.37261903, 0.15412623)
+texture = SubResource("CompressedTexture2D_gm02q")
+
+[node name="Rocks2" type="Sprite2D" parent="." unique_id=327818512]
+visible = false
+position = Vector2(353.12497, 3705.3127)
+scale = Vector2(0.37261903, 0.15412623)
+texture = SubResource("CompressedTexture2D_gm02q")
+
+[node name="Rocks4" type="Sprite2D" parent="." unique_id=580728311]
+visible = false
+position = Vector2(352.125, 3229.3125)
+scale = Vector2(0.37261903, 0.15412623)
+texture = SubResource("CompressedTexture2D_gm02q")
+
+[node name="Rocks5" type="Sprite2D" parent="." unique_id=1475961898]
+visible = false
+position = Vector2(355.12497, 2745.3125)
+scale = Vector2(0.37261903, 0.15412623)
+texture = SubResource("CompressedTexture2D_gm02q")
+
+[node name="LineNoBg" type="Sprite2D" parent="." unique_id=966892866]
+position = Vector2(346.84503, 378.10107)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg5" type="Sprite2D" parent="." unique_id=1174345645]
+position = Vector2(363, 124.000015)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg2" type="Sprite2D" parent="." unique_id=1960956491]
+position = Vector2(360.84503, 671.1011)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg3" type="Sprite2D" parent="." unique_id=620346352]
+position = Vector2(357.84503, 971.1008)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg4" type="Sprite2D" parent="." unique_id=924993338]
+position = Vector2(356.84503, 1251.4543)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="TrainTracks1" type="Sprite2D" parent="." unique_id=1824153287]
+position = Vector2(339.84503, 283.10034)
+scale = Vector2(0.47093242, 0.21574041)
+texture = ExtResource("22_bfu41")
+script = ExtResource("23_y57op")
+
+[node name="rock" type="AnimatedSprite2D" parent="TrainTracks1" unique_id=201378433]
+z_index = 15
+position = Vector2(27.189348, -70.95902)
+scale = Vector2(0.23111151, 0.5368016)
+sprite_frames = SubResource("SpriteFrames_6snss")
+animation = &"mining"
+frame_progress = 0.48951423
+
+[node name="pickaxe" type="AnimatedSprite2D" parent="TrainTracks1" unique_id=985234724]
+visible = false
+z_index = 16
+position = Vector2(-21.649889, -89.50058)
+scale = Vector2(0.23111151, 0.5368016)
+sprite_frames = SubResource("SpriteFrames_k8oh1")
+animation = &"DEFAULT"
+frame_progress = 0.35203403
+
+[node name="TrainTracks2" type="Sprite2D" parent="." unique_id=1131071358]
+position = Vector2(337.84503, 573.10034)
+scale = Vector2(0.47093242, 0.21574041)
+texture = ExtResource("22_bfu41")
+script = ExtResource("23_y57op")
+baseCost = 40
+
+[node name="rock" type="AnimatedSprite2D" parent="TrainTracks2" unique_id=1270267395]
+z_index = 15
+position = Vector2(27.604797, -69.52637)
+scale = Vector2(0.23111151, 0.5368016)
+sprite_frames = SubResource("SpriteFrames_6snss")
+animation = &"mining"
+frame_progress = 0.13946219
+
+[node name="pickaxe" type="AnimatedSprite2D" parent="TrainTracks2" unique_id=1496125498]
+visible = false
+z_index = 16
+position = Vector2(-21.23444, -88.067924)
+scale = Vector2(0.23111151, 0.5368016)
+sprite_frames = SubResource("SpriteFrames_k8oh1")
+animation = &"DEFAULT"
+frame_progress = 0.9038054
+
+[node name="TrainTracks3" type="Sprite2D" parent="." unique_id=869645848]
+position = Vector2(348.84503, 878.10034)
+scale = Vector2(0.47093242, 0.21574041)
+texture = ExtResource("22_bfu41")
+script = ExtResource("23_y57op")
+baseCost = 80
+
+[node name="rock" type="AnimatedSprite2D" parent="TrainTracks3" unique_id=1923985065]
+z_index = 15
+position = Vector2(27.604797, -69.52637)
+scale = Vector2(0.23111151, 0.5368016)
+sprite_frames = SubResource("SpriteFrames_6snss")
+animation = &"mining"
+frame_progress = 0.13946219
+
+[node name="pickaxe" type="AnimatedSprite2D" parent="TrainTracks3" unique_id=1004682315]
+visible = false
+z_index = 16
+position = Vector2(-21.23444, -88.067924)
+scale = Vector2(0.23111151, 0.5368016)
+sprite_frames = SubResource("SpriteFrames_k8oh1")
+animation = &"DEFAULT"
+frame_progress = 0.9038054
+
+[node name="TrainTracks4" type="Sprite2D" parent="." unique_id=969698093]
+position = Vector2(342.84503, 1157.4536)
+scale = Vector2(0.47093242, 0.21574041)
+texture = ExtResource("22_bfu41")
+script = ExtResource("23_y57op")
+baseCost = 160
+
+[node name="rock" type="AnimatedSprite2D" parent="TrainTracks4" unique_id=1512161757]
+z_index = 15
+position = Vector2(27.604797, -69.52637)
+scale = Vector2(0.23111151, 0.5368016)
+sprite_frames = SubResource("SpriteFrames_6snss")
+animation = &"mining"
+frame_progress = 0.13946219
+
+[node name="pickaxe" type="AnimatedSprite2D" parent="TrainTracks4" unique_id=1817639711]
+visible = false
+z_index = 16
+position = Vector2(-21.23444, -88.067924)
+scale = Vector2(0.23111151, 0.5368016)
+sprite_frames = SubResource("SpriteFrames_k8oh1")
+animation = &"DEFAULT"
+frame_progress = 0.9038054
+
+[node name="upgradesMine" type="TextureButton" parent="." unique_id=1498263359]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 28.0
+offset_right = 1469.0
+offset_bottom = 542.33105
+scale = Vector2(0.14273988, 0.16455439)
+texture_normal = ExtResource("31_akjxb")
+texture_hover = ExtResource("32_vrx01")
+
+[node name="mineUI" type="Control" parent="." unique_id=1603693312]
+visible = false
+z_index = 50
+anchors_preset = 0
+offset_left = -3.0
+offset_top = 233.0
+offset_right = 695.0
+offset_bottom = 1157.0
+
+[node name="UiUpgradesBg2" type="Sprite2D" parent="mineUI" unique_id=1323968696]
+position = Vector2(352.625, 428.99994)
+scale = Vector2(1.4973059, 1.6321068)
+texture = ExtResource("43_07pt3")
+
+[node name="BackImage" type="Sprite2D" parent="mineUI" unique_id=2063979471]
+z_index = 20
+position = Vector2(363.69202, 443.5976)
+scale = Vector2(1.5503967, 1.6441398)
+texture = SubResource("CompressedTexture2D_roort")
+
+[node name="Upgrades" type="Sprite2D" parent="mineUI" unique_id=1106351048]
+z_index = 21
+position = Vector2(205.94205, 47.722534)
+scale = Vector2(0.2630435, 0.28794006)
+texture = ExtResource("34_tc087")
+
+[node name="upgrade1" type="TextureButton" parent="mineUI" unique_id=1896765284]
+z_index = 21
+layout_mode = 0
+offset_left = 60.48004
+offset_top = 127.34637
+offset_right = 1366.48
+offset_bottom = 1296.3463
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("35_73205")
+texture_hover = ExtResource("36_0tljd")
+
+[node name="upgrade2" type="TextureButton" parent="mineUI" unique_id=336581085]
+z_index = 21
+layout_mode = 0
+offset_left = 60.94203
+offset_top = 268.7226
+offset_right = 1366.942
+offset_bottom = 1437.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("37_mgpkq")
+texture_hover = ExtResource("38_xmrkg")
+
+[node name="upgrade3" type="TextureButton" parent="mineUI" unique_id=194562622]
+z_index = 21
+layout_mode = 0
+offset_left = 61.94203
+offset_top = 415.7226
+offset_right = 1367.942
+offset_bottom = 1584.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("39_wvlrk")
+texture_hover = ExtResource("40_engxj")
+
+[node name="upgrade4" type="TextureButton" parent="mineUI" unique_id=1650587670]
+z_index = 21
+layout_mode = 0
+offset_left = 62.94203
+offset_top = 560.7226
+offset_right = 1368.942
+offset_bottom = 1729.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("41_raiwf")
+texture_hover = ExtResource("42_roort")
+
+[node name="upgrade5" type="TextureButton" parent="mineUI" unique_id=933525678]
+z_index = 21
+layout_mode = 0
+offset_left = 62.94203
+offset_top = 717.7226
+offset_right = 1368.942
+offset_bottom = 1886.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("43_gm02q")
+texture_hover = ExtResource("44_07pt3")
+
+[node name="upgrade1Cost" type="Label" parent="mineUI" unique_id=2084582507]
+z_index = 22
+layout_mode = 0
+offset_left = 219.94203
+offset_top = 138.72253
+offset_right = 346.94202
+offset_bottom = 219.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade1Desc" type="Label" parent="mineUI" unique_id=890456557]
+z_index = 22
+layout_mode = 0
+offset_left = 221.94203
+offset_top = 173.72253
+offset_right = 573.942
+offset_bottom = 212.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increases cart speed"
+
+[node name="upgrade1Value" type="Label" parent="mineUI" unique_id=123786058]
+z_index = 22
+layout_mode = 0
+offset_left = 220.94203
+offset_top = 207.72253
+offset_right = 572.942
+offset_bottom = 246.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade2Cost" type="Label" parent="mineUI" unique_id=1778059965]
+z_index = 22
+layout_mode = 0
+offset_left = 221.94203
+offset_top = 272.72253
+offset_right = 348.94202
+offset_bottom = 353.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade2Desc" type="Label" parent="mineUI" unique_id=1811323883]
+z_index = 22
+layout_mode = 0
+offset_left = 221.94203
+offset_top = 311.72253
+offset_right = 573.942
+offset_bottom = 350.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increases mining speed"
+
+[node name="upgrade2Value" type="Label" parent="mineUI" unique_id=2094505442]
+z_index = 22
+layout_mode = 0
+offset_left = 223.94203
+offset_top = 347.72253
+offset_right = 575.942
+offset_bottom = 386.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade3Cost" type="Label" parent="mineUI" unique_id=1104046606]
+z_index = 22
+layout_mode = 0
+offset_left = 222.94203
+offset_top = 424.72253
+offset_right = 349.94202
+offset_bottom = 505.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade3Desc" type="Label" parent="mineUI" unique_id=1837741434]
+z_index = 22
+layout_mode = 0
+offset_left = 222.94203
+offset_top = 463.72253
+offset_right = 574.942
+offset_bottom = 544.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increases value of ore"
+
+[node name="upgrade3Value" type="Label" parent="mineUI" unique_id=765560080]
+z_index = 22
+layout_mode = 0
+offset_left = 224.94203
+offset_top = 499.72253
+offset_right = 576.942
+offset_bottom = 538.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current value: XXX"
+
+[node name="upgrade4Cost" type="Label" parent="mineUI" unique_id=1745665091]
+z_index = 22
+layout_mode = 0
+offset_left = 223.94203
+offset_top = 567.72253
+offset_right = 350.94202
+offset_bottom = 648.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade4Desc" type="Label" parent="mineUI" unique_id=1559372416]
+z_index = 22
+layout_mode = 0
+offset_left = 223.94203
+offset_top = 606.72253
+offset_right = 590.942
+offset_bottom = 645.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increase chance of jackpot!"
+
+[node name="upgrade4Value" type="Label" parent="mineUI" unique_id=1195340005]
+z_index = 22
+layout_mode = 0
+offset_left = 225.94203
+offset_top = 642.72253
+offset_right = 577.942
+offset_bottom = 681.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade5Cost" type="Label" parent="mineUI" unique_id=1072506771]
+z_index = 22
+layout_mode = 0
+offset_left = 227.94203
+offset_top = 727.72253
+offset_right = 354.94202
+offset_bottom = 808.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade5Desc" type="Label" parent="mineUI" unique_id=1455066841]
+z_index = 22
+layout_mode = 0
+offset_left = 227.94203
+offset_top = 766.72253
+offset_right = 649.942
+offset_bottom = 805.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Adds another cart for extra ore"
+
+[node name="upgrade5Value" type="Label" parent="mineUI" unique_id=632107722]
+z_index = 22
+layout_mode = 0
+offset_left = 229.94203
+offset_top = 802.72253
+offset_right = 581.942
+offset_bottom = 841.72253
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="xButton" type="TextureButton" parent="mineUI" unique_id=1168950743]
+layout_mode = 0
+offset_left = 629.0
+offset_top = -53.0
+offset_right = 984.0
+offset_bottom = 288.0
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+script = ExtResource("71_m4o51")
+
+[connection signal="pressed" from="upgradesMine" to="." method="onUpgradesMinePressed"]
+[connection signal="pressed" from="mineUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="mineUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="mineUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="mineUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="mineUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="mineUI/xButton" to="mineUI/xButton" method="_onPressed"]

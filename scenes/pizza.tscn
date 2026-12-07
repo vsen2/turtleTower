@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cwv5baunuptb"]
+
+[ext_resource type="Script" uid="uid://cwey417tvkfd5" path="res://code/pizza.gd" id="1_uf726"]
+[ext_resource type="Texture2D" uid="uid://bk7x8pcjy4j4d" path="res://assets/pizzaStore-dough.png" id="2_nik0w"]
+[ext_resource type="Texture2D" uid="uid://hkukyglu5hes" path="res://assets/pizzaStore-flatDough.png" id="3_hkf1d"]
+[ext_resource type="Texture2D" uid="uid://cs4frw465l38x" path="res://assets/pizzaStore-flatPizza.png" id="4_8et1a"]
+[ext_resource type="Texture2D" uid="uid://dq86skmi8gcep" path="res://assets/pizzaStore-sauce.png" id="5_pne31"]
+[ext_resource type="Texture2D" uid="uid://dciyjpk7ie17x" path="res://assets/pizzaStore-cheese.png" id="6_iehja"]
+[ext_resource type="Texture2D" uid="uid://qjhbtxfm0u43" path="res://assets/pizzaStore-carrotTopping.png" id="7_by1q6"]
+[ext_resource type="Texture2D" uid="uid://bm0iv0ejt7wen" path="res://assets/pizzaStore-pepperGreen.png" id="8_2woqp"]
+[ext_resource type="Texture2D" uid="uid://4aeouvnjjl18" path="res://assets/pizzaStore-redPepper.png" id="9_ketk8"]
+
+[node name="pizza2D" type="Node2D" unique_id=1136894084]
+z_index = 10
+scale = Vector2(0.1528149, 0.17798677)
+script = ExtResource("1_uf726")
+
+[node name="PizzaStoreDough" type="Sprite2D" parent="." unique_id=1711947545]
+position = Vector2(13, -26)
+texture = ExtResource("2_nik0w")
+
+[node name="PizzaStoreFlatDough" type="Sprite2D" parent="." unique_id=392785302]
+visible = false
+position = Vector2(5, -86)
+texture = ExtResource("3_hkf1d")
+
+[node name="PizzaStoreFlatPizza" type="Sprite2D" parent="." unique_id=1530831149]
+visible = false
+position = Vector2(5, -86)
+texture = ExtResource("4_8et1a")
+
+[node name="PizzaStoreSauce" type="Sprite2D" parent="." unique_id=2053452676]
+visible = false
+position = Vector2(5, -86)
+texture = ExtResource("5_pne31")
+
+[node name="PizzaStoreCheese" type="Sprite2D" parent="." unique_id=1785673254]
+visible = false
+position = Vector2(-7, -96)
+texture = ExtResource("6_iehja")
+
+[node name="toppings" type="Control" parent="." unique_id=1474694450]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="carrotPizza" type="Sprite2D" parent="toppings" unique_id=1819552799]
+position = Vector2(-249.66943, -1.3636551)
+rotation = 0.3228859
+scale = Vector2(0.21550208, 0.25738564)
+texture = ExtResource("7_by1q6")
+
+[node name="carrotPizza2" type="Sprite2D" parent="toppings" unique_id=403663862]
+position = Vector2(87.71071, 9.834705)
+rotation = -0.3403392
+scale = Vector2(0.20029925, 0.23778558)
+texture = ExtResource("7_by1q6")
+flip_h = true
+
+[node name="pizzaPepper1" type="Sprite2D" parent="toppings" unique_id=1993172539]
+position = Vector2(-74, -0.9999962)
+scale = Vector2(0.15226284, 0.1545124)
+texture = ExtResource("8_2woqp")
+
+[node name="pizzaPepper4" type="Sprite2D" parent="toppings" unique_id=1323229089]
+position = Vector2(37.874985, -74.1875)
+scale = Vector2(0.12881681, 0.14168091)
+texture = ExtResource("8_2woqp")
+
+[node name="pizzaPepper2" type="Sprite2D" parent="toppings" unique_id=223116605]
+position = Vector2(212, -59.000004)
+scale = Vector2(0.1313386, 0.14162746)
+texture = ExtResource("9_ketk8")
+
+[node name="pizzaPepper3" type="Sprite2D" parent="toppings" unique_id=1209630527]
+position = Vector2(-136, -68)
+scale = Vector2(0.13329813, 0.1339954)
+texture = ExtResource("9_ketk8")
+flip_h = true

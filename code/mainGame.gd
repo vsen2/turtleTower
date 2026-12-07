@@ -6,10 +6,18 @@ extends Node2D
 ##   floorNavigator.gd - the floor slider, mouse wheel and camera
 ##   shopUI.gd         - the on-screen UI (coins, shop, turtle menu tabs)
 ##   floor.gd          - worker position / spot index for each floor
+##   tower.gd          - which floor is on which level, and the + build buttons
+##   scenes/floors/    - every floor (except the turtle pen) has its own scene now
 
 const SaveSystem = preload("res://code/saveSystem.gd")
 const TurtleMenus = preload("res://code/turtleMenus.gd")
 const FloorNavigator = preload("res://code/floorNavigator.gd")
+const Tower = preload("res://code/tower.gd")
+
+## Preset loadout: a NEW game starts with every floor in the old order (no progress).
+## Turn off to start with only the turtle pen, and pick each floor with the + buttons.
+## Existing saves keep whatever tower they already have.
+@export var usePresetFloors: bool = true
 
 @onready var camera: Camera2D = $Camera2D
 @onready var ui: CanvasLayer = $CanvasLayer
@@ -17,6 +25,7 @@ const FloorNavigator = preload("res://code/floorNavigator.gd")
 var saveSystem: Node
 var turtleMenus: Node
 var floorNavigator: Node
+var tower: Node
 # code code code cdodecode S:dksdf;ls;dcdee cdeo code code coed coe ddoasdocodewoco eco edo coed oecoe cod code ecode code coce co ceoc eofc oco sdfsdfcode code code cide cide ciesfkjhshbsljlksjsekjdhorufhwer
 func _ready() -> void:
 	print("mainGame _ready...")
@@ -30,14 +39,26 @@ func _ready() -> void:
 	turtleMenus.name = "TurtleMenus"
 	add_child(turtleMenus)
 
+	# Build the floors before anything looks for them (floor navigator, loading).
+	tower = Tower.new()
+	tower.name = "Tower"
+	add_child(tower)
+	var saveData: Dictionary = saveSystem.readSaveData()
+	tower.buildTower(saveSystem.getTowerLayout(saveData, usePresetFloors))
+
 	floorNavigator = FloorNavigator.new()
 	floorNavigator.name = "FloorNavigator"
+	floorNavigator.floorLimits = Vector2(Tower.MAX_LEVEL, Tower.MIN_LEVEL)
 	floorNavigator.camera = camera
 	floorNavigator.slider = $CanvasLayer/floorSlider
 	floorNavigator.label = $CanvasLayer/floorLabel
 	add_child(floorNavigator)
 	floorNavigator.floor_changed.connect(ui.updateSpecialHats)
 	ui.updateSpecialHats(floorNavigator.floorLevel)
+
+	# Loads the save AND builds every spot's unlock/add buttons (via updateUiState).
+	saveSystem.loadGame(saveData)
+	GameManager.hats_changed.connect(saveGame)
 
 	# Autosave every 5 seconds so earned coins aren't lost.
 	var autosave := Timer.new()

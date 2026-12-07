@@ -1,0 +1,343 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI-upgradesHover.png" id="32_vrx01"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI-upgradesText.png" id="34_tc087"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI-upgradesBG.png" id="43_07pt3"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/xButton.gd" id="71_m4o51"]
+[ext_resource type="Texture2D" uid="uid://5d2xsrp8vkbd" path="res://assets/beach-buttonSpeed.png" id="155_lwxg6"]
+[ext_resource type="Texture2D" uid="uid://dho1nuym76mm0" path="res://assets/beach-buttonSpeedHover.png" id="156_2b86i"]
+[ext_resource type="Texture2D" uid="uid://6aeq5b3q04aj" path="res://assets/beach-buttonCola.png" id="157_hkub5"]
+[ext_resource type="Texture2D" uid="uid://drqxfce5mrkx0" path="res://assets/beach-buttonColaHover.png" id="158_b6g1r"]
+[ext_resource type="Texture2D" uid="uid://bi6o5px6ytab3" path="res://assets/beach-buttonStrength.png" id="159_hyoe7"]
+[ext_resource type="Texture2D" uid="uid://brbe8aswa5kx6" path="res://assets/beach-buttonStrengthHover.png" id="160_b7yds"]
+[ext_resource type="Texture2D" uid="uid://cbevjtkmc2qmp" path="res://assets/beach-buttonHidden.png" id="161_mnra2"]
+[ext_resource type="Texture2D" uid="uid://c0jscn4nvxo5o" path="res://assets/beach-buttonHiddenHover.png" id="162_jjh0s"]
+[ext_resource type="Texture2D" uid="uid://d3ttw0uuxd0yy" path="res://assets/beach-buttonMoreGarbage.png" id="163_34ffc"]
+[ext_resource type="Texture2D" uid="uid://bkc5yrp33xws1" path="res://assets/beach-buttonMoreGarbageHover.png" id="164_5eoch"]
+[ext_resource type="Texture2D" uid="uid://cno5tismasru" path="res://assets/mailDelivery-titleText.png" id="166_2b86i"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
+
+[node name="MAILDELIVERY" type="Control" unique_id=946632695]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -12.0
+offset_right = 721.0
+offset_bottom = 1269.0
+
+[node name="LineNoBg" type="Sprite2D" parent="." unique_id=758565222]
+z_index = 8
+z_as_relative = false
+position = Vector2(372, 958.0001)
+scale = Vector2(0.38928586, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg3" type="Sprite2D" parent="." unique_id=1188303540]
+z_index = 8
+z_as_relative = false
+position = Vector2(374, 681)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg4" type="Sprite2D" parent="." unique_id=1841673199]
+z_index = 8
+z_as_relative = false
+position = Vector2(368.87503, 411.37537)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg5" type="Sprite2D" parent="." unique_id=1563240326]
+z_index = 8
+z_as_relative = false
+position = Vector2(373.87503, 147.37512)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg6" type="Sprite2D" parent="." unique_id=2136070003]
+z_index = 8
+z_as_relative = false
+position = Vector2(364, 1243)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="upgradesMailDelivery" type="TextureButton" parent="." unique_id=1140869595]
+layout_mode = 0
+offset_left = 350.99997
+offset_top = 54.0
+offset_right = 1481.0
+offset_bottom = 568.33105
+scale = Vector2(0.14273988, 0.16455439)
+texture_normal = ExtResource("31_akjxb")
+texture_hover = ExtResource("32_vrx01")
+
+[node name="MailDeliveryUI" type="Control" parent="." unique_id=72344922]
+visible = false
+z_index = 200
+anchors_preset = 0
+offset_left = 27.0
+offset_top = 197.0
+offset_right = 723.0
+offset_bottom = 1180.0
+
+[node name="UiUpgradesBg" type="Sprite2D" parent="MailDeliveryUI" unique_id=1668577723]
+position = Vector2(332.99997, 478.49994)
+scale = Vector2(1.5215516, 1.6672238)
+texture = ExtResource("43_07pt3")
+
+[node name="BackImage" type="Sprite2D" parent="MailDeliveryUI" unique_id=1159969521]
+z_index = 20
+position = Vector2(339.69202, 490.59766)
+scale = Vector2(1.5503967, 1.6441398)
+texture = SubResource("CompressedTexture2D_roort")
+
+[node name="Upgrades" type="Sprite2D" parent="MailDeliveryUI" unique_id=1780461125]
+z_index = 21
+position = Vector2(181.94205, 94.72266)
+scale = Vector2(0.2630435, 0.28794006)
+texture = ExtResource("34_tc087")
+
+[node name="upgrade1" type="TextureButton" parent="MailDeliveryUI" unique_id=225356053]
+z_index = 21
+layout_mode = 0
+offset_left = 36.48004
+offset_top = 174.34644
+offset_right = 1342.48
+offset_bottom = 1343.3464
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("155_lwxg6")
+texture_hover = ExtResource("156_2b86i")
+
+[node name="upgrade2" type="TextureButton" parent="MailDeliveryUI" unique_id=846001841]
+z_index = 21
+layout_mode = 0
+offset_left = 36.94203
+offset_top = 315.72266
+offset_right = 1342.942
+offset_bottom = 1484.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("157_hkub5")
+texture_hover = ExtResource("158_b6g1r")
+
+[node name="upgrade3" type="TextureButton" parent="MailDeliveryUI" unique_id=345327346]
+z_index = 21
+layout_mode = 0
+offset_left = 37.94203
+offset_top = 462.72266
+offset_right = 1343.942
+offset_bottom = 1631.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("159_hyoe7")
+texture_hover = ExtResource("160_b7yds")
+
+[node name="upgrade4" type="TextureButton" parent="MailDeliveryUI" unique_id=742547360]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 607.72266
+offset_right = 1344.942
+offset_bottom = 1776.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("161_mnra2")
+texture_hover = ExtResource("162_jjh0s")
+
+[node name="upgrade5" type="TextureButton" parent="MailDeliveryUI" unique_id=676525715]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 764.72266
+offset_right = 1344.942
+offset_bottom = 1933.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("163_34ffc")
+texture_hover = ExtResource("164_5eoch")
+
+[node name="upgrade1Cost" type="Label" parent="MailDeliveryUI" unique_id=719137125]
+z_index = 22
+layout_mode = 0
+offset_left = 195.94202
+offset_top = 185.72266
+offset_right = 322.94202
+offset_bottom = 266.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade1Desc" type="Label" parent="MailDeliveryUI" unique_id=1750039123]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 220.72266
+offset_right = 549.942
+offset_bottom = 259.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Faster walking speed"
+
+[node name="upgrade1Value" type="Label" parent="MailDeliveryUI" unique_id=910913756]
+z_index = 22
+layout_mode = 0
+offset_left = 196.94202
+offset_top = 254.72266
+offset_right = 548.942
+offset_bottom = 293.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade2Cost" type="Label" parent="MailDeliveryUI" unique_id=1759167040]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 319.72266
+offset_right = 324.94202
+offset_bottom = 400.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade2Desc" type="Label" parent="MailDeliveryUI" unique_id=1053788008]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 358.72266
+offset_right = 549.942
+offset_bottom = 397.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "More valuable garbage"
+
+[node name="upgrade2Value" type="Label" parent="MailDeliveryUI" unique_id=560736680]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 394.72266
+offset_right = 551.942
+offset_bottom = 433.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade3Cost" type="Label" parent="MailDeliveryUI" unique_id=1228410486]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 471.72266
+offset_right = 325.94202
+offset_bottom = 552.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade3Desc" type="Label" parent="MailDeliveryUI" unique_id=944858541]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 510.72266
+offset_right = 550.942
+offset_bottom = 549.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Turtle strength"
+
+[node name="upgrade3Value" type="Label" parent="MailDeliveryUI" unique_id=37121650]
+z_index = 22
+layout_mode = 0
+offset_left = 200.94202
+offset_top = 546.72266
+offset_right = 552.942
+offset_bottom = 585.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current multiplier: XXX"
+
+[node name="upgrade4Cost" type="Label" parent="MailDeliveryUI" unique_id=324393261]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 614.72266
+offset_right = 326.94202
+offset_bottom = 695.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX"
+
+[node name="upgrade4Desc" type="Label" parent="MailDeliveryUI" unique_id=13715176]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 653.72266
+offset_right = 554.942
+offset_bottom = 692.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Garbage Treasures"
+
+[node name="upgrade4Value" type="Label" parent="MailDeliveryUI" unique_id=806450645]
+z_index = 22
+layout_mode = 0
+offset_left = 201.94202
+offset_top = 689.72266
+offset_right = 553.942
+offset_bottom = 728.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade5Cost" type="Label" parent="MailDeliveryUI" unique_id=1363805270]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 774.72266
+offset_right = 330.94202
+offset_bottom = 813.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX"
+
+[node name="upgrade5Desc" type="Label" parent="MailDeliveryUI" unique_id=950706235]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 813.72266
+offset_right = 558.942
+offset_bottom = 852.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Find a dirtier beach"
+
+[node name="upgrade5Value" type="Label" parent="MailDeliveryUI" unique_id=1170475578]
+z_index = 22
+layout_mode = 0
+offset_left = 205.94202
+offset_top = 849.72266
+offset_right = 557.942
+offset_bottom = 888.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="xButton" type="TextureButton" parent="MailDeliveryUI" unique_id=475367895]
+layout_mode = 0
+offset_left = 609.0
+offset_top = -12.0
+offset_right = 964.0
+offset_bottom = 329.0
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+script = ExtResource("71_m4o51")
+
+[node name="MailDeliveryTitleText" type="Sprite2D" parent="." unique_id=1642533207]
+position = Vector2(208, 225.99988)
+scale = Vector2(0.2830073, 0.34885788)
+texture = ExtResource("166_2b86i")
+
+[connection signal="pressed" from="MailDeliveryUI/xButton" to="MailDeliveryUI/xButton" method="_onPressed"]

@@ -1,0 +1,829 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI-upgradesHover.png" id="32_vrx01"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI-upgradesText.png" id="34_tc087"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI-upgradesBG.png" id="43_07pt3"]
+[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store-timer.png" id="49_ga3rw"]
+[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store-timerHover.png" id="50_f5chs"]
+[ext_resource type="Texture2D" uid="uid://ny653qmcrf3q" path="res://assets/wheatfields-text2.png" id="55_07pt3"]
+[ext_resource type="Script" uid="uid://v132k62w1d4v" path="res://code/WHEATFIELDS.gd" id="55_37xlc"]
+[ext_resource type="Texture2D" uid="uid://d33ssv06f8lkh" path="res://assets/wheatfields-chute.png" id="57_eh25q"]
+[ext_resource type="Script" uid="uid://cl0isj5iflj1y" path="res://code/wheatChute.gd" id="58_joh2r"]
+[ext_resource type="Texture2D" uid="uid://bn224kyns7uq4" path="res://assets/wheatfields-flourMachineText.png" id="59_pfcs8"]
+[ext_resource type="Texture2D" uid="uid://c5srh182c35lt" path="res://assets/wheatfields-wheatPlant02.png" id="59_yton5"]
+[ext_resource type="Texture2D" uid="uid://ckd54e7qs6c5u" path="res://assets/wheatfields-wheatPlant01.png" id="60_4ahvx"]
+[ext_resource type="Texture2D" uid="uid://b2qhci5ksqhqm" path="res://assets/wheatfields-wheatPlant03.png" id="61_2cr71"]
+[ext_resource type="Texture2D" uid="uid://bu1mh4u66nhkj" path="res://assets/wheatfields-scythe.png" id="62_1hbcg"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Texture2D" uid="uid://ibow1b472hc8" path="res://assets/wheatfields-wheat.png" id="62_m4o51"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Texture2D" uid="uid://vs2tjbfl8vgc" path="res://assets/wheatfields-machineLeg.png" id="64_jp61a"]
+[ext_resource type="Texture2D" uid="uid://bkmq11nscxhkc" path="res://assets/wheatfields-machine.png" id="65_esrwe"]
+[ext_resource type="Texture2D" uid="uid://21xj7m1ju42i" path="res://assets/wheatfields-gear.png" id="66_4b36k"]
+[ext_resource type="Texture2D" uid="uid://dyttgh2l0jmn1" path="res://assets/wheatfields-dropper.png" id="69_1v8b0"]
+[ext_resource type="Texture2D" uid="uid://cqyetrd6ta0hg" path="res://assets/upgradesWheatfields-fasterScythe.png" id="70_kqx4a"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/xButton.gd" id="71_m4o51"]
+[ext_resource type="Texture2D" uid="uid://gfcwm85ai7uw" path="res://assets/upgradesWheatfields-fasterScytheHover.png.png" id="71_pfcs8"]
+[ext_resource type="Texture2D" uid="uid://2r8tg1xfiejs" path="res://assets/upgradesWheatfields-betterWheat.png.png" id="72_50d7c"]
+[ext_resource type="Texture2D" uid="uid://cfmht303wmenb" path="res://assets/upgradesWheatfields-betterWheatHover.png.png" id="73_ruytr"]
+[ext_resource type="Texture2D" uid="uid://cile6u0ont8tc" path="res://assets/upgradesWheatfields-NutrientsHover.png" id="76_la3dr"]
+[ext_resource type="Texture2D" uid="uid://gmn84tu71fgd" path="res://assets/upgradesWheatfields-NutritentsHover.png.png" id="77_hcsi8"]
+[ext_resource type="Texture2D" uid="uid://yvh3hmkjsx7t" path="res://assets/upgradesWheatfields-doubleWheat.png" id="78_wi1le"]
+[ext_resource type="Texture2D" uid="uid://ciwar42wiilyu" path="res://assets/upgradesWheatfields-doubleWheatHover.png" id="79_o7pr5"]
+
+[node name="WHEATFIELDS" type="Control" unique_id=68914919]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 15.0
+offset_right = 726.0
+offset_bottom = 1294.0
+script = ExtResource("55_37xlc")
+worker_offset = Vector2(-70, -60)
+buttonOffset = Vector2(-50, -50)
+
+[node name="WheatfieldsFlourMachineText" type="Sprite2D" parent="." unique_id=1054401900]
+position = Vector2(197, 1019)
+scale = Vector2(0.307815, 0.28656125)
+texture = ExtResource("59_pfcs8")
+
+[node name="WheatfieldsText2" type="Sprite2D" parent="." unique_id=214985119]
+position = Vector2(171.00002, 59.812363)
+scale = Vector2(0.2957317, 0.31271428)
+texture = ExtResource("55_07pt3")
+
+[node name="LineNoBg" type="Sprite2D" parent="." unique_id=2024532751]
+position = Vector2(362, 391)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg5" type="Sprite2D" parent="." unique_id=781545047]
+position = Vector2(363, 124.000015)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg2" type="Sprite2D" parent="." unique_id=1969963446]
+position = Vector2(360, 660)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg3" type="Sprite2D" parent="." unique_id=1211406992]
+position = Vector2(357.84503, 971.1008)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg4" type="Sprite2D" parent="." unique_id=22396742]
+position = Vector2(356.84503, 1251.4543)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="WheatfieldsChute" type="Sprite2D" parent="." unique_id=814094340]
+z_index = 30
+position = Vector2(615, 324)
+scale = Vector2(0.18315507, 0.17450981)
+texture = ExtResource("57_eh25q")
+script = ExtResource("58_joh2r")
+
+[node name="wheatGroup1" type="Control" parent="WheatfieldsChute" unique_id=2105330561]
+layout_mode = 3
+anchor_left = -3.811
+anchor_top = -0.81100005
+anchor_right = -3.811
+anchor_bottom = -0.81100005
+offset_left = -567.2405
+offset_top = -1236.21
+offset_right = -527.2405
+offset_bottom = -1196.21
+
+[node name="WheatfieldsWheatPlant08" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=2059808841]
+z_index = -3
+position = Vector2(1626.1261, 920.72)
+scale = Vector2(0.5813508, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant01" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=1413023121]
+z_index = -3
+position = Vector2(1249.3959, 1161.3917)
+scale = Vector2(0.54207855, 0.7139902)
+texture = ExtResource("60_4ahvx")
+
+[node name="WheatfieldsWheatPlant07" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=37978776]
+z_index = -3
+position = Vector2(2450.5637, 1000.9437)
+scale = Vector2(0.5966807, 0.811618)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant06" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=340717880]
+z_index = -3
+position = Vector2(3067.527, 1029.5951)
+scale = Vector2(0.5966807, 0.811618)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant02" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=1392509881]
+z_index = -3
+position = Vector2(670.65125, 1218.6943)
+scale = Vector2(0.5813508, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant03" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=534111179]
+z_index = -3
+position = Vector2(2688.9368, 1407.623)
+scale = Vector2(0.5966807, 0.8116179)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant05" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=1043145420]
+z_index = -3
+position = Vector2(741.317, 1528.756)
+scale = Vector2(0.5547496, 0.6725241)
+texture = ExtResource("60_4ahvx")
+
+[node name="WheatfieldsWheatPlant04" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=2079834628]
+z_index = -3
+position = Vector2(1768.0819, 1339.0316)
+scale = Vector2(0.5813508, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant11" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=204082494]
+z_index = -3
+position = Vector2(1544.2277, 1585.4366)
+scale = Vector2(0.5813507, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant09" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=1594492766]
+z_index = -3
+position = Vector2(2357.746, 1665.6617)
+scale = Vector2(0.5966807, 0.8116179)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant10" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=1814815351]
+z_index = -3
+position = Vector2(2112.0525, 1940.7168)
+scale = Vector2(0.54207855, 0.71399015)
+texture = ExtResource("60_4ahvx")
+
+[node name="WheatfieldsWheatPlant12" type="Sprite2D" parent="WheatfieldsChute/wheatGroup1" unique_id=592098529]
+z_index = -3
+position = Vector2(1134.7388, 1780.2678)
+scale = Vector2(0.54207855, 0.71399015)
+texture = ExtResource("60_4ahvx")
+
+[node name="harvestedWheat" type="Control" parent="WheatfieldsChute" unique_id=718630007]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -3417.8687
+offset_top = -1856.625
+offset_right = -3377.8687
+offset_bottom = -1816.625
+
+[node name="WheatfieldsWheat" type="Sprite2D" parent="WheatfieldsChute/harvestedWheat" unique_id=115597140]
+visible = false
+position = Vector2(3368.73, 953.404)
+scale = Vector2(0.48153496, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat2" type="Sprite2D" parent="WheatfieldsChute/harvestedWheat" unique_id=1776370622]
+visible = false
+position = Vector2(3505.2263, 976.3254)
+scale = Vector2(0.48153496, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat3" type="Sprite2D" parent="WheatfieldsChute/harvestedWheat" unique_id=921399946]
+visible = false
+position = Vector2(3334.7717, 1041.5332)
+scale = Vector2(0.48153496, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat4" type="Sprite2D" parent="WheatfieldsChute/harvestedWheat" unique_id=1830715159]
+visible = false
+position = Vector2(3471.268, 1064.4546)
+scale = Vector2(0.4815343, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat5" type="Sprite2D" parent="WheatfieldsChute/harvestedWheat" unique_id=148881667]
+visible = false
+position = Vector2(3318.3928, 1167.6006)
+scale = Vector2(0.4815343, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat6" type="Sprite2D" parent="WheatfieldsChute/harvestedWheat" unique_id=1532609124]
+visible = false
+position = Vector2(3454.8892, 1190.522)
+scale = Vector2(0.4815343, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsScythe" type="Sprite2D" parent="WheatfieldsChute" unique_id=760800569]
+visible = false
+z_index = 6
+position = Vector2(-698.86127, -166.18063)
+rotation = -0.37350047
+scale = Vector2(0.9214384, 1.0290495)
+skew = -0.0075668097
+texture = ExtResource("62_1hbcg")
+centered = false
+offset = Vector2(-950, -1000)
+
+[node name="WheatfieldsChute2" type="Sprite2D" parent="." unique_id=2072568056]
+z_index = 30
+position = Vector2(628, 592)
+scale = Vector2(0.18315507, 0.17450981)
+texture = ExtResource("57_eh25q")
+script = ExtResource("58_joh2r")
+
+[node name="wheatGroup1" type="Control" parent="WheatfieldsChute2" unique_id=1723574759]
+layout_mode = 3
+anchor_left = -3.811
+anchor_top = -0.81100005
+anchor_right = -3.811
+anchor_bottom = -0.81100005
+offset_left = -567.2405
+offset_top = -1236.21
+offset_right = -527.2405
+offset_bottom = -1196.21
+
+[node name="WheatfieldsWheatPlant08" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=2038729975]
+z_index = -3
+position = Vector2(1626.1261, 920.72)
+scale = Vector2(0.5813508, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant01" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=1565840312]
+z_index = -3
+position = Vector2(1249.3959, 1161.3917)
+scale = Vector2(0.54207855, 0.7139902)
+texture = ExtResource("60_4ahvx")
+
+[node name="WheatfieldsWheatPlant07" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=1814250315]
+z_index = -3
+position = Vector2(2450.5637, 1000.9437)
+scale = Vector2(0.5966807, 0.811618)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant06" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=2053384358]
+z_index = -3
+position = Vector2(3067.527, 1029.5951)
+scale = Vector2(0.5966807, 0.811618)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant02" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=791076862]
+z_index = -3
+position = Vector2(670.65125, 1218.6943)
+scale = Vector2(0.5813508, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant03" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=2002110178]
+z_index = -3
+position = Vector2(2688.9368, 1407.623)
+scale = Vector2(0.5966807, 0.8116179)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant05" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=727696563]
+z_index = -3
+position = Vector2(741.317, 1528.756)
+scale = Vector2(0.5547496, 0.6725241)
+texture = ExtResource("60_4ahvx")
+
+[node name="WheatfieldsWheatPlant04" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=303931029]
+z_index = -3
+position = Vector2(1768.0819, 1339.0316)
+scale = Vector2(0.5813508, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant11" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=707570232]
+z_index = -3
+position = Vector2(1544.2277, 1585.4366)
+scale = Vector2(0.5813507, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant09" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=1933367182]
+z_index = -3
+position = Vector2(2357.746, 1665.6617)
+scale = Vector2(0.5966807, 0.8116179)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant10" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=1247587509]
+z_index = -3
+position = Vector2(2112.0525, 1940.7168)
+scale = Vector2(0.54207855, 0.71399015)
+texture = ExtResource("60_4ahvx")
+
+[node name="WheatfieldsWheatPlant12" type="Sprite2D" parent="WheatfieldsChute2/wheatGroup1" unique_id=61182673]
+z_index = -3
+position = Vector2(1134.7388, 1780.2678)
+scale = Vector2(0.54207855, 0.71399015)
+texture = ExtResource("60_4ahvx")
+
+[node name="harvestedWheat" type="Control" parent="WheatfieldsChute2" unique_id=846097836]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -3417.8687
+offset_top = -1856.625
+offset_right = -3377.8687
+offset_bottom = -1816.625
+
+[node name="WheatfieldsWheat" type="Sprite2D" parent="WheatfieldsChute2/harvestedWheat" unique_id=1696163057]
+visible = false
+position = Vector2(3368.73, 953.404)
+scale = Vector2(0.48153496, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat2" type="Sprite2D" parent="WheatfieldsChute2/harvestedWheat" unique_id=651265237]
+visible = false
+position = Vector2(3505.2263, 976.3254)
+scale = Vector2(0.48153496, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat3" type="Sprite2D" parent="WheatfieldsChute2/harvestedWheat" unique_id=1443254957]
+visible = false
+position = Vector2(3334.7717, 1041.5332)
+scale = Vector2(0.48153496, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat4" type="Sprite2D" parent="WheatfieldsChute2/harvestedWheat" unique_id=1563927872]
+visible = false
+position = Vector2(3471.268, 1064.4546)
+scale = Vector2(0.4815343, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat5" type="Sprite2D" parent="WheatfieldsChute2/harvestedWheat" unique_id=394267391]
+visible = false
+position = Vector2(3318.3928, 1167.6006)
+scale = Vector2(0.4815343, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat6" type="Sprite2D" parent="WheatfieldsChute2/harvestedWheat" unique_id=1527771238]
+visible = false
+position = Vector2(3454.8892, 1190.522)
+scale = Vector2(0.4815343, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsScythe" type="Sprite2D" parent="WheatfieldsChute2" unique_id=806565418]
+visible = false
+z_index = 6
+position = Vector2(-698.86127, -166.18063)
+rotation = -0.37350047
+scale = Vector2(0.9214384, 1.0290495)
+skew = -0.0075668097
+texture = ExtResource("62_1hbcg")
+centered = false
+offset = Vector2(-950, -1000)
+
+[node name="WheatfieldsChute3" type="Sprite2D" parent="." unique_id=1460147009]
+z_index = 30
+position = Vector2(605, 902)
+scale = Vector2(0.18315507, 0.17450981)
+texture = ExtResource("57_eh25q")
+script = ExtResource("58_joh2r")
+
+[node name="wheatGroup1" type="Control" parent="WheatfieldsChute3" unique_id=1303034738]
+layout_mode = 3
+anchor_left = -3.811
+anchor_top = -0.81100005
+anchor_right = -3.811
+anchor_bottom = -0.81100005
+offset_left = -567.2405
+offset_top = -1236.21
+offset_right = -527.2405
+offset_bottom = -1196.21
+
+[node name="WheatfieldsWheatPlant08" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=1658632087]
+z_index = -3
+position = Vector2(1626.1261, 920.72)
+scale = Vector2(0.5813508, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant01" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=1618339802]
+z_index = -3
+position = Vector2(1249.3959, 1161.3917)
+scale = Vector2(0.54207855, 0.7139902)
+texture = ExtResource("60_4ahvx")
+
+[node name="WheatfieldsWheatPlant07" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=2014883221]
+z_index = -3
+position = Vector2(2450.5637, 1000.9437)
+scale = Vector2(0.5966807, 0.811618)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant06" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=210644353]
+z_index = -3
+position = Vector2(3067.527, 1029.5951)
+scale = Vector2(0.5966807, 0.811618)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant02" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=1131825383]
+z_index = -3
+position = Vector2(670.65125, 1218.6943)
+scale = Vector2(0.5813508, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant03" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=1624915414]
+z_index = -3
+position = Vector2(2688.9368, 1407.623)
+scale = Vector2(0.5966807, 0.8116179)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant05" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=243575743]
+z_index = -3
+position = Vector2(741.317, 1528.756)
+scale = Vector2(0.5547496, 0.6725241)
+texture = ExtResource("60_4ahvx")
+
+[node name="WheatfieldsWheatPlant04" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=1123622203]
+z_index = -3
+position = Vector2(1768.0819, 1339.0316)
+scale = Vector2(0.5813508, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant11" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=1669898862]
+z_index = -3
+position = Vector2(1544.2277, 1585.4366)
+scale = Vector2(0.5813507, 0.586469)
+texture = ExtResource("59_yton5")
+
+[node name="WheatfieldsWheatPlant09" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=396848221]
+z_index = -3
+position = Vector2(2357.746, 1665.6617)
+scale = Vector2(0.5966807, 0.8116179)
+texture = ExtResource("61_2cr71")
+
+[node name="WheatfieldsWheatPlant10" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=637323141]
+z_index = -3
+position = Vector2(2112.0525, 1940.7168)
+scale = Vector2(0.54207855, 0.71399015)
+texture = ExtResource("60_4ahvx")
+
+[node name="WheatfieldsWheatPlant12" type="Sprite2D" parent="WheatfieldsChute3/wheatGroup1" unique_id=190144113]
+z_index = -3
+position = Vector2(1134.7388, 1780.2678)
+scale = Vector2(0.54207855, 0.71399015)
+texture = ExtResource("60_4ahvx")
+
+[node name="harvestedWheat" type="Control" parent="WheatfieldsChute3" unique_id=1347099281]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -3417.8687
+offset_top = -1856.625
+offset_right = -3377.8687
+offset_bottom = -1816.625
+
+[node name="WheatfieldsWheat" type="Sprite2D" parent="WheatfieldsChute3/harvestedWheat" unique_id=652336463]
+visible = false
+position = Vector2(3368.73, 953.404)
+scale = Vector2(0.48153496, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat2" type="Sprite2D" parent="WheatfieldsChute3/harvestedWheat" unique_id=2010641917]
+visible = false
+position = Vector2(3505.2263, 976.3254)
+scale = Vector2(0.48153496, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat3" type="Sprite2D" parent="WheatfieldsChute3/harvestedWheat" unique_id=2028318817]
+visible = false
+position = Vector2(3334.7717, 1041.5332)
+scale = Vector2(0.48153496, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat4" type="Sprite2D" parent="WheatfieldsChute3/harvestedWheat" unique_id=887619774]
+visible = false
+position = Vector2(3471.268, 1064.4546)
+scale = Vector2(0.4815343, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat5" type="Sprite2D" parent="WheatfieldsChute3/harvestedWheat" unique_id=1968653091]
+visible = false
+position = Vector2(3318.3928, 1167.6006)
+scale = Vector2(0.4815343, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsWheat6" type="Sprite2D" parent="WheatfieldsChute3/harvestedWheat" unique_id=1974363147]
+visible = false
+position = Vector2(3454.8892, 1190.522)
+scale = Vector2(0.4815343, 0.49620962)
+texture = ExtResource("62_m4o51")
+
+[node name="WheatfieldsScythe" type="Sprite2D" parent="WheatfieldsChute3" unique_id=2103981569]
+visible = false
+z_index = 6
+position = Vector2(-698.86127, -166.18063)
+rotation = -0.37350047
+scale = Vector2(0.9214384, 1.0290495)
+skew = -0.0075668097
+texture = ExtResource("62_1hbcg")
+centered = false
+offset = Vector2(-950, -1000)
+
+[node name="WheatfieldsMachineLeg" type="Sprite2D" parent="." unique_id=736457752]
+position = Vector2(572.00006, 1226)
+scale = Vector2(0.12724552, 0.16115701)
+texture = ExtResource("64_jp61a")
+
+[node name="WheatfieldsMachineLeg2" type="Sprite2D" parent="." unique_id=1712861330]
+position = Vector2(267, 1228)
+scale = Vector2(0.10329341, 0.123966806)
+texture = ExtResource("64_jp61a")
+
+[node name="WheatfieldsMachineLeg3" type="Sprite2D" parent="." unique_id=352224309]
+position = Vector2(409, 1229)
+scale = Vector2(0.10329341, 0.123966806)
+texture = ExtResource("64_jp61a")
+
+[node name="WheatfieldsMachineLeg4" type="Sprite2D" parent="." unique_id=1246473806]
+position = Vector2(231.99998, 1150)
+rotation = 1.5054681
+scale = Vector2(0.34276605, 0.3817351)
+texture = ExtResource("64_jp61a")
+
+[node name="WheatfieldsMachine" type="Sprite2D" parent="." unique_id=1674022582]
+position = Vector2(420.21396, 1136.375)
+scale = Vector2(0.30139104, 0.19742832)
+texture = ExtResource("65_esrwe")
+
+[node name="WheatfieldsGear" type="Sprite2D" parent="." unique_id=88357402]
+position = Vector2(526, 1201)
+scale = Vector2(0.28, 0.25652173)
+texture = ExtResource("66_4b36k")
+
+[node name="WheatfieldsGear2" type="Sprite2D" parent="." unique_id=414164385]
+position = Vector2(426, 1130)
+scale = Vector2(0.14857149, 0.13115953)
+texture = ExtResource("66_4b36k")
+
+[node name="wheatUI" type="Control" parent="." unique_id=1374618468]
+visible = false
+z_index = 200
+anchors_preset = 0
+offset_left = 19.0
+offset_top = 209.0
+offset_right = 725.0
+offset_bottom = 1189.0
+
+[node name="UiUpgradesBg4" type="Sprite2D" parent="wheatUI" unique_id=1567119888]
+position = Vector2(322.00003, 477.12518)
+scale = Vector2(1.4741378, 1.6684787)
+texture = ExtResource("43_07pt3")
+
+[node name="Upgrades" type="Sprite2D" parent="wheatUI" unique_id=1340628363]
+z_index = 21
+position = Vector2(181.94205, 94.72266)
+scale = Vector2(0.2630435, 0.28794006)
+texture = ExtResource("34_tc087")
+
+[node name="upgrade1" type="TextureButton" parent="wheatUI" unique_id=1218939072]
+z_index = 21
+layout_mode = 0
+offset_left = 36.48004
+offset_top = 174.34644
+offset_right = 1342.48
+offset_bottom = 1343.3464
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("70_kqx4a")
+texture_hover = ExtResource("71_pfcs8")
+
+[node name="upgrade2" type="TextureButton" parent="wheatUI" unique_id=2132007176]
+z_index = 21
+layout_mode = 0
+offset_left = 36.94203
+offset_top = 315.72266
+offset_right = 1342.942
+offset_bottom = 1484.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("72_50d7c")
+texture_hover = ExtResource("73_ruytr")
+
+[node name="upgrade3" type="TextureButton" parent="wheatUI" unique_id=1052050090]
+z_index = 21
+layout_mode = 0
+offset_left = 37.94203
+offset_top = 462.72266
+offset_right = 1343.942
+offset_bottom = 1631.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("49_ga3rw")
+texture_hover = ExtResource("50_f5chs")
+
+[node name="upgrade4" type="TextureButton" parent="wheatUI" unique_id=330856064]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 607.72266
+offset_right = 1344.942
+offset_bottom = 1776.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("76_la3dr")
+texture_hover = ExtResource("77_hcsi8")
+
+[node name="upgrade5" type="TextureButton" parent="wheatUI" unique_id=713829444]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 764.72266
+offset_right = 1344.942
+offset_bottom = 1933.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("78_wi1le")
+texture_hover = ExtResource("79_o7pr5")
+
+[node name="upgrade1Cost" type="Label" parent="wheatUI" unique_id=1469799009]
+z_index = 22
+layout_mode = 0
+offset_left = 195.94202
+offset_top = 185.72266
+offset_right = 322.94202
+offset_bottom = 266.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade1Desc" type="Label" parent="wheatUI" unique_id=2031737537]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 220.72266
+offset_right = 549.942
+offset_bottom = 259.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Faster cutting"
+
+[node name="upgrade1Value" type="Label" parent="wheatUI" unique_id=1615760940]
+z_index = 22
+layout_mode = 0
+offset_left = 196.94202
+offset_top = 254.72266
+offset_right = 548.942
+offset_bottom = 293.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade2Cost" type="Label" parent="wheatUI" unique_id=795893225]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 319.72266
+offset_right = 324.94202
+offset_bottom = 400.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade2Desc" type="Label" parent="wheatUI" unique_id=429778095]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 358.72266
+offset_right = 549.942
+offset_bottom = 397.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Better quality wheat"
+
+[node name="upgrade2Value" type="Label" parent="wheatUI" unique_id=2022939833]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 394.72266
+offset_right = 551.942
+offset_bottom = 433.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current value: XXX"
+
+[node name="upgrade3Cost" type="Label" parent="wheatUI" unique_id=2044280353]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 471.72266
+offset_right = 325.94202
+offset_bottom = 552.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade3Desc" type="Label" parent="wheatUI" unique_id=972203968]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 510.72266
+offset_right = 550.942
+offset_bottom = 549.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Faster machine processing"
+
+[node name="upgrade3Value" type="Label" parent="wheatUI" unique_id=591702753]
+z_index = 22
+layout_mode = 0
+offset_left = 200.94202
+offset_top = 546.72266
+offset_right = 552.942
+offset_bottom = 585.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current value: XXX"
+
+[node name="upgrade4Cost" type="Label" parent="wheatUI" unique_id=1713704109]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 614.72266
+offset_right = 326.94202
+offset_bottom = 695.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX"
+
+[node name="upgrade4Desc" type="Label" parent="wheatUI" unique_id=1151931755]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 653.72266
+offset_right = 554.942
+offset_bottom = 692.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Nutrients for healthier wheat"
+
+[node name="upgrade4Value" type="Label" parent="wheatUI" unique_id=1877346283]
+z_index = 22
+layout_mode = 0
+offset_left = 201.94202
+offset_top = 689.72266
+offset_right = 553.942
+offset_bottom = 728.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current value: XXX"
+
+[node name="upgrade5Cost" type="Label" parent="wheatUI" unique_id=1102375186]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 774.72266
+offset_right = 330.94202
+offset_bottom = 855.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade5Desc" type="Label" parent="wheatUI" unique_id=364270392]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 813.72266
+offset_right = 558.942
+offset_bottom = 852.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "More wheat"
+
+[node name="upgrade5Value" type="Label" parent="wheatUI" unique_id=1784205688]
+z_index = 22
+layout_mode = 0
+offset_left = 205.94202
+offset_top = 849.72266
+offset_right = 557.942
+offset_bottom = 888.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current amount: XXX"
+
+[node name="xButton" type="TextureButton" parent="wheatUI" unique_id=865680305]
+layout_mode = 0
+offset_left = 593.0
+offset_top = -20.0
+offset_right = 948.0
+offset_bottom = 321.0
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+script = ExtResource("71_m4o51")
+
+[node name="upgradesWheatfield" type="TextureButton" parent="." unique_id=1093314715]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 28.0
+offset_right = 1469.0
+offset_bottom = 542.33105
+scale = Vector2(0.14273988, 0.16455439)
+texture_normal = ExtResource("31_akjxb")
+texture_hover = ExtResource("32_vrx01")
+
+[node name="WheatfieldsDropper" type="Sprite2D" parent="." unique_id=2054087597]
+position = Vector2(542.99994, 1001.00006)
+scale = Vector2(0.20934965, 0.15813987)
+texture = ExtResource("69_1v8b0")
+
+[connection signal="pressed" from="wheatUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="wheatUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="wheatUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="wheatUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="wheatUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="wheatUI/xButton" to="wheatUI/xButton" method="_onPressed"]
+[connection signal="pressed" from="upgradesWheatfield" to="." method="onUpgradesWheatfieldPressed"]

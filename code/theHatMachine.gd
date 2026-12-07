@@ -19,8 +19,8 @@ var prizeNo: int = -1
 	$HatMachineBall6,
 	$HatMachineBall7
 ]
-@onready var hat_scroll: Control = %hatGrid.get_parent()
-@onready var grid: GridContainer = %hatGrid
+var hat_scroll: Control = null
+var grid: GridContainer = null
 
 var hats = GameManager.hats
 var hatsCentered = GameManager.hatsCentered
@@ -29,6 +29,10 @@ var hatNames = GameManager.hatNames
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if grid == null and get_tree().current_scene:
+		grid = get_tree().current_scene.get_node_or_null("CanvasLayer/TurtleUI/File2/hatContainer/hatGrid")
+	if grid != null:
+		hat_scroll = grid.get_parent()
 	for ball in balls:
 		ball.rotation_degrees = randi_range(1, 360)
 	spinner.rotation_degrees = 0
@@ -107,6 +111,8 @@ func getHatName(hat_id: int) -> String:
 	return tex.resource_path.get_file().get_basename().capitalize()
 
 func rebuildHatGrid() -> void:
+	if grid == null:
+		return
 	for child in grid.get_children():
 		grid.remove_child(child)
 		child.queue_free()

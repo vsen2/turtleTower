@@ -14,7 +14,8 @@ extends Area2D
 
 var target_x: float = 0.0
 var earned_money: bool = false
-var baseSpeed: float = 300.0
+var baseSpeed: float = 300.0 # speed
+
 
 func _ready() -> void:
 	speed = baseSpeed * speedMultiplier
@@ -33,7 +34,7 @@ func _ready() -> void:
 		
 
 func _physics_process(delta: float) -> void:
-	# Walk left toward the first quarter of the screen.
+	# Walk left toward the first quarter of the screen. 
 	global_position.x -= speed * delta
 
 	if global_position.x <= target_x:

@@ -1,0 +1,1953 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Script" uid="uid://caurox4j6e8t1" path="res://code/POWERPLANT.gd" id="82_wxrqn"]
+[ext_resource type="Texture2D" uid="uid://7t5hd8ybdq2q" path="res://assets/powerPlant-textGenerator.png" id="84_8jwmc"]
+[ext_resource type="Script" uid="uid://dd4cqh3uihthr" path="res://code/generator.gd" id="84_avynn"]
+[ext_resource type="Texture2D" uid="uid://c413bd4je7tdj" path="res://assets/powerPlant-hamsterWheelBase.png" id="84_s5e0g"]
+[ext_resource type="Texture2D" uid="uid://csmgkx0gcn2c7" path="res://assets/powerPlant-hamsterWheel.png" id="85_uya8e"]
+[ext_resource type="Texture2D" uid="uid://cvjvw47cg7yum" path="res://assets/UI-upgradeButton.png" id="86_0n3pv"]
+[ext_resource type="Texture2D" uid="uid://btbtusvqe8rw7" path="res://assets/powerPlant-hamster3.png" id="86_2tiby"]
+[ext_resource type="Texture2D" uid="uid://f4ihpssqvpa5" path="res://assets/powerPlant-buttonOn.png" id="86_54fa5"]
+[ext_resource type="Texture2D" uid="uid://bn4q3ox4xdjlw" path="res://assets/powerPlant-hamster1.png" id="87_1m7le"]
+[ext_resource type="Texture2D" uid="uid://b8kpwudk7wwk" path="res://assets/UI-buttonUpgradePresed.png" id="87_lgnnt"]
+[ext_resource type="Texture2D" uid="uid://3w0nfe6peiwc" path="res://assets/powerPlant-buttonOnHover.png" id="87_m2f0f"]
+[ext_resource type="Texture2D" uid="uid://b3vliknitcf56" path="res://assets/powerPlant-hamster2.png" id="88_qqwal"]
+[ext_resource type="Texture2D" uid="uid://fedfdwi0cq3w" path="res://assets/powerPlant-turbineShaft.png" id="89_qr8e4"]
+[ext_resource type="Texture2D" uid="uid://dxot21ukmssyp" path="res://assets/powerPlant-turbineBlade.png" id="90_d7502"]
+[ext_resource type="Texture2D" uid="uid://dv5qdybmtd16u" path="res://assets/powerPlant-furnace.png" id="91_avynn"]
+[ext_resource type="Texture2D" uid="uid://c558kha3gaont" path="res://assets/powerPlant-furnaceEnergy.png" id="92_eo1ke"]
+[ext_resource type="Texture2D" uid="uid://64vbj0cd6ukc" path="res://assets/powerPlant-waterWheelBase.png" id="93_d7502"]
+[ext_resource type="Texture2D" uid="uid://bgivml44qn032" path="res://assets/powerPlant-nuclearGenerator.png" id="93_j5vj0"]
+[ext_resource type="Texture2D" uid="uid://cve3015my1tae" path="res://assets/powerPlant-waterWheel.png" id="94_avynn"]
+[ext_resource type="Texture2D" uid="uid://biblprqt41f6j" path="res://assets/powerPlant-nuclearEnergy.png" id="94_kec7f"]
+[ext_resource type="Texture2D" uid="uid://bhushbujofb5b" path="res://assets/powerPlant-portableGeneratorEnergy1.png" id="95_eo1ke"]
+[ext_resource type="Texture2D" uid="uid://n427fqhrebjp" path="res://assets/powerPlant-portableGeneratorEnergy2.png" id="96_j5vj0"]
+[ext_resource type="Texture2D" uid="uid://br6ulpgylv3mr" path="res://assets/powerPlant-water1.png" id="96_ybi5g"]
+[ext_resource type="Texture2D" uid="uid://0e5jp0q7u8q5" path="res://assets/powerPlant-water2.png" id="97_f4wrh"]
+[ext_resource type="Texture2D" uid="uid://g5xvuddmqv0i" path="res://assets/powerPlant-portableGenerator.png" id="97_kec7f"]
+[ext_resource type="Texture2D" uid="uid://dv7rrfgg48tst" path="res://assets/powerPlant-water3.png" id="98_smy15"]
+[ext_resource type="Texture2D" uid="uid://cnmrg3m1bbm33" path="res://assets/powerPlant-water4.png" id="99_d51im"]
+[ext_resource type="Texture2D" uid="uid://cssib8wnmqh4m" path="res://assets/powerPlant-water5.png" id="100_og54j"]
+[ext_resource type="Texture2D" uid="uid://btmhmkb2lvu52" path="res://assets/numbers-5.png" id="112_d51im"]
+[ext_resource type="Texture2D" uid="uid://dm73qhec1i623" path="res://assets/numbers-6.png" id="113_og54j"]
+[ext_resource type="Texture2D" uid="uid://b14k77b1vvev1" path="res://assets/numbers-7.png" id="114_404go"]
+[ext_resource type="Texture2D" uid="uid://dmbpymuaalol" path="res://assets/numbers-8.png" id="115_54fa5"]
+[ext_resource type="Texture2D" uid="uid://br1axyp3147uc" path="res://assets/powerplant-text.png" id="143_n756u"]
+[ext_resource type="Texture2D" uid="uid://mcrwty5hr0tm" path="res://assets/numbers-1.png" id="145_redio"]
+[ext_resource type="Texture2D" uid="uid://bd1i0mgyg6i5i" path="res://assets/numbers-2.png" id="148_aiee3"]
+[ext_resource type="Texture2D" uid="uid://pj02vouba3x1" path="res://assets/numbers-3.png" id="149_8ojta"]
+[ext_resource type="Texture2D" uid="uid://dd8ytefb1a05p" path="res://assets/numbers-4.png" id="150_kmcm6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ibdx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("86_2tiby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_1m7le")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_qqwal")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v0dhe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("96_ybi5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_f4wrh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_smy15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_d51im")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_og54j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_05yuf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("95_eo1ke")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_j5vj0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="POWERPLANT" type="Control" unique_id=1175752010]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 14.0
+offset_right = 726.0
+offset_bottom = 1293.0
+script = ExtResource("82_wxrqn")
+worker_offset = Vector2(220, 200)
+buttonOffset = Vector2(50, 72)
+
+[node name="PowerplantText" type="Sprite2D" parent="." unique_id=323615169]
+position = Vector2(172.68748, 61.4375)
+scale = Vector2(0.21161145, 0.18260098)
+texture = ExtResource("143_n756u")
+
+[node name="variousLines" type="Control" parent="." unique_id=2119229382]
+anchors_preset = 0
+offset_left = 172.68748
+offset_top = 61.4375
+offset_right = 212.68748
+offset_bottom = 101.4375
+
+[node name="LineNoBg" type="Sprite2D" parent="variousLines" unique_id=1827655796]
+position = Vector2(189.31252, 329.5625)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg5" type="Sprite2D" parent="variousLines" unique_id=1921493638]
+position = Vector2(190.31252, 62.5625)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg2" type="Sprite2D" parent="variousLines" unique_id=72401348]
+position = Vector2(188.15755, 601.66406)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg3" type="Sprite2D" parent="variousLines" unique_id=828646380]
+position = Vector2(185.15755, 884.66406)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg4" type="Sprite2D" parent="variousLines" unique_id=875093780]
+position = Vector2(184.15755, 1156.0176)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg6" type="Sprite2D" parent="variousLines" unique_id=2065935304]
+position = Vector2(182.31252, 621.3948)
+rotation = 1.5707964
+scale = Vector2(0.6106072, 0.28642002)
+texture = ExtResource("8_xljpf")
+
+[node name="generator1" type="Sprite2D" parent="." unique_id=1354047490]
+position = Vector2(65.24999, 149.56238)
+scale = Vector2(0.119978875, 0.13528883)
+texture = ExtResource("84_8jwmc")
+script = ExtResource("84_avynn")
+
+[node name="onOffButton" type="TextureButton" parent="generator1" unique_id=232802015]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
+[node name="Numbers1" type="Sprite2D" parent="generator1" unique_id=1662462704]
+visible = false
+position = Vector2(537.5947, 4.1640625)
+scale = Vector2(0.5429359, 0.5494889)
+texture = ExtResource("145_redio")
+
+[node name="cost" type="Label" parent="generator1" unique_id=1003174356]
+visible = false
+offset_left = 1456.5065
+offset_top = 232.3716
+offset_right = 2048.5063
+offset_bottom = 397.37158
+scale = Vector2(0.8224141, 0.7768456)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "COST: XXX"
+
+[node name="upgradeButton2" type="TextureButton" parent="generator1" unique_id=2105573391]
+visible = false
+offset_left = 1423.1674
+offset_top = -63.29058
+offset_right = 2179.1675
+offset_bottom = 246.70941
+scale = Vector2(1.0603044, 0.9966198)
+texture_normal = ExtResource("86_0n3pv")
+texture_hover = ExtResource("87_lgnnt")
+
+[node name="temporary" type="Label" parent="generator1" unique_id=29464216]
+visible = false
+offset_left = 1639.8721
+offset_top = 912.39886
+offset_right = 2173.2993
+offset_bottom = 1077.3989
+scale = Vector2(0.8715816, 0.7651286)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "Operator"
+
+[node name="levelLabel" type="Label" parent="generator1" unique_id=31685380]
+visible = false
+offset_left = -460.49768
+offset_top = 106.71679
+offset_right = 423.50232
+offset_bottom = 352.7168
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "Level: XXX"
+
+[node name="wattLabel" type="Label" parent="generator1" unique_id=1307139564]
+visible = false
+offset_left = -451.65646
+offset_top = 238.83398
+offset_right = 137.34354
+offset_bottom = 484.83398
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "XXXw"
+
+[node name="hamsterWheel" type="Control" parent="generator1" unique_id=322376749]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 364.6476
+offset_top = 1429.8115
+offset_right = 383.6143
+offset_bottom = 1440.5806
+scale = Vector2(7.8787427, 7.6467156)
+
+[node name="base" type="Sprite2D" parent="generator1/hamsterWheel" unique_id=1884629044]
+position = Vector2(56.037903, 20.709846)
+scale = Vector2(0.31848022, 0.2840937)
+texture = ExtResource("84_s5e0g")
+
+[node name="hamsterWheel" type="Sprite2D" parent="generator1/hamsterWheel" unique_id=549733879]
+position = Vector2(47.416695, -60.472507)
+rotation = -23.003439
+scale = Vector2(0.18022287, 0.18209755)
+texture = ExtResource("85_uya8e")
+offset = Vector2(0, 10)
+
+[node name="hamster" type="AnimatedSprite2D" parent="generator1/hamsterWheel" unique_id=1410418352]
+position = Vector2(46.554573, -25.680285)
+scale = Vector2(0.17500004, 0.21978024)
+sprite_frames = SubResource("SpriteFrames_3ibdx")
+frame_progress = 0.47708175
+
+[node name="furnace" type="Control" parent="generator1" unique_id=1948344415]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -495.10266
+offset_top = -349.16406
+offset_right = -455.10266
+offset_bottom = -309.16406
+scale = Vector2(6.2908792, 7.4033833)
+
+[node name="generator" type="Sprite2D" parent="generator1/furnace" unique_id=2142932221]
+position = Vector2(212.18558, 193.36664)
+scale = Vector2(0.19660692, 0.15884766)
+texture = ExtResource("91_avynn")
+
+[node name="fire" type="Sprite2D" parent="generator1/furnace" unique_id=686496575]
+position = Vector2(220.135, 224.31761)
+scale = Vector2(0.19546886, 0.15719017)
+texture = ExtResource("92_eo1ke")
+offset = Vector2(0, -30)
+
+[node name="windTurbine" type="Control" parent="generator1" unique_id=892434510]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -410.48886
+offset_top = 224.98221
+offset_right = 123.75748
+offset_bottom = 905.65405
+scale = Vector2(0.6740566, 0.60212624)
+
+[node name="shaft" type="Sprite2D" parent="generator1/windTurbine" unique_id=1100037145]
+position = Vector2(1660.0436, 1809.5128)
+scale = Vector2(-2.449719, 1.8689082)
+texture = ExtResource("89_qr8e4")
+
+[node name="blade" type="Sprite2D" parent="generator1/windTurbine" unique_id=1072520460]
+position = Vector2(1638.4902, 1242.1884)
+rotation = -4.618141
+scale = Vector2(-3.1104, -3.256758)
+texture = ExtResource("90_d7502")
+offset = Vector2(0, -30)
+
+[node name="waterWheel" type="Control" parent="generator1" unique_id=1516197728]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -477.1673
+offset_top = -85.46419
+offset_right = -210.1673
+offset_bottom = 146.53581
+scale = Vector2(7.730189, 7.2401433)
+
+[node name="water" type="AnimatedSprite2D" parent="generator1/waterWheel" unique_id=954411182]
+position = Vector2(107.28235, 218.2876)
+scale = Vector2(0.17464966, 0.053552907)
+sprite_frames = SubResource("SpriteFrames_v0dhe")
+frame_progress = 0.9077727
+
+[node name="base" type="Sprite2D" parent="generator1/waterWheel" unique_id=594287772]
+position = Vector2(148.7049, 195.11588)
+scale = Vector2(0.2603836, 0.20118874)
+texture = ExtResource("93_d7502")
+offset = Vector2(0, -30)
+
+[node name="wheel" type="Sprite2D" parent="generator1/waterWheel" unique_id=1878967070]
+position = Vector2(148.87894, 144.45903)
+scale = Vector2(0.26240295, 0.25103232)
+texture = ExtResource("94_avynn")
+offset = Vector2(15, 5)
+
+[node name="line" type="Sprite2D" parent="generator1/waterWheel" unique_id=933812771]
+position = Vector2(251.22395, 224.60213)
+rotation = 1.5707964
+scale = Vector2(0.03349415, 0.122696094)
+texture = ExtResource("8_xljpf")
+
+[node name="portableGenerator" type="Control" parent="generator1" unique_id=741171892]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -35.42282
+offset_top = 247.15607
+offset_right = 231.57718
+offset_bottom = 479.15607
+scale = Vector2(1.2803102, 1.1943219)
+
+[node name="energy" type="AnimatedSprite2D" parent="generator1/portableGenerator" unique_id=563110102]
+position = Vector2(601.7166, 879.6299)
+scale = Vector2(1.1752175, 1.0721737)
+sprite_frames = SubResource("SpriteFrames_05yuf")
+frame_progress = 0.22080743
+offset = Vector2(0, -30)
+
+[node name="generator" type="Sprite2D" parent="generator1/portableGenerator" unique_id=800817500]
+position = Vector2(542.7249, 849.50446)
+texture = ExtResource("97_kec7f")
+offset = Vector2(15, 5)
+
+[node name="nuclearGenerator" type="Control" parent="generator1" unique_id=2019257152]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -293.80167
+offset_top = 224.98181
+offset_right = 401.0643
+offset_bottom = 637.9818
+scale = Vector2(0.6857678, 0.5722554)
+
+[node name="nuclearGenerator" type="Sprite2D" parent="generator1/nuclearGenerator" unique_id=892518599]
+position = Vector2(1632.1375, 1884.2689)
+scale = Vector2(2.03732, 2.1555882)
+texture = ExtResource("93_j5vj0")
+
+[node name="PowerPlantNuclearEnergy" type="Sprite2D" parent="generator1/nuclearGenerator" unique_id=955068875]
+position = Vector2(1599.807, 1884.2706)
+scale = Vector2(1.5423014, 1.7832938)
+texture = ExtResource("94_kec7f")
+offset = Vector2(-10, -15)
+
+[node name="generator2" type="Sprite2D" parent="." unique_id=936906589]
+position = Vector2(429, 154.99988)
+scale = Vector2(0.119978875, 0.13528883)
+texture = ExtResource("84_8jwmc")
+script = ExtResource("84_avynn")
+
+[node name="Numbers2" type="Sprite2D" parent="generator2" unique_id=303538976]
+position = Vector2(541.76196, 0.0017204285)
+scale = Vector2(0.57880616, 0.5560864)
+texture = ExtResource("148_aiee3")
+
+[node name="cost" type="Label" parent="generator2" unique_id=1627978813]
+visible = false
+offset_left = 1456.5063
+offset_top = 232.3711
+offset_right = 2048.5063
+offset_bottom = 397.3711
+scale = Vector2(0.8224141, 0.7768456)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "COST: XXX"
+
+[node name="upgradeButton2" type="TextureButton" parent="generator2" unique_id=1060801639]
+visible = false
+offset_left = 1423.167
+offset_top = -63.29297
+offset_right = 2179.167
+offset_bottom = 246.70703
+scale = Vector2(1.0603044, 0.9966198)
+texture_normal = ExtResource("86_0n3pv")
+texture_hover = ExtResource("87_lgnnt")
+
+[node name="temporary" type="Label" parent="generator2" unique_id=1691347247]
+visible = false
+offset_left = 1639.8721
+offset_top = 912.39844
+offset_right = 2173.2993
+offset_bottom = 1077.3984
+scale = Vector2(0.8715816, 0.7651286)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "Operator"
+
+[node name="levelLabel" type="Label" parent="generator2" unique_id=1843687174]
+visible = false
+offset_left = -460.4978
+offset_top = 106.71484
+offset_right = 423.5022
+offset_bottom = 352.71484
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "Level: XXX"
+
+[node name="wattLabel" type="Label" parent="generator2" unique_id=1783292678]
+visible = false
+offset_left = -451.6565
+offset_top = 238.83203
+offset_right = 137.3435
+offset_bottom = 484.83203
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "XXXw"
+
+[node name="hamsterWheel" type="Control" parent="generator2" unique_id=819381513]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 364.6476
+offset_top = 1429.8115
+offset_right = 383.6143
+offset_bottom = 1440.5806
+scale = Vector2(7.8787427, 7.6467156)
+
+[node name="base" type="Sprite2D" parent="generator2/hamsterWheel" unique_id=282035190]
+position = Vector2(56.037903, 20.709846)
+scale = Vector2(0.31848022, 0.2840937)
+texture = ExtResource("84_s5e0g")
+
+[node name="hamsterWheel" type="Sprite2D" parent="generator2/hamsterWheel" unique_id=783379728]
+position = Vector2(47.416695, -60.472507)
+rotation = -23.003439
+scale = Vector2(0.18022287, 0.18209755)
+texture = ExtResource("85_uya8e")
+offset = Vector2(0, 10)
+
+[node name="hamster" type="AnimatedSprite2D" parent="generator2/hamsterWheel" unique_id=1367939580]
+position = Vector2(46.554573, -25.680285)
+scale = Vector2(0.17500004, 0.21978024)
+sprite_frames = SubResource("SpriteFrames_3ibdx")
+frame_progress = 0.47708175
+
+[node name="furnace" type="Control" parent="generator2" unique_id=1104833376]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -495.10266
+offset_top = -349.16406
+offset_right = -455.10266
+offset_bottom = -309.16406
+scale = Vector2(6.2908792, 7.4033833)
+
+[node name="generator" type="Sprite2D" parent="generator2/furnace" unique_id=293671656]
+position = Vector2(212.18558, 193.36664)
+scale = Vector2(0.19660692, 0.15884766)
+texture = ExtResource("91_avynn")
+
+[node name="fire" type="Sprite2D" parent="generator2/furnace" unique_id=352915345]
+position = Vector2(220.135, 224.31761)
+scale = Vector2(0.19546886, 0.15719017)
+texture = ExtResource("92_eo1ke")
+offset = Vector2(0, -30)
+
+[node name="windTurbine" type="Control" parent="generator2" unique_id=745788480]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -410.48886
+offset_top = 224.98221
+offset_right = 123.75748
+offset_bottom = 905.65405
+scale = Vector2(0.6740566, 0.60212624)
+
+[node name="shaft" type="Sprite2D" parent="generator2/windTurbine" unique_id=655601494]
+position = Vector2(1660.0436, 1809.5128)
+scale = Vector2(-2.449719, 1.8689082)
+texture = ExtResource("89_qr8e4")
+
+[node name="blade" type="Sprite2D" parent="generator2/windTurbine" unique_id=370640752]
+position = Vector2(1638.4902, 1242.1884)
+rotation = -4.618141
+scale = Vector2(-3.1104, -3.256758)
+texture = ExtResource("90_d7502")
+offset = Vector2(0, -30)
+
+[node name="waterWheel" type="Control" parent="generator2" unique_id=700441290]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -477.1673
+offset_top = -85.46419
+offset_right = -210.1673
+offset_bottom = 146.53581
+scale = Vector2(7.730189, 7.2401433)
+
+[node name="water" type="AnimatedSprite2D" parent="generator2/waterWheel" unique_id=1747477952]
+position = Vector2(98.38707, 218.2876)
+scale = Vector2(0.18717168, 0.053552907)
+sprite_frames = SubResource("SpriteFrames_v0dhe")
+frame_progress = 0.6231414
+
+[node name="base" type="Sprite2D" parent="generator2/waterWheel" unique_id=1626231039]
+position = Vector2(148.7049, 195.11588)
+scale = Vector2(0.2603836, 0.20118874)
+texture = ExtResource("93_d7502")
+offset = Vector2(0, -30)
+
+[node name="wheel" type="Sprite2D" parent="generator2/waterWheel" unique_id=1234087126]
+position = Vector2(148.87894, 144.45903)
+scale = Vector2(0.26240295, 0.25103232)
+texture = ExtResource("94_avynn")
+offset = Vector2(15, 5)
+
+[node name="line" type="Sprite2D" parent="generator2/waterWheel" unique_id=1140127561]
+position = Vector2(252.57169, 224.15547)
+rotation = 1.5707964
+scale = Vector2(0.03349415, 0.122696094)
+texture = ExtResource("8_xljpf")
+
+[node name="portableGenerator" type="Control" parent="generator2" unique_id=329207776]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -35.42282
+offset_top = 247.15607
+offset_right = 231.57718
+offset_bottom = 479.15607
+scale = Vector2(1.2803102, 1.1943219)
+
+[node name="energy" type="AnimatedSprite2D" parent="generator2/portableGenerator" unique_id=1899502205]
+position = Vector2(601.7166, 879.6299)
+scale = Vector2(1.1752175, 1.0721737)
+sprite_frames = SubResource("SpriteFrames_05yuf")
+frame_progress = 0.22080743
+offset = Vector2(0, -30)
+
+[node name="generator" type="Sprite2D" parent="generator2/portableGenerator" unique_id=960253847]
+position = Vector2(542.7249, 849.50446)
+texture = ExtResource("97_kec7f")
+offset = Vector2(15, 5)
+
+[node name="nuclearGenerator" type="Control" parent="generator2" unique_id=1486698120]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -293.80167
+offset_top = 224.98181
+offset_right = 401.0643
+offset_bottom = 637.9818
+scale = Vector2(0.6857678, 0.5722554)
+
+[node name="nuclearGenerator" type="Sprite2D" parent="generator2/nuclearGenerator" unique_id=2067859363]
+position = Vector2(1632.1375, 1884.2689)
+scale = Vector2(2.03732, 2.1555882)
+texture = ExtResource("93_j5vj0")
+
+[node name="PowerPlantNuclearEnergy" type="Sprite2D" parent="generator2/nuclearGenerator" unique_id=1070106969]
+position = Vector2(1599.807, 1884.2706)
+scale = Vector2(1.5423014, 1.7832938)
+texture = ExtResource("94_kec7f")
+offset = Vector2(-10, -15)
+
+[node name="onOffButton" type="TextureButton" parent="generator2" unique_id=756465989]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
+[node name="generator3" type="Sprite2D" parent="." unique_id=1144507949]
+position = Vector2(69.75001, 418.4374)
+scale = Vector2(0.119978875, 0.13528883)
+texture = ExtResource("84_8jwmc")
+script = ExtResource("84_avynn")
+
+[node name="Numbers3" type="Sprite2D" parent="generator3" unique_id=385342523]
+position = Vector2(560.5153, -3.234375)
+scale = Vector2(0.5551724, 0.6798872)
+texture = ExtResource("149_8ojta")
+
+[node name="cost" type="Label" parent="generator3" unique_id=1841842904]
+visible = false
+offset_left = 1456.5063
+offset_top = 232.3711
+offset_right = 2048.5063
+offset_bottom = 397.3711
+scale = Vector2(0.8224141, 0.7768456)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "COST: XXX"
+
+[node name="upgradeButton2" type="TextureButton" parent="generator3" unique_id=223093171]
+visible = false
+offset_left = 1423.1675
+offset_top = -63.29297
+offset_right = 2179.1675
+offset_bottom = 246.70703
+scale = Vector2(1.0603044, 0.9966198)
+texture_normal = ExtResource("86_0n3pv")
+texture_hover = ExtResource("87_lgnnt")
+
+[node name="temporary" type="Label" parent="generator3" unique_id=1096900109]
+visible = false
+offset_left = 1639.8718
+offset_top = 912.39844
+offset_right = 2173.299
+offset_bottom = 1077.3984
+scale = Vector2(0.8715816, 0.7651286)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "Operator"
+
+[node name="levelLabel" type="Label" parent="generator3" unique_id=1338494703]
+visible = false
+offset_left = -460.49768
+offset_top = 106.71484
+offset_right = 423.50232
+offset_bottom = 352.71484
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "Level: XXX"
+
+[node name="wattLabel" type="Label" parent="generator3" unique_id=1829628339]
+visible = false
+offset_left = -451.65646
+offset_top = 238.83203
+offset_right = 137.34354
+offset_bottom = 484.83203
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "XXXw"
+
+[node name="hamsterWheel" type="Control" parent="generator3" unique_id=219178249]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 364.6476
+offset_top = 1429.8115
+offset_right = 383.6143
+offset_bottom = 1440.5806
+scale = Vector2(7.8787427, 7.6467156)
+
+[node name="base" type="Sprite2D" parent="generator3/hamsterWheel" unique_id=988635084]
+position = Vector2(56.037903, 20.709846)
+scale = Vector2(0.31848022, 0.2840937)
+texture = ExtResource("84_s5e0g")
+
+[node name="hamsterWheel" type="Sprite2D" parent="generator3/hamsterWheel" unique_id=127485473]
+position = Vector2(47.416695, -60.472507)
+rotation = -23.003439
+scale = Vector2(0.18022287, 0.18209755)
+texture = ExtResource("85_uya8e")
+offset = Vector2(0, 10)
+
+[node name="hamster" type="AnimatedSprite2D" parent="generator3/hamsterWheel" unique_id=885251622]
+position = Vector2(46.554573, -25.680285)
+scale = Vector2(0.17500004, 0.21978024)
+sprite_frames = SubResource("SpriteFrames_3ibdx")
+frame_progress = 0.47708175
+
+[node name="furnace" type="Control" parent="generator3" unique_id=1923233058]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -495.10266
+offset_top = -349.16406
+offset_right = -455.10266
+offset_bottom = -309.16406
+scale = Vector2(6.2908792, 7.4033833)
+
+[node name="generator" type="Sprite2D" parent="generator3/furnace" unique_id=2106131669]
+position = Vector2(212.18558, 193.36664)
+scale = Vector2(0.19660692, 0.15884766)
+texture = ExtResource("91_avynn")
+
+[node name="fire" type="Sprite2D" parent="generator3/furnace" unique_id=914774500]
+position = Vector2(220.135, 224.31761)
+scale = Vector2(0.19546886, 0.15719017)
+texture = ExtResource("92_eo1ke")
+offset = Vector2(0, -30)
+
+[node name="windTurbine" type="Control" parent="generator3" unique_id=1571930319]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -410.48886
+offset_top = 224.98221
+offset_right = 123.75748
+offset_bottom = 905.65405
+scale = Vector2(0.6740566, 0.60212624)
+
+[node name="shaft" type="Sprite2D" parent="generator3/windTurbine" unique_id=1862594197]
+position = Vector2(1660.0436, 1809.5128)
+scale = Vector2(-2.449719, 1.8689082)
+texture = ExtResource("89_qr8e4")
+
+[node name="blade" type="Sprite2D" parent="generator3/windTurbine" unique_id=57776309]
+position = Vector2(1638.4902, 1242.1884)
+rotation = -4.618141
+scale = Vector2(-3.1104, -3.256758)
+texture = ExtResource("90_d7502")
+offset = Vector2(0, -30)
+
+[node name="waterWheel" type="Control" parent="generator3" unique_id=1399915711]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -477.1673
+offset_top = -85.46419
+offset_right = -210.1673
+offset_bottom = 146.53581
+scale = Vector2(7.730189, 7.2401433)
+
+[node name="water" type="AnimatedSprite2D" parent="generator3/waterWheel" unique_id=1489315931]
+position = Vector2(92.18732, 220.64598)
+scale = Vector2(0.19900025, 0.053552907)
+sprite_frames = SubResource("SpriteFrames_v0dhe")
+frame_progress = 0.8203731
+
+[node name="base" type="Sprite2D" parent="generator3/waterWheel" unique_id=515706919]
+position = Vector2(148.7049, 195.11588)
+scale = Vector2(0.2603836, 0.20118874)
+texture = ExtResource("93_d7502")
+offset = Vector2(0, -30)
+
+[node name="wheel" type="Sprite2D" parent="generator3/waterWheel" unique_id=1448567951]
+position = Vector2(148.87894, 144.45903)
+scale = Vector2(0.26240295, 0.25103232)
+texture = ExtResource("94_avynn")
+offset = Vector2(15, 5)
+
+[node name="line" type="Sprite2D" parent="generator3/waterWheel" unique_id=1938164729]
+position = Vector2(257.1541, 226.77158)
+rotation = 1.5707964
+scale = Vector2(0.03349415, 0.122696094)
+texture = ExtResource("8_xljpf")
+
+[node name="portableGenerator" type="Control" parent="generator3" unique_id=1434543261]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -35.42282
+offset_top = 247.15607
+offset_right = 231.57718
+offset_bottom = 479.15607
+scale = Vector2(1.2803102, 1.1943219)
+
+[node name="energy" type="AnimatedSprite2D" parent="generator3/portableGenerator" unique_id=1833266379]
+position = Vector2(601.7166, 879.6299)
+scale = Vector2(1.1752175, 1.0721737)
+sprite_frames = SubResource("SpriteFrames_05yuf")
+frame_progress = 0.22080743
+offset = Vector2(0, -30)
+
+[node name="generator" type="Sprite2D" parent="generator3/portableGenerator" unique_id=1066428968]
+position = Vector2(542.7249, 849.50446)
+texture = ExtResource("97_kec7f")
+offset = Vector2(15, 5)
+
+[node name="nuclearGenerator" type="Control" parent="generator3" unique_id=21645630]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -293.80167
+offset_top = 224.98181
+offset_right = 401.0643
+offset_bottom = 637.9818
+scale = Vector2(0.6857678, 0.5722554)
+
+[node name="nuclearGenerator" type="Sprite2D" parent="generator3/nuclearGenerator" unique_id=394827128]
+position = Vector2(1632.1375, 1884.2689)
+scale = Vector2(2.03732, 2.1555882)
+texture = ExtResource("93_j5vj0")
+
+[node name="PowerPlantNuclearEnergy" type="Sprite2D" parent="generator3/nuclearGenerator" unique_id=658359358]
+position = Vector2(1599.807, 1884.2706)
+scale = Vector2(1.5423014, 1.7832938)
+texture = ExtResource("94_kec7f")
+offset = Vector2(-10, -15)
+
+[node name="onOffButton" type="TextureButton" parent="generator3" unique_id=1889640274]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
+[node name="generator4" type="Sprite2D" parent="." unique_id=1998614096]
+position = Vector2(433.5, 423.8749)
+scale = Vector2(0.119978875, 0.13528883)
+texture = ExtResource("84_8jwmc")
+script = ExtResource("84_avynn")
+
+[node name="cost" type="Label" parent="generator4" unique_id=1340130837]
+visible = false
+offset_left = 1456.5066
+offset_top = 232.3711
+offset_right = 2048.5066
+offset_bottom = 397.3711
+scale = Vector2(0.8224141, 0.7768456)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "COST: XXX"
+
+[node name="upgradeButton2" type="TextureButton" parent="generator4" unique_id=1948202963]
+visible = false
+offset_left = 1423.1672
+offset_top = -63.29297
+offset_right = 2179.1675
+offset_bottom = 246.70703
+scale = Vector2(1.0603044, 0.9966198)
+texture_normal = ExtResource("86_0n3pv")
+texture_hover = ExtResource("87_lgnnt")
+
+[node name="temporary" type="Label" parent="generator4" unique_id=399162841]
+visible = false
+offset_left = 1639.8718
+offset_top = 912.39844
+offset_right = 2173.299
+offset_bottom = 1077.3984
+scale = Vector2(0.8715816, 0.7651286)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "Operator"
+
+[node name="levelLabel" type="Label" parent="generator4" unique_id=1125573461]
+visible = false
+offset_left = -460.4978
+offset_top = 106.71484
+offset_right = 423.5022
+offset_bottom = 352.71484
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "Level: XXX"
+
+[node name="wattLabel" type="Label" parent="generator4" unique_id=818847657]
+visible = false
+offset_left = -451.6565
+offset_top = 238.83203
+offset_right = 137.3435
+offset_bottom = 484.83203
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "XXXw"
+
+[node name="Numbers4" type="Sprite2D" parent="generator4" unique_id=1048474170]
+position = Vector2(554.2644, 8.3125)
+scale = Vector2(0.5314833, 0.56334084)
+texture = ExtResource("150_kmcm6")
+
+[node name="hamsterWheel" type="Control" parent="generator4" unique_id=860311547]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 364.6476
+offset_top = 1429.8115
+offset_right = 383.6143
+offset_bottom = 1440.5806
+scale = Vector2(7.8787427, 7.6467156)
+
+[node name="base" type="Sprite2D" parent="generator4/hamsterWheel" unique_id=972906236]
+position = Vector2(56.037903, 20.709846)
+scale = Vector2(0.31848022, 0.2840937)
+texture = ExtResource("84_s5e0g")
+
+[node name="hamsterWheel" type="Sprite2D" parent="generator4/hamsterWheel" unique_id=1972311641]
+position = Vector2(47.416695, -60.472507)
+rotation = -23.003439
+scale = Vector2(0.18022287, 0.18209755)
+texture = ExtResource("85_uya8e")
+offset = Vector2(0, 10)
+
+[node name="hamster" type="AnimatedSprite2D" parent="generator4/hamsterWheel" unique_id=718693656]
+position = Vector2(46.554573, -25.680285)
+scale = Vector2(0.17500004, 0.21978024)
+sprite_frames = SubResource("SpriteFrames_3ibdx")
+frame_progress = 0.47708175
+
+[node name="furnace" type="Control" parent="generator4" unique_id=241983224]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -495.10266
+offset_top = -349.16406
+offset_right = -455.10266
+offset_bottom = -309.16406
+scale = Vector2(6.2908792, 7.4033833)
+
+[node name="generator" type="Sprite2D" parent="generator4/furnace" unique_id=83869380]
+position = Vector2(212.18558, 193.36664)
+scale = Vector2(0.19660692, 0.15884766)
+texture = ExtResource("91_avynn")
+
+[node name="fire" type="Sprite2D" parent="generator4/furnace" unique_id=106465403]
+position = Vector2(220.135, 224.31761)
+scale = Vector2(0.19546886, 0.15719017)
+texture = ExtResource("92_eo1ke")
+offset = Vector2(0, -30)
+
+[node name="windTurbine" type="Control" parent="generator4" unique_id=1831675232]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -410.48886
+offset_top = 224.98221
+offset_right = 123.75748
+offset_bottom = 905.65405
+scale = Vector2(0.6740566, 0.60212624)
+
+[node name="shaft" type="Sprite2D" parent="generator4/windTurbine" unique_id=700653692]
+position = Vector2(1660.0436, 1809.5128)
+scale = Vector2(-2.449719, 1.8689082)
+texture = ExtResource("89_qr8e4")
+
+[node name="blade" type="Sprite2D" parent="generator4/windTurbine" unique_id=1807377347]
+position = Vector2(1638.4902, 1242.1884)
+rotation = -4.618141
+scale = Vector2(-3.1104, -3.256758)
+texture = ExtResource("90_d7502")
+offset = Vector2(0, -30)
+
+[node name="waterWheel" type="Control" parent="generator4" unique_id=219673229]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -477.1673
+offset_top = -85.46419
+offset_right = -210.1673
+offset_bottom = 146.53581
+scale = Vector2(7.730189, 7.2401433)
+
+[node name="water" type="AnimatedSprite2D" parent="generator4/waterWheel" unique_id=306831203]
+position = Vector2(103.23901, 218.2876)
+scale = Vector2(0.1779449, 0.053552907)
+sprite_frames = SubResource("SpriteFrames_v0dhe")
+frame_progress = 0.6231414
+
+[node name="base" type="Sprite2D" parent="generator4/waterWheel" unique_id=1705377536]
+position = Vector2(148.7049, 195.11588)
+scale = Vector2(0.2603836, 0.20118874)
+texture = ExtResource("93_d7502")
+offset = Vector2(0, -30)
+
+[node name="wheel" type="Sprite2D" parent="generator4/waterWheel" unique_id=1861831835]
+position = Vector2(148.87894, 144.45903)
+scale = Vector2(0.26240295, 0.25103232)
+texture = ExtResource("94_avynn")
+offset = Vector2(15, 5)
+
+[node name="line" type="Sprite2D" parent="generator4/waterWheel" unique_id=1622292376]
+position = Vector2(250.95436, 227.34584)
+rotation = 1.5707964
+scale = Vector2(0.03349415, 0.122696094)
+texture = ExtResource("8_xljpf")
+
+[node name="portableGenerator" type="Control" parent="generator4" unique_id=1829182856]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -35.42282
+offset_top = 247.15607
+offset_right = 231.57718
+offset_bottom = 479.15607
+scale = Vector2(1.2803102, 1.1943219)
+
+[node name="energy" type="AnimatedSprite2D" parent="generator4/portableGenerator" unique_id=1087729506]
+position = Vector2(601.7166, 879.6299)
+scale = Vector2(1.1752175, 1.0721737)
+sprite_frames = SubResource("SpriteFrames_05yuf")
+frame_progress = 0.22080743
+offset = Vector2(0, -30)
+
+[node name="generator" type="Sprite2D" parent="generator4/portableGenerator" unique_id=2072904974]
+position = Vector2(542.7249, 849.50446)
+texture = ExtResource("97_kec7f")
+offset = Vector2(15, 5)
+
+[node name="nuclearGenerator" type="Control" parent="generator4" unique_id=333408650]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -293.80167
+offset_top = 224.98181
+offset_right = 401.0643
+offset_bottom = 637.9818
+scale = Vector2(0.6857678, 0.5722554)
+
+[node name="nuclearGenerator" type="Sprite2D" parent="generator4/nuclearGenerator" unique_id=1827990741]
+position = Vector2(1632.1375, 1884.2689)
+scale = Vector2(2.03732, 2.1555882)
+texture = ExtResource("93_j5vj0")
+
+[node name="PowerPlantNuclearEnergy" type="Sprite2D" parent="generator4/nuclearGenerator" unique_id=371313747]
+position = Vector2(1599.807, 1884.2706)
+scale = Vector2(1.5423014, 1.7832938)
+texture = ExtResource("94_kec7f")
+offset = Vector2(-10, -15)
+
+[node name="onOffButton" type="TextureButton" parent="generator4" unique_id=1162785253]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
+[node name="generator5" type="Sprite2D" parent="." unique_id=1894827960]
+position = Vector2(67.75001, 701.43744)
+scale = Vector2(0.119978875, 0.13528883)
+texture = ExtResource("84_8jwmc")
+script = ExtResource("84_avynn")
+
+[node name="Numbers5" type="Sprite2D" parent="generator5" unique_id=1875207930]
+position = Vector2(535.5109, 4.1566257)
+scale = Vector2(0.46015024, 0.6529854)
+texture = ExtResource("112_d51im")
+
+[node name="cost" type="Label" parent="generator5" unique_id=1300388872]
+visible = false
+offset_left = 1456.5063
+offset_top = 232.3711
+offset_right = 2048.5063
+offset_bottom = 397.3711
+scale = Vector2(0.8224141, 0.7768456)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "COST: XXX"
+
+[node name="upgradeButton2" type="TextureButton" parent="generator5" unique_id=1736221424]
+visible = false
+offset_left = 1423.1675
+offset_top = -63.29297
+offset_right = 2179.1675
+offset_bottom = 246.70703
+scale = Vector2(1.0603044, 0.9966198)
+texture_normal = ExtResource("86_0n3pv")
+texture_hover = ExtResource("87_lgnnt")
+
+[node name="temporary" type="Label" parent="generator5" unique_id=704260054]
+visible = false
+offset_left = 1639.8721
+offset_top = 912.39844
+offset_right = 2173.2993
+offset_bottom = 1077.3984
+scale = Vector2(0.8715816, 0.7651286)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "Operator"
+
+[node name="levelLabel" type="Label" parent="generator5" unique_id=1660296712]
+visible = false
+offset_left = -460.49765
+offset_top = 106.71484
+offset_right = 423.50235
+offset_bottom = 352.71484
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "Level: XXX"
+
+[node name="wattLabel" type="Label" parent="generator5" unique_id=35675161]
+visible = false
+offset_left = -451.65646
+offset_top = 238.83203
+offset_right = 137.34354
+offset_bottom = 484.83203
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "XXXw"
+
+[node name="hamsterWheel" type="Control" parent="generator5" unique_id=393404331]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 364.6476
+offset_top = 1429.8115
+offset_right = 383.6143
+offset_bottom = 1440.5806
+scale = Vector2(7.8787427, 7.6467156)
+
+[node name="base" type="Sprite2D" parent="generator5/hamsterWheel" unique_id=1545138293]
+position = Vector2(56.037903, 20.709846)
+scale = Vector2(0.31848022, 0.2840937)
+texture = ExtResource("84_s5e0g")
+
+[node name="hamsterWheel" type="Sprite2D" parent="generator5/hamsterWheel" unique_id=1821554530]
+position = Vector2(47.416695, -60.472507)
+rotation = -23.003439
+scale = Vector2(0.18022287, 0.18209755)
+texture = ExtResource("85_uya8e")
+offset = Vector2(0, 10)
+
+[node name="hamster" type="AnimatedSprite2D" parent="generator5/hamsterWheel" unique_id=1451043758]
+position = Vector2(46.554573, -25.680285)
+scale = Vector2(0.17500004, 0.21978024)
+sprite_frames = SubResource("SpriteFrames_3ibdx")
+frame_progress = 0.47708175
+
+[node name="furnace" type="Control" parent="generator5" unique_id=2139666641]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -495.10266
+offset_top = -349.16406
+offset_right = -455.10266
+offset_bottom = -309.16406
+scale = Vector2(6.2908792, 7.4033833)
+
+[node name="generator" type="Sprite2D" parent="generator5/furnace" unique_id=1836926326]
+position = Vector2(212.18558, 193.36664)
+scale = Vector2(0.19660692, 0.15884766)
+texture = ExtResource("91_avynn")
+
+[node name="fire" type="Sprite2D" parent="generator5/furnace" unique_id=204819708]
+position = Vector2(220.135, 224.31761)
+scale = Vector2(0.19546886, 0.15719017)
+texture = ExtResource("92_eo1ke")
+offset = Vector2(0, -30)
+
+[node name="windTurbine" type="Control" parent="generator5" unique_id=733100020]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -410.48886
+offset_top = 224.98221
+offset_right = 123.75748
+offset_bottom = 905.65405
+scale = Vector2(0.6740566, 0.60212624)
+
+[node name="shaft" type="Sprite2D" parent="generator5/windTurbine" unique_id=1838629971]
+position = Vector2(1660.0436, 1809.5128)
+scale = Vector2(-2.449719, 1.8689082)
+texture = ExtResource("89_qr8e4")
+
+[node name="blade" type="Sprite2D" parent="generator5/windTurbine" unique_id=865034844]
+position = Vector2(1638.4902, 1242.1884)
+rotation = -4.618141
+scale = Vector2(-3.1104, -3.256758)
+texture = ExtResource("90_d7502")
+offset = Vector2(0, -30)
+
+[node name="waterWheel" type="Control" parent="generator5" unique_id=2096786511]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -477.1673
+offset_top = -85.46419
+offset_right = -210.1673
+offset_bottom = 146.53581
+scale = Vector2(7.730189, 7.2401433)
+
+[node name="water" type="AnimatedSprite2D" parent="generator5/waterWheel" unique_id=398952119]
+position = Vector2(114.9256, 220.64598)
+scale = Vector2(0.17015333, 0.053552907)
+sprite_frames = SubResource("SpriteFrames_v0dhe")
+frame_progress = 0.8203731
+
+[node name="base" type="Sprite2D" parent="generator5/waterWheel" unique_id=893186396]
+position = Vector2(148.7049, 195.11588)
+scale = Vector2(0.2603836, 0.20118874)
+texture = ExtResource("93_d7502")
+offset = Vector2(0, -30)
+
+[node name="wheel" type="Sprite2D" parent="generator5/waterWheel" unique_id=310835858]
+position = Vector2(148.87894, 144.45903)
+scale = Vector2(0.26240295, 0.25103232)
+texture = ExtResource("94_avynn")
+offset = Vector2(15, 5)
+
+[node name="line" type="Sprite2D" parent="generator5/waterWheel" unique_id=650551484]
+position = Vector2(251.76303, 222.6879)
+rotation = 1.5707964
+scale = Vector2(0.03349415, 0.122696094)
+texture = ExtResource("8_xljpf")
+
+[node name="portableGenerator" type="Control" parent="generator5" unique_id=1542263034]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -35.42282
+offset_top = 247.15607
+offset_right = 231.57718
+offset_bottom = 479.15607
+scale = Vector2(1.2803102, 1.1943219)
+
+[node name="energy" type="AnimatedSprite2D" parent="generator5/portableGenerator" unique_id=731801618]
+position = Vector2(601.7166, 879.6299)
+scale = Vector2(1.1752175, 1.0721737)
+sprite_frames = SubResource("SpriteFrames_05yuf")
+frame_progress = 0.22080743
+offset = Vector2(0, -30)
+
+[node name="generator" type="Sprite2D" parent="generator5/portableGenerator" unique_id=93406467]
+position = Vector2(542.7249, 849.50446)
+texture = ExtResource("97_kec7f")
+offset = Vector2(15, 5)
+
+[node name="nuclearGenerator" type="Control" parent="generator5" unique_id=847031015]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -293.80167
+offset_top = 224.98181
+offset_right = 401.0643
+offset_bottom = 637.9818
+scale = Vector2(0.6857678, 0.5722554)
+
+[node name="nuclearGenerator" type="Sprite2D" parent="generator5/nuclearGenerator" unique_id=669265942]
+position = Vector2(1632.1375, 1884.2689)
+scale = Vector2(2.03732, 2.1555882)
+texture = ExtResource("93_j5vj0")
+
+[node name="PowerPlantNuclearEnergy" type="Sprite2D" parent="generator5/nuclearGenerator" unique_id=1258399845]
+position = Vector2(1599.807, 1884.2706)
+scale = Vector2(1.5423014, 1.7832938)
+texture = ExtResource("94_kec7f")
+offset = Vector2(-10, -15)
+
+[node name="onOffButton" type="TextureButton" parent="generator5" unique_id=1510100610]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
+[node name="generator6" type="Sprite2D" parent="." unique_id=2128415664]
+position = Vector2(431.5, 706.87494)
+scale = Vector2(0.119978875, 0.13528883)
+texture = ExtResource("84_8jwmc")
+script = ExtResource("84_avynn")
+
+[node name="Numbers6" type="Sprite2D" parent="generator6" unique_id=171200566]
+position = Vector2(537.5947, 8.3125)
+scale = Vector2(0.5413164, 0.536244)
+texture = ExtResource("113_og54j")
+
+[node name="cost" type="Label" parent="generator6" unique_id=269061331]
+visible = false
+offset_left = 1456.5063
+offset_top = 232.3711
+offset_right = 2048.5063
+offset_bottom = 397.3711
+scale = Vector2(0.8224141, 0.7768456)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "COST: XXX"
+
+[node name="upgradeButton2" type="TextureButton" parent="generator6" unique_id=1012463937]
+visible = false
+offset_left = 1423.1675
+offset_top = -63.29297
+offset_right = 2179.1675
+offset_bottom = 246.70703
+scale = Vector2(1.0603044, 0.9966198)
+texture_normal = ExtResource("86_0n3pv")
+texture_hover = ExtResource("87_lgnnt")
+
+[node name="temporary" type="Label" parent="generator6" unique_id=271892925]
+visible = false
+offset_left = 1639.8721
+offset_top = 912.39844
+offset_right = 2173.2993
+offset_bottom = 1077.3984
+scale = Vector2(0.8715816, 0.7651286)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "Operator"
+
+[node name="levelLabel" type="Label" parent="generator6" unique_id=1776630279]
+visible = false
+offset_left = -460.4978
+offset_top = 106.71484
+offset_right = 423.5022
+offset_bottom = 352.71484
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "Level: XXX"
+
+[node name="wattLabel" type="Label" parent="generator6" unique_id=1181632699]
+visible = false
+offset_left = -451.6565
+offset_top = 238.83203
+offset_right = 137.3435
+offset_bottom = 484.83203
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "XXXw"
+
+[node name="hamsterWheel" type="Control" parent="generator6" unique_id=1318440376]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 364.6476
+offset_top = 1429.8115
+offset_right = 383.6143
+offset_bottom = 1440.5806
+scale = Vector2(7.8787427, 7.6467156)
+
+[node name="base" type="Sprite2D" parent="generator6/hamsterWheel" unique_id=93889568]
+position = Vector2(56.037903, 20.709846)
+scale = Vector2(0.31848022, 0.2840937)
+texture = ExtResource("84_s5e0g")
+
+[node name="hamsterWheel" type="Sprite2D" parent="generator6/hamsterWheel" unique_id=633821580]
+position = Vector2(47.416695, -60.472507)
+rotation = -23.003439
+scale = Vector2(0.18022287, 0.18209755)
+texture = ExtResource("85_uya8e")
+offset = Vector2(0, 10)
+
+[node name="hamster" type="AnimatedSprite2D" parent="generator6/hamsterWheel" unique_id=1318388300]
+position = Vector2(46.554573, -25.680285)
+scale = Vector2(0.17500004, 0.21978024)
+sprite_frames = SubResource("SpriteFrames_3ibdx")
+frame_progress = 0.47708175
+
+[node name="furnace" type="Control" parent="generator6" unique_id=822264490]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -495.10266
+offset_top = -349.16406
+offset_right = -455.10266
+offset_bottom = -309.16406
+scale = Vector2(6.2908792, 7.4033833)
+
+[node name="generator" type="Sprite2D" parent="generator6/furnace" unique_id=1422880967]
+position = Vector2(212.18558, 193.36664)
+scale = Vector2(0.19660692, 0.15884766)
+texture = ExtResource("91_avynn")
+
+[node name="fire" type="Sprite2D" parent="generator6/furnace" unique_id=1751854067]
+position = Vector2(220.135, 224.31761)
+scale = Vector2(0.19546886, 0.15719017)
+texture = ExtResource("92_eo1ke")
+offset = Vector2(0, -30)
+
+[node name="windTurbine" type="Control" parent="generator6" unique_id=404608203]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -410.48886
+offset_top = 224.98221
+offset_right = 123.75748
+offset_bottom = 905.65405
+scale = Vector2(0.6740566, 0.60212624)
+
+[node name="shaft" type="Sprite2D" parent="generator6/windTurbine" unique_id=1949619054]
+position = Vector2(1660.0436, 1809.5128)
+scale = Vector2(-2.449719, 1.8689082)
+texture = ExtResource("89_qr8e4")
+
+[node name="blade" type="Sprite2D" parent="generator6/windTurbine" unique_id=1088996254]
+position = Vector2(1638.4902, 1242.1884)
+rotation = -4.618141
+scale = Vector2(-3.1104, -3.256758)
+texture = ExtResource("90_d7502")
+offset = Vector2(0, -30)
+
+[node name="waterWheel" type="Control" parent="generator6" unique_id=1798184839]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -477.1673
+offset_top = -85.46419
+offset_right = -210.1673
+offset_bottom = 146.53581
+scale = Vector2(7.730189, 7.2401433)
+
+[node name="water" type="AnimatedSprite2D" parent="generator6/waterWheel" unique_id=1653984374]
+position = Vector2(89.115616, 218.2876)
+scale = Vector2(0.19652882, 0.053552907)
+sprite_frames = SubResource("SpriteFrames_v0dhe")
+frame_progress = 0.6231414
+
+[node name="base" type="Sprite2D" parent="generator6/waterWheel" unique_id=329383970]
+position = Vector2(148.7049, 195.11588)
+scale = Vector2(0.2603836, 0.20118874)
+texture = ExtResource("93_d7502")
+offset = Vector2(0, -30)
+
+[node name="wheel" type="Sprite2D" parent="generator6/waterWheel" unique_id=47996409]
+position = Vector2(148.87894, 144.45903)
+scale = Vector2(0.26240295, 0.25103232)
+texture = ExtResource("94_avynn")
+offset = Vector2(15, 5)
+
+[node name="line" type="Sprite2D" parent="generator6/waterWheel" unique_id=501248339]
+position = Vector2(250.95436, 224.28308)
+rotation = 1.5707964
+scale = Vector2(0.03349415, 0.122696094)
+texture = ExtResource("8_xljpf")
+
+[node name="portableGenerator" type="Control" parent="generator6" unique_id=1955307120]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -35.42282
+offset_top = 247.15607
+offset_right = 231.57718
+offset_bottom = 479.15607
+scale = Vector2(1.2803102, 1.1943219)
+
+[node name="energy" type="AnimatedSprite2D" parent="generator6/portableGenerator" unique_id=43594294]
+position = Vector2(601.7166, 879.6299)
+scale = Vector2(1.1752175, 1.0721737)
+sprite_frames = SubResource("SpriteFrames_05yuf")
+frame_progress = 0.22080743
+offset = Vector2(0, -30)
+
+[node name="generator" type="Sprite2D" parent="generator6/portableGenerator" unique_id=191224096]
+position = Vector2(542.7249, 849.50446)
+texture = ExtResource("97_kec7f")
+offset = Vector2(15, 5)
+
+[node name="nuclearGenerator" type="Control" parent="generator6" unique_id=1310882684]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -293.80167
+offset_top = 224.98181
+offset_right = 401.0643
+offset_bottom = 637.9818
+scale = Vector2(0.6857678, 0.5722554)
+
+[node name="nuclearGenerator" type="Sprite2D" parent="generator6/nuclearGenerator" unique_id=580991114]
+position = Vector2(1632.1375, 1884.2689)
+scale = Vector2(2.03732, 2.1555882)
+texture = ExtResource("93_j5vj0")
+
+[node name="PowerPlantNuclearEnergy" type="Sprite2D" parent="generator6/nuclearGenerator" unique_id=367654978]
+position = Vector2(1599.807, 1884.2706)
+scale = Vector2(1.5423014, 1.7832938)
+texture = ExtResource("94_kec7f")
+offset = Vector2(-10, -15)
+
+[node name="onOffButton" type="TextureButton" parent="generator6" unique_id=187211383]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
+[node name="generator7" type="Sprite2D" parent="." unique_id=1992886201]
+position = Vector2(65.75001, 973.4375)
+scale = Vector2(0.119978875, 0.13528883)
+texture = ExtResource("84_8jwmc")
+script = ExtResource("84_avynn")
+
+[node name="Numbers7" type="Sprite2D" parent="generator7" unique_id=845496799]
+position = Vector2(527.1761, 4.1601563)
+scale = Vector2(0.45906654, 0.47731927)
+texture = ExtResource("114_404go")
+
+[node name="onOffButton" type="TextureButton" parent="generator7" unique_id=1537304666]
+visible = false
+offset_left = -477.16724
+offset_top = 372.8164
+offset_right = 410.83276
+offset_bottom = 795.8164
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
+[node name="cost" type="Label" parent="generator7" unique_id=512056044]
+visible = false
+offset_left = 1456.5063
+offset_top = 232.375
+offset_right = 2048.5063
+offset_bottom = 397.375
+scale = Vector2(0.8224141, 0.7768456)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "COST: XXX"
+
+[node name="upgradeButton2" type="TextureButton" parent="generator7" unique_id=1254463458]
+visible = false
+offset_left = 1423.1675
+offset_top = -63.289063
+offset_right = 2179.1675
+offset_bottom = 246.71094
+scale = Vector2(1.0603044, 0.9966198)
+texture_normal = ExtResource("86_0n3pv")
+texture_hover = ExtResource("87_lgnnt")
+
+[node name="temporary" type="Label" parent="generator7" unique_id=1306890018]
+visible = false
+offset_left = 1639.8718
+offset_top = 912.40234
+offset_right = 2173.299
+offset_bottom = 1077.4023
+scale = Vector2(0.8715816, 0.7651286)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "Operator"
+
+[node name="levelLabel" type="Label" parent="generator7" unique_id=859091712]
+visible = false
+offset_left = -460.49768
+offset_top = 106.71484
+offset_right = 423.50232
+offset_bottom = 352.71484
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "Level: XXX"
+
+[node name="wattLabel" type="Label" parent="generator7" unique_id=1438022027]
+visible = false
+offset_left = -451.6565
+offset_top = 238.83594
+offset_right = 137.3435
+offset_bottom = 484.83594
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "XXXw"
+
+[node name="hamsterWheel" type="Control" parent="generator7" unique_id=1785141319]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 364.6476
+offset_top = 1429.8115
+offset_right = 383.6143
+offset_bottom = 1440.5806
+scale = Vector2(7.8787427, 7.6467156)
+
+[node name="base" type="Sprite2D" parent="generator7/hamsterWheel" unique_id=1573947562]
+position = Vector2(56.037903, 20.709846)
+scale = Vector2(0.31848022, 0.2840937)
+texture = ExtResource("84_s5e0g")
+
+[node name="hamsterWheel" type="Sprite2D" parent="generator7/hamsterWheel" unique_id=198853327]
+position = Vector2(47.416695, -60.472507)
+rotation = -23.003439
+scale = Vector2(0.18022287, 0.18209755)
+texture = ExtResource("85_uya8e")
+offset = Vector2(0, 10)
+
+[node name="hamster" type="AnimatedSprite2D" parent="generator7/hamsterWheel" unique_id=771514619]
+position = Vector2(46.554573, -25.680285)
+scale = Vector2(0.17500004, 0.21978024)
+sprite_frames = SubResource("SpriteFrames_3ibdx")
+frame_progress = 0.47708175
+
+[node name="furnace" type="Control" parent="generator7" unique_id=1243902517]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -495.10266
+offset_top = -349.16406
+offset_right = -455.10266
+offset_bottom = -309.16406
+scale = Vector2(6.2908792, 7.4033833)
+
+[node name="generator" type="Sprite2D" parent="generator7/furnace" unique_id=69536676]
+position = Vector2(212.18558, 193.36664)
+scale = Vector2(0.19660692, 0.15884766)
+texture = ExtResource("91_avynn")
+
+[node name="fire" type="Sprite2D" parent="generator7/furnace" unique_id=2024828240]
+position = Vector2(220.135, 224.31761)
+scale = Vector2(0.19546886, 0.15719017)
+texture = ExtResource("92_eo1ke")
+offset = Vector2(0, -30)
+
+[node name="windTurbine" type="Control" parent="generator7" unique_id=203725877]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -410.48886
+offset_top = 224.98221
+offset_right = 123.75748
+offset_bottom = 905.65405
+scale = Vector2(0.6740566, 0.60212624)
+
+[node name="shaft" type="Sprite2D" parent="generator7/windTurbine" unique_id=1949471107]
+position = Vector2(1660.0436, 1809.5128)
+scale = Vector2(-2.449719, 1.8689082)
+texture = ExtResource("89_qr8e4")
+
+[node name="blade" type="Sprite2D" parent="generator7/windTurbine" unique_id=976612302]
+position = Vector2(1638.4902, 1242.1884)
+rotation = -4.618141
+scale = Vector2(-3.1104, -3.256758)
+texture = ExtResource("90_d7502")
+offset = Vector2(0, -30)
+
+[node name="waterWheel" type="Control" parent="generator7" unique_id=1930220325]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -477.1673
+offset_top = -85.46419
+offset_right = -210.1673
+offset_bottom = 146.53581
+scale = Vector2(7.730189, 7.2401433)
+
+[node name="water" type="AnimatedSprite2D" parent="generator7/waterWheel" unique_id=1171163044]
+position = Vector2(87.90262, 218.2876)
+scale = Vector2(0.19504593, 0.053552907)
+sprite_frames = SubResource("SpriteFrames_v0dhe")
+frame_progress = 0.8203731
+
+[node name="base" type="Sprite2D" parent="generator7/waterWheel" unique_id=872543971]
+position = Vector2(148.7049, 195.11588)
+scale = Vector2(0.2603836, 0.20118874)
+texture = ExtResource("93_d7502")
+offset = Vector2(0, -30)
+
+[node name="wheel" type="Sprite2D" parent="generator7/waterWheel" unique_id=1253326681]
+position = Vector2(148.87894, 144.45903)
+scale = Vector2(0.26240295, 0.25103232)
+texture = ExtResource("94_avynn")
+offset = Vector2(15, 5)
+
+[node name="line" type="Sprite2D" parent="generator7/waterWheel" unique_id=1096021979]
+position = Vector2(248.52841, 225.75066)
+rotation = 1.5707964
+scale = Vector2(0.03349415, 0.122696094)
+texture = ExtResource("8_xljpf")
+
+[node name="portableGenerator" type="Control" parent="generator7" unique_id=1094986424]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -35.42282
+offset_top = 247.15607
+offset_right = 231.57718
+offset_bottom = 479.15607
+scale = Vector2(1.2803102, 1.1943219)
+
+[node name="energy" type="AnimatedSprite2D" parent="generator7/portableGenerator" unique_id=424042671]
+position = Vector2(601.7166, 879.6299)
+scale = Vector2(1.1752175, 1.0721737)
+sprite_frames = SubResource("SpriteFrames_05yuf")
+frame_progress = 0.22080743
+offset = Vector2(0, -30)
+
+[node name="generator" type="Sprite2D" parent="generator7/portableGenerator" unique_id=1582549316]
+position = Vector2(542.7249, 849.50446)
+texture = ExtResource("97_kec7f")
+offset = Vector2(15, 5)
+
+[node name="nuclearGenerator" type="Control" parent="generator7" unique_id=695560334]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -293.80167
+offset_top = 224.98181
+offset_right = 401.0643
+offset_bottom = 637.9818
+scale = Vector2(0.6857678, 0.5722554)
+
+[node name="nuclearGenerator" type="Sprite2D" parent="generator7/nuclearGenerator" unique_id=1676512860]
+position = Vector2(1632.1375, 1884.2689)
+scale = Vector2(2.03732, 2.1555882)
+texture = ExtResource("93_j5vj0")
+
+[node name="PowerPlantNuclearEnergy" type="Sprite2D" parent="generator7/nuclearGenerator" unique_id=698863154]
+position = Vector2(1599.807, 1884.2706)
+scale = Vector2(1.5423014, 1.7832938)
+texture = ExtResource("94_kec7f")
+offset = Vector2(-10, -15)
+
+[node name="generator8" type="Sprite2D" parent="." unique_id=1517370866]
+position = Vector2(429.5, 978.875)
+scale = Vector2(0.119978875, 0.13528883)
+texture = ExtResource("84_8jwmc")
+script = ExtResource("84_avynn")
+
+[node name="Numbers8" type="Sprite2D" parent="generator8" unique_id=1853321797]
+position = Vector2(551.81226, 3.5742188)
+scale = Vector2(0.40129283, 0.42357898)
+texture = ExtResource("115_54fa5")
+
+[node name="cost" type="Label" parent="generator8" unique_id=1497966564]
+visible = false
+offset_left = 1456.5066
+offset_top = 232.375
+offset_right = 2048.5066
+offset_bottom = 397.375
+scale = Vector2(0.8224141, 0.7768456)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "COST: XXX"
+
+[node name="upgradeButton2" type="TextureButton" parent="generator8" unique_id=1739417937]
+visible = false
+offset_left = 1423.1672
+offset_top = -63.289063
+offset_right = 2179.1675
+offset_bottom = 246.71094
+scale = Vector2(1.0603044, 0.9966198)
+texture_normal = ExtResource("86_0n3pv")
+texture_hover = ExtResource("87_lgnnt")
+
+[node name="temporary" type="Label" parent="generator8" unique_id=447618416]
+visible = false
+offset_left = 1639.8718
+offset_top = 912.40234
+offset_right = 2173.299
+offset_bottom = 1077.4023
+scale = Vector2(0.8715816, 0.7651286)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 120
+text = "Operator"
+
+[node name="levelLabel" type="Label" parent="generator8" unique_id=51307983]
+visible = false
+offset_left = -460.4978
+offset_top = 106.71875
+offset_right = 423.5022
+offset_bottom = 352.71875
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "Level: XXX"
+
+[node name="wattLabel" type="Label" parent="generator8" unique_id=1801836050]
+visible = false
+offset_left = -451.6565
+offset_top = 238.83594
+offset_right = 137.3435
+offset_bottom = 484.83594
+scale = Vector2(0.7715846, 0.62726235)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 180
+text = "XXXw"
+
+[node name="hamsterWheel" type="Control" parent="generator8" unique_id=322843214]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 364.6476
+offset_top = 1429.8115
+offset_right = 383.6143
+offset_bottom = 1440.5806
+scale = Vector2(7.8787427, 7.6467156)
+
+[node name="base" type="Sprite2D" parent="generator8/hamsterWheel" unique_id=484339606]
+position = Vector2(56.037903, 20.709846)
+scale = Vector2(0.31848022, 0.2840937)
+texture = ExtResource("84_s5e0g")
+
+[node name="hamsterWheel" type="Sprite2D" parent="generator8/hamsterWheel" unique_id=711749943]
+position = Vector2(47.416695, -60.472507)
+rotation = -23.003439
+scale = Vector2(0.18022287, 0.18209755)
+texture = ExtResource("85_uya8e")
+offset = Vector2(0, 10)
+
+[node name="hamster" type="AnimatedSprite2D" parent="generator8/hamsterWheel" unique_id=1899026050]
+position = Vector2(46.554573, -25.680285)
+scale = Vector2(0.17500004, 0.21978024)
+sprite_frames = SubResource("SpriteFrames_3ibdx")
+frame_progress = 0.47708175
+
+[node name="furnace" type="Control" parent="generator8" unique_id=2005973135]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -495.10266
+offset_top = -349.16406
+offset_right = -455.10266
+offset_bottom = -309.16406
+scale = Vector2(6.2908792, 7.4033833)
+
+[node name="generator" type="Sprite2D" parent="generator8/furnace" unique_id=1381403057]
+position = Vector2(212.18558, 193.36664)
+scale = Vector2(0.19660692, 0.15884766)
+texture = ExtResource("91_avynn")
+
+[node name="fire" type="Sprite2D" parent="generator8/furnace" unique_id=1392159338]
+position = Vector2(220.135, 224.31761)
+scale = Vector2(0.19546886, 0.15719017)
+texture = ExtResource("92_eo1ke")
+offset = Vector2(0, -30)
+
+[node name="windTurbine" type="Control" parent="generator8" unique_id=644639550]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -410.48886
+offset_top = 224.98221
+offset_right = 123.75748
+offset_bottom = 905.65405
+scale = Vector2(0.6740566, 0.60212624)
+
+[node name="shaft" type="Sprite2D" parent="generator8/windTurbine" unique_id=829549076]
+position = Vector2(1660.0436, 1809.5128)
+scale = Vector2(-2.449719, 1.8689082)
+texture = ExtResource("89_qr8e4")
+
+[node name="blade" type="Sprite2D" parent="generator8/windTurbine" unique_id=497965542]
+position = Vector2(1638.4902, 1242.1884)
+rotation = -4.618141
+scale = Vector2(-3.1104, -3.256758)
+texture = ExtResource("90_d7502")
+offset = Vector2(0, -30)
+
+[node name="waterWheel" type="Control" parent="generator8" unique_id=995723241]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -477.1673
+offset_top = -85.46419
+offset_right = -210.1673
+offset_bottom = 146.53581
+scale = Vector2(7.730189, 7.2401433)
+
+[node name="water" type="AnimatedSprite2D" parent="generator8/waterWheel" unique_id=1704715307]
+position = Vector2(88.5765, 218.2876)
+scale = Vector2(0.19586976, 0.053552907)
+sprite_frames = SubResource("SpriteFrames_v0dhe")
+frame_progress = 0.6231414
+
+[node name="base" type="Sprite2D" parent="generator8/waterWheel" unique_id=873471692]
+position = Vector2(148.7049, 195.11588)
+scale = Vector2(0.2603836, 0.20118874)
+texture = ExtResource("93_d7502")
+offset = Vector2(0, -30)
+
+[node name="wheel" type="Sprite2D" parent="generator8/waterWheel" unique_id=79957349]
+position = Vector2(148.87894, 144.45903)
+scale = Vector2(0.26240295, 0.25103232)
+texture = ExtResource("94_avynn")
+offset = Vector2(15, 5)
+
+[node name="line" type="Sprite2D" parent="generator8/waterWheel" unique_id=1453360398]
+position = Vector2(247.71973, 226.32492)
+rotation = 1.5707964
+scale = Vector2(0.03349415, 0.122696094)
+texture = ExtResource("8_xljpf")
+
+[node name="portableGenerator" type="Control" parent="generator8" unique_id=1040686710]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -35.42282
+offset_top = 247.15607
+offset_right = 231.57718
+offset_bottom = 479.15607
+scale = Vector2(1.2803102, 1.1943219)
+
+[node name="energy" type="AnimatedSprite2D" parent="generator8/portableGenerator" unique_id=331201719]
+position = Vector2(601.7166, 879.6299)
+scale = Vector2(1.1752175, 1.0721737)
+sprite_frames = SubResource("SpriteFrames_05yuf")
+frame_progress = 0.22080743
+offset = Vector2(0, -30)
+
+[node name="generator" type="Sprite2D" parent="generator8/portableGenerator" unique_id=1485297158]
+position = Vector2(542.7249, 849.50446)
+texture = ExtResource("97_kec7f")
+offset = Vector2(15, 5)
+
+[node name="nuclearGenerator" type="Control" parent="generator8" unique_id=1017465248]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -293.80167
+offset_top = 224.98181
+offset_right = 401.0643
+offset_bottom = 637.9818
+scale = Vector2(0.6857678, 0.5722554)
+
+[node name="nuclearGenerator" type="Sprite2D" parent="generator8/nuclearGenerator" unique_id=870434273]
+position = Vector2(1632.1375, 1884.2689)
+scale = Vector2(2.03732, 2.1555882)
+texture = ExtResource("93_j5vj0")
+
+[node name="PowerPlantNuclearEnergy" type="Sprite2D" parent="generator8/nuclearGenerator" unique_id=188021665]
+position = Vector2(1599.807, 1884.2706)
+scale = Vector2(1.5423014, 1.7832938)
+texture = ExtResource("94_kec7f")
+offset = Vector2(-10, -15)
+
+[node name="onOffButton" type="TextureButton" parent="generator8" unique_id=61255073]
+visible = false
+offset_left = -477.16724
+offset_top = 372.81326
+offset_right = 410.83276
+offset_bottom = 795.81323
+scale = Vector2(0.3801345, 0.35385093)
+texture_normal = ExtResource("86_54fa5")
+texture_hover = ExtResource("87_m2f0f")
+
+[node name="totalPowerLabel" type="Label" parent="." unique_id=1113539170]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 77.0
+offset_right = 527.0
+offset_bottom = 112.0
+scale = Vector2(0.54911184, 0.5646613)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Output: XXXw"
+
+[connection signal="pressed" from="generator1/onOffButton" to="generator1" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="generator2/onOffButton" to="generator2" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="generator3/onOffButton" to="generator3" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="generator4/onOffButton" to="generator4" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="generator5/onOffButton" to="generator5" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="generator6/onOffButton" to="generator6" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="generator7/onOffButton" to="generator7" method="_on_on_off_button_pressed"]
+[connection signal="pressed" from="generator8/onOffButton" to="generator8" method="_on_on_off_button_pressed"]

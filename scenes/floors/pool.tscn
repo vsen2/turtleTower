@@ -1,0 +1,252 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://cjs8q137dnn3f" path="res://assets/turtlePen-border.png" id="3_mlv25"]
+[ext_resource type="Script" uid="uid://d3ugol80ugtbq" path="res://code/turtlePenPool.gd" id="4_kjtvk"]
+[ext_resource type="Texture2D" uid="uid://msrnjkvfrupf" path="res://assets/turtle-seaTurtleIcon.png" id="5_155or"]
+[ext_resource type="Texture2D" uid="uid://cdwjnnsf1eysj" path="res://assets/turtlePen-kelp4.png" id="5_ksmap"]
+[ext_resource type="Texture2D" uid="uid://cve5eu58bmf8a" path="res://assets/turtlePen-squigglyLine1.png" id="5_xrs0c"]
+[ext_resource type="PackedScene" uid="uid://c36xiuwba7i07" path="res://scenes/seaTurtle.tscn" id="6_xaipn"]
+[ext_resource type="Texture2D" uid="uid://do362u85g6suc" path="res://assets/turtlePen-squigglyLine3.png" id="6_xljpf"]
+[ext_resource type="Texture2D" uid="uid://c6qxvbnij2ued" path="res://assets/turtlePen-kelp3.png" id="6_ygd8o"]
+[ext_resource type="Texture2D" uid="uid://cuokb6cyw42y8" path="res://assets/turtlePen-kelp2.png" id="7_2s0kr"]
+[ext_resource type="Texture2D" uid="uid://btdfcs7rpp6ja" path="res://assets/turtlePen-squigglyLine4.png" id="7_j4bwh"]
+[ext_resource type="Texture2D" uid="uid://bv5ut0nqe03no" path="res://assets/turtlePen-squigglyLine2.png" id="8_ksmap"]
+[ext_resource type="Texture2D" uid="uid://s3g1jykfckmv" path="res://assets/turtlePen-kelp1.png" id="8_xaipn"]
+[ext_resource type="Texture2D" uid="uid://b61llc7bk4nq1" path="res://assets/button-buyTurtle.png" id="15_ih3m7"]
+[ext_resource type="Texture2D" uid="uid://br5womqpf3516" path="res://assets/button-buyTurtleHover.png" id="16_11yus"]
+[ext_resource type="Texture2D" uid="uid://dfq7apr3l6yrb" path="res://assets/UI-upgradePen.png" id="17_b6ruc"]
+[ext_resource type="Texture2D" uid="uid://c6vfe8gx6gj5l" path="res://assets/UI-upgradePenHover.png" id="18_155or"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dwrc3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ksmap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ygd8o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_2s0kr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xaipn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sqt0q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_2s0kr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ksmap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ygd8o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xaipn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sowbf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_2s0kr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ygd8o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ksmap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xaipn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fih1l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_xaipn")
+}, {
+"duration": 1.5,
+"texture": ExtResource("7_2s0kr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ksmap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xaipn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xaipn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ygd8o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tc087"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_xrs0c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xljpf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xrs0c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_j4bwh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ksmap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_j4bwh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="TURTLE PEN POOL" type="Control" unique_id=1560913267]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2.0
+offset_top = 7.0
+offset_right = 721.0
+offset_bottom = 1284.0
+script = ExtResource("4_kjtvk")
+turtle_icon = ExtResource("5_155or")
+turtle_scene = ExtResource("6_xaipn")
+
+[node name="TurtlePen" type="Sprite2D" parent="." unique_id=1889584099]
+position = Vector2(371.00003, 696)
+scale = Vector2(0.84944916, 0.85900265)
+texture = ExtResource("3_mlv25")
+
+[node name="decor" type="Control" parent="." unique_id=262976706]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Kelp1" type="AnimatedSprite2D" parent="decor" unique_id=1386970451]
+position = Vector2(567, 783)
+scale = Vector2(0.67424244, 0.7624037)
+sprite_frames = SubResource("SpriteFrames_dwrc3")
+frame_progress = 0.40882087
+
+[node name="Kelp2" type="AnimatedSprite2D" parent="decor" unique_id=1290282858]
+position = Vector2(413.00003, 866)
+scale = Vector2(0.48430765, 0.5719632)
+sprite_frames = SubResource("SpriteFrames_sqt0q")
+
+[node name="Kelp3" type="AnimatedSprite2D" parent="decor" unique_id=684366440]
+position = Vector2(271.06247, 802.8125)
+scale = Vector2(0.5275974, 0.70284414)
+sprite_frames = SubResource("SpriteFrames_sowbf")
+
+[node name="Kelp4" type="AnimatedSprite2D" parent="decor" unique_id=184836118]
+position = Vector2(150.06244, 879.3124)
+scale = Vector2(0.53625596, 0.6130239)
+sprite_frames = SubResource("SpriteFrames_fih1l")
+
+[node name="waterLine1" type="AnimatedSprite2D" parent="decor" unique_id=754102845]
+z_index = 30
+position = Vector2(280, 350)
+scale = Vector2(0.203108, 0.13916706)
+sprite_frames = SubResource("SpriteFrames_tc087")
+frame_progress = 0.21306169
+
+[node name="waterLine2" type="AnimatedSprite2D" parent="decor" unique_id=238418649]
+z_index = 30
+position = Vector2(264.00003, 779.0001)
+scale = Vector2(0.203108, 0.1625006)
+sprite_frames = SubResource("SpriteFrames_tc087")
+frame_progress = 0.7424565
+
+[node name="waterLine3" type="AnimatedSprite2D" parent="decor" unique_id=486454816]
+z_index = 30
+position = Vector2(585, 603)
+scale = Vector2(0.203108, 0.13916706)
+sprite_frames = SubResource("SpriteFrames_tc087")
+frame_progress = 0.7424565
+
+[node name="waterLine4" type="AnimatedSprite2D" parent="decor" unique_id=1735238942]
+z_index = 30
+position = Vector2(476, 1008)
+scale = Vector2(0.203108, 0.13916706)
+sprite_frames = SubResource("SpriteFrames_tc087")
+frame_progress = 0.7424565
+
+[node name="addTurtle" type="TextureButton" parent="." unique_id=707129797]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 29.0
+offset_right = 1743.0
+offset_bottom = 905.0
+scale = Vector2(0.20036061, 0.18369158)
+texture_normal = ExtResource("15_ih3m7")
+texture_hover = ExtResource("16_11yus")
+
+[node name="turtleCost" type="Label" parent="addTurtle" unique_id=175174080]
+layout_mode = 0
+offset_left = 419.24408
+offset_top = 522.61523
+offset_right = 1800.2441
+offset_bottom = 800.2544
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 160
+text = "Cost: XXX"
+
+[node name="addPenSpace" type="TextureButton" parent="." unique_id=742952190]
+z_index = 60
+layout_mode = 0
+offset_left = 11.0
+offset_top = 1089.0
+offset_right = 1581.6143
+offset_bottom = 1736.0
+scale = Vector2(0.23073152, 0.19869651)
+texture_normal = ExtResource("17_b6ruc")
+texture_hover = ExtResource("18_155or")
+
+[node name="penSpaceLabel" type="Label" parent="addPenSpace" unique_id=1480902777]
+layout_mode = 0
+offset_left = 589.4296
+offset_top = 412.68958
+offset_right = 2424.1711
+offset_bottom = 1424.3116
+scale = Vector2(0.5066718, 0.6269463)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "Cost: XXX"
+
+[node name="turtleCount" type="Label" parent="." unique_id=1888479434]
+layout_mode = 0
+offset_left = 573.0
+offset_top = 1197.0
+offset_right = 688.0
+offset_bottom = 1259.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "XX/XX"

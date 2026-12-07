@@ -7,6 +7,8 @@ extends Sprite2D
 @export var spot_id: String = ""
 @export var unlocked: bool = false
 @export var hasWorker: bool = false:
+	
+	
 	set(value):
 		hasWorker = value
 		if not value:
@@ -31,7 +33,6 @@ const BUTTON_HOVER_TEXTURE = preload("res://assets/UI-plusButtonGrey.png")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	unlockCost = (baseCost*unlockCostMultiplier)
-	print("unlock cost multi" + str(unlockCostMultiplier))
 
 func createUnlockButton() -> void:
 	unlockButton = TextureButton.new()
@@ -92,6 +93,7 @@ func refresh() -> void:
 
 func updateUiState() -> void:
 	if unlocked:
+		print("unlockedd")
 		modulate = Color.WHITE
 		if is_instance_valid(unlockButton):
 			unlockButton.queue_free()
@@ -107,8 +109,10 @@ func updateUiState() -> void:
 			createAddButton()
 	else:
 		if not is_instance_valid(unlockButton):
+			# print("yes")
 			createUnlockButton()
 		if not is_instance_valid(unlockCostLabel):
+			# print("no")
 			createUnlockCostLabel()
 			
 func createUnlockCostLabel() -> void:
@@ -125,7 +129,7 @@ func createUnlockCostLabel() -> void:
 	unlockButton.add_child(unlockCostLabel)
 	
 func getSpotSaveData() -> Dictionary:
-	return {"spot_id": spot_id, "unlocked": unlocked, "has_worker": hasWorker}
+	return {"spot_id": spot_id, "unlocked": unlocked, "has_worker": hasWorker} ## code code coed dioajdfoifjasoupjhgfoia
 
 func loadSpotSaveData(data: Dictionary) -> void:
 	unlocked = bool(data.get("unlocked", false))
@@ -135,3 +139,4 @@ func loadSpotSaveData(data: Dictionary) -> void:
 	if is_node_ready():
 		refresh()
 		updateUiState()
+	

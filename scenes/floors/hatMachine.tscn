@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bomlan7l2ae6u" path="res://code/theHatMachine.gd" id="4_r4e17"]
+[ext_resource type="Texture2D" uid="uid://c7qtmxrur1ixk" path="res://assets/hatMachine-Text.png" id="5_gdvew"]
+[ext_resource type="Texture2D" uid="uid://nx1pvje7idgt" path="res://assets/hatMachine-Text2.png" id="6_kjtvk"]
+[ext_resource type="Texture2D" uid="uid://dvawbeb512ub3" path="res://assets/hatMachine.png" id="7_xrs0c"]
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://5j3u43h7g3l8" path="res://assets/hatMachine-betterBall.png" id="9_r4e17"]
+[ext_resource type="Texture2D" uid="uid://jx1wykui2por" path="res://assets/hatMachine-PrizeBall.png" id="10_ksmap"]
+[ext_resource type="Texture2D" uid="uid://dlwh0utkxpp6t" path="res://assets/hatMachine-Spinner.png" id="11_ygd8o"]
+
+[node name="THE HAT MACHINE" type="Control" unique_id=2083350201]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -4.0
+offset_right = 721.0
+offset_bottom = 1279.0
+script = ExtResource("4_r4e17")
+
+[node name="the hat" type="Sprite2D" parent="." unique_id=1841397177]
+position = Vector2(184.49998, 120.25)
+scale = Vector2(0.66627634, 0.6450382)
+texture = ExtResource("5_gdvew")
+
+[node name="machine" type="Sprite2D" parent="." unique_id=1494614255]
+position = Vector2(207.75, 179.50012)
+scale = Vector2(0.74126637, 0.5625001)
+texture = ExtResource("6_kjtvk")
+
+[node name="HatMachine" type="Sprite2D" parent="." unique_id=656691218]
+position = Vector2(373.25, 726.5005)
+scale = Vector2(0.86486477, 0.83037376)
+texture = ExtResource("7_xrs0c")
+
+[node name="depth" type="Sprite2D" parent="." unique_id=1470020017]
+position = Vector2(398.25006, 1051.5006)
+scale = Vector2(0.07936508, 0.28640777)
+texture = ExtResource("8_xljpf")
+
+[node name="HatMachineBall" type="Sprite2D" parent="." unique_id=1186832026]
+position = Vector2(481.8864, 709.61584)
+scale = Vector2(0.33939433, 0.35393426)
+texture = ExtResource("9_r4e17")
+
+[node name="HatMachineBall2" type="Sprite2D" parent="." unique_id=1292962474]
+position = Vector2(556.25, 600.5005)
+scale = Vector2(0.3062102, 0.34331876)
+texture = ExtResource("9_r4e17")
+
+[node name="HatMachineBall3" type="Sprite2D" parent="." unique_id=1959757875]
+position = Vector2(331.24997, 705.5005)
+scale = Vector2(0.3571051, 0.37180176)
+texture = ExtResource("9_r4e17")
+
+[node name="HatMachineBall4" type="Sprite2D" parent="." unique_id=604212880]
+position = Vector2(329.25, 532.5006)
+scale = Vector2(0.33508706, 0.34190813)
+texture = ExtResource("9_r4e17")
+
+[node name="HatMachineBall5" type="Sprite2D" parent="." unique_id=501132301]
+position = Vector2(430.25, 603.5005)
+scale = Vector2(0.3182103, 0.32622486)
+texture = ExtResource("9_r4e17")
+
+[node name="HatMachineBall6" type="Sprite2D" parent="." unique_id=92920792]
+position = Vector2(211.24998, 630.5005)
+scale = Vector2(0.36354357, 0.36468628)
+texture = ExtResource("9_r4e17")
+
+[node name="HatMachineBall7" type="Sprite2D" parent="." unique_id=1378654942]
+position = Vector2(211.24997, 501.5006)
+scale = Vector2(0.32524136, 0.33106917)
+texture = ExtResource("9_r4e17")
+
+[node name="HatMachinePrizeBall" type="TextureButton" parent="." unique_id=719491778]
+visible = false
+layout_mode = 0
+offset_left = 320.0
+offset_top = 954.0001
+offset_right = 606.0
+offset_bottom = 1235.0001
+scale = Vector2(0.51398605, 0.48131672)
+texture_normal = ExtResource("10_ksmap")
+
+[node name="HatPrize" type="Sprite2D" parent="HatMachinePrizeBall" unique_id=1886209667]
+position = Vector2(147.86392, 143.35675)
+scale = Vector2(0.28912553, 0.3436094)
+
+[node name="spinner" type="TextureButton" parent="." unique_id=1990963365]
+layout_mode = 0
+offset_left = 310.25
+offset_top = 789.5005
+offset_right = 465.25
+offset_bottom = 943.5005
+scale = Vector2(0.90173924, 0.91428596)
+pivot_offset = Vector2(77, 77)
+texture_normal = ExtResource("11_ygd8o")
+
+[node name="Label" type="Label" parent="." unique_id=655515606]
+layout_mode = 0
+offset_left = 58.249985
+offset_top = 219.50049
+offset_right = 290.25
+offset_bottom = 261.5005
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "SPIN FOR A HAT"
+
+[node name="Label2" type="Label" parent="." unique_id=1847069186]
+layout_mode = 0
+offset_left = 58.249985
+offset_top = 256.5005
+offset_right = 290.25
+offset_bottom = 298.5005
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "costs a hat coin"
+
+[node name="TheHatMachineCoins" type="Label" parent="." unique_id=417275881]
+layout_mode = 0
+offset_left = 47.249985
+offset_top = 1164.5005
+offset_right = 279.25
+offset_bottom = 1251.5005
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Hat Coins: XXX"
+
+[connection signal="pressed" from="HatMachinePrizeBall" to="." method="onHatMachinePrizeBallPressed"]
+[connection signal="button_down" from="spinner" to="." method="onSpinnerButtonDown"]
+[connection signal="button_up" from="spinner" to="." method="onSpinnerButtonUp"]

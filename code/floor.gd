@@ -18,7 +18,7 @@ extends Control
 @export var workerScale: float = 1.0
 
 ##TEMPORARY
-@export var floorDifficulty: int = 1 ## priceChange do you ever think about 
+@export var floorDifficulty: int = 1 ## priceChange do you ever think about code 
 func _ready() -> void:
 	add_to_group("floors")
 	if floor_id.is_empty():

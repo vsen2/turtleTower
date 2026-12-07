@@ -35,6 +35,7 @@ func saveGame() -> void:
 		"special_hats": GameManager.special_hats,
 		"owned_hats": GameManager.owned_hats,
 		"pens": penData,
+		"tower": main.tower.getSaveData(),
 		"floors": floors_data,
 		"allTurtleData": allTurtlesData,
 	}
@@ -43,15 +44,28 @@ func saveGame() -> void:
 		file.store_string(JSON.stringify(data, "	"))
 		file.close()
 
-func loadGame() -> void:
-	var data: Dictionary = {}
+## The save file as a Dictionary (empty if there's no save yet).
+func readSaveData() -> Dictionary:
 	if FileAccess.file_exists(SAVE_PATH):
 		var text := FileAccess.get_file_as_string(SAVE_PATH)
 		if text.strip_edges() != "":
 			var json := JSON.new()
 			if json.parse(text) == OK and json.data is Dictionary:
-				data = json.data
+				return json.data
+	return {}
 
+## Which floor goes on which level, for building the tower before loading.
+## use_preset only matters for a brand-new game.
+func getTowerLayout(data: Dictionary, use_preset: bool) -> Dictionary:
+	if data.has("tower"):
+		return main.tower.layoutFromSave(data["tower"])
+	if data.has("floors"):
+		# Save from before floors could be picked: it had every floor, so keep them.
+		return main.tower.getStartingLayout(true)
+	return main.tower.getStartingLayout(use_preset)
+
+## The tower must already be built (see mainGame.gd) so the floors exist.
+func loadGame(data: Dictionary) -> void:
 	if data.has("turtle_coins"):
 		GameManager.turtle_coins = int(data["turtle_coins"])
 	if data.has("hat_coins"):

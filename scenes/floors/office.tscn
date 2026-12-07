@@ -1,0 +1,764 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI-upgradesHover.png" id="32_vrx01"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI-upgradesText.png" id="34_tc087"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI-upgradesBG.png" id="43_07pt3"]
+[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store-timer.png" id="49_ga3rw"]
+[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store-timerHover.png" id="50_f5chs"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Script" uid="uid://cnhubnjhanlxn" path="res://code/OFFICE.gd" id="62_v0wtd"]
+[ext_resource type="Texture2D" uid="uid://b22ptnk3ajvam" path="res://assets/office-server1.png" id="63_73205"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Texture2D" uid="uid://dn7nst278un3p" path="res://assets/office_fishtank.png" id="63_v0wtd"]
+[ext_resource type="Texture2D" uid="uid://dgiyyermbo0t7" path="res://assets/office-server2.png" id="64_0tljd"]
+[ext_resource type="Script" uid="uid://ccf8gucabv0u1" path="res://code/desk.gd" id="64_r4ag1"]
+[ext_resource type="Texture2D" uid="uid://d4mk80ycc3t1a" path="res://assets/office_laptop.png" id="65_4ue30"]
+[ext_resource type="Texture2D" uid="uid://cykk7pixy5vir" path="res://assets/office-server3.png" id="65_mgpkq"]
+[ext_resource type="Texture2D" uid="uid://b0j54u2osujmj" path="res://assets/office_coffee.png" id="67_gr8w0"]
+[ext_resource type="Texture2D" uid="uid://c7cnbiueo7nou" path="res://assets/office-water1.png" id="67_xmrkg"]
+[ext_resource type="Texture2D" uid="uid://d1284hjwj0txl" path="res://assets/office-water3.png" id="68_wvlrk"]
+[ext_resource type="Texture2D" uid="uid://ccdlvimk6rafv" path="res://assets/office-water5.png" id="69_engxj"]
+[ext_resource type="Texture2D" uid="uid://cw28tnjwju0en" path="res://assets/office-water4.png" id="70_raiwf"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/xButton.gd" id="71_m4o51"]
+[ext_resource type="Texture2D" uid="uid://bkg8y06g62ddh" path="res://assets/office-water2.png" id="71_roort"]
+[ext_resource type="Texture2D" uid="uid://cmquap3wetlql" path="res://assets/office-water6.png" id="72_gm02q"]
+[ext_resource type="Texture2D" uid="uid://dt4hwykm5esxr" path="res://assets/office-barBorder.png" id="77_0tljd"]
+[ext_resource type="Texture2D" uid="uid://dxhvnbdrvb3cb" path="res://assets/office_table.png" id="86_63lxy"]
+[ext_resource type="Texture2D" uid="uid://c3ttsmga7kyh5" path="res://assets/office-text.png" id="87_fjhjs"]
+[ext_resource type="Texture2D" uid="uid://bienb3mgb8kkt" path="res://assets/office-buttonEel.png" id="103_vuqay"]
+[ext_resource type="Texture2D" uid="uid://vbf5y8qcc82" path="res://assets/office-buttonEelHover.png" id="104_wfmv0"]
+[ext_resource type="Texture2D" uid="uid://bim2g8l6ffhjf" path="res://assets/office-buttonClawde.png" id="105_wxrqn"]
+[ext_resource type="Texture2D" uid="uid://c086tl8rl1nbf" path="res://assets/office-buttonClawdeHover.png" id="106_n756u"]
+[ext_resource type="Texture2D" uid="uid://csstr4xdtsshl" path="res://assets/office-buttonMouse.png" id="107_k33j2"]
+[ext_resource type="Texture2D" uid="uid://v7omyt3l6y0s" path="res://assets/office-buttonMouseHover.png" id="108_2cjf7"]
+[ext_resource type="Texture2D" uid="uid://18vappxd303m" path="res://assets/office-buttonCoffee.png" id="109_4e8e3"]
+[ext_resource type="Texture2D" uid="uid://ceie3w886pjpj" path="res://assets/office-buttonCoffeeHover.png" id="110_5gihh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lkluq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("63_73205")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_0tljd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_73205")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_mgpkq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ccrme"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("67_xmrkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_wvlrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_engxj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_raiwf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_roort")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_gm02q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_raiwf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_engxj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="OFFICE" type="Control" unique_id=779344606]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 708.0
+offset_bottom = 1267.0
+script = ExtResource("62_v0wtd")
+worker_offset = Vector2(0, -40)
+buttonOffset = Vector2(-70, -50)
+
+[node name="TextOffice" type="Sprite2D" parent="." unique_id=321437871]
+position = Vector2(311.00003, 101)
+scale = Vector2(0.36827794, 0.30570903)
+texture = ExtResource("87_fjhjs")
+
+[node name="LineNoBg" type="Sprite2D" parent="." unique_id=1380881888]
+position = Vector2(369.87503, 937.3756)
+scale = Vector2(0.38928586, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg3" type="Sprite2D" parent="." unique_id=39981806]
+position = Vector2(373.87503, 672.3755)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg4" type="Sprite2D" parent="." unique_id=1775373742]
+position = Vector2(368.87503, 411.37537)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg5" type="Sprite2D" parent="." unique_id=1861678546]
+position = Vector2(373.87503, 147.37512)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="server" type="AnimatedSprite2D" parent="." unique_id=632750702]
+position = Vector2(445, 1225)
+scale = Vector2(0.3445936, 0.34052244)
+sprite_frames = SubResource("SpriteFrames_lkluq")
+frame_progress = 0.23061855
+
+[node name="tank" type="Sprite2D" parent="." unique_id=1094041960]
+position = Vector2(299.85934, 1104.2909)
+scale = Vector2(0.30628064, 0.3246435)
+texture = ExtResource("63_v0wtd")
+
+[node name="water" type="AnimatedSprite2D" parent="tank" unique_id=712935507]
+position = Vector2(-9.335689, -219.59805)
+scale = Vector2(0.99312943, 1.0191817)
+sprite_frames = SubResource("SpriteFrames_ccrme")
+frame_progress = 0.93706596
+
+[node name="tankLabel" type="Label" parent="." unique_id=381967830]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 955.0
+offset_right = 352.0
+offset_bottom = 990.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Electric Eel powered server"
+
+[node name="codeCDDisplay" type="Label" parent="." unique_id=471790237]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 1235.0
+offset_right = 677.0
+offset_bottom = 1270.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "code cooldown: xx"
+
+[node name="power" type="ProgressBar" parent="." unique_id=167967323]
+layout_mode = 0
+offset_left = 587.0
+offset_top = 1011.0
+offset_right = 697.0
+offset_bottom = 1038.0
+
+[node name="BarBorder" type="Sprite2D" parent="." unique_id=954404363]
+position = Vector2(644.125, 1025.5)
+scale = Vector2(0.18145743, 0.11744923)
+texture = ExtResource("77_0tljd")
+
+[node name="officeDesk" type="Sprite2D" parent="." unique_id=696766248]
+position = Vector2(220.5625, 309.28113)
+scale = Vector2(0.19349784, 0.14419347)
+texture = ExtResource("86_63lxy")
+script = ExtResource("64_r4ag1")
+
+[node name="OfficeLaptop" type="Sprite2D" parent="officeDesk" unique_id=1627757478]
+visible = false
+position = Vector2(-188.9556, -50.49585)
+scale = Vector2(0.7087001, 0.8794975)
+texture = ExtResource("65_4ue30")
+
+[node name="coffee1" type="Sprite2D" parent="officeDesk" unique_id=228288427]
+visible = false
+position = Vector2(-94.48377, 81.67922)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee2" type="Sprite2D" parent="officeDesk" unique_id=1745004912]
+visible = false
+position = Vector2(13.497835, 81.67923)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee3" type="Sprite2D" parent="officeDesk" unique_id=846925341]
+visible = false
+z_index = 23
+position = Vector2(128.2283, 81.679214)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee4" type="Sprite2D" parent="officeDesk" unique_id=992329434]
+visible = false
+z_index = 22
+position = Vector2(182.21909, 16.337711)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee5" type="Sprite2D" parent="officeDesk" unique_id=1605866247]
+visible = false
+z_index = 21
+position = Vector2(236.2099, -57.17151)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee6" type="Sprite2D" parent="officeDesk" unique_id=453366639]
+visible = false
+z_index = 20
+position = Vector2(290.2005, -130.68073)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="officeDesk2" type="Sprite2D" parent="." unique_id=1258954358]
+position = Vector2(561, 305.99988)
+scale = Vector2(0.19349784, 0.14419347)
+texture = ExtResource("86_63lxy")
+script = ExtResource("64_r4ag1")
+baseCost = 20
+
+[node name="OfficeLaptop" type="Sprite2D" parent="officeDesk2" unique_id=2083111222]
+visible = false
+position = Vector2(-188.9556, -50.49585)
+scale = Vector2(0.7087001, 0.8794975)
+texture = ExtResource("65_4ue30")
+
+[node name="coffee1" type="Sprite2D" parent="officeDesk2" unique_id=867367175]
+visible = false
+position = Vector2(-94.48377, 81.67922)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee2" type="Sprite2D" parent="officeDesk2" unique_id=744897561]
+visible = false
+position = Vector2(13.497835, 81.67923)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee3" type="Sprite2D" parent="officeDesk2" unique_id=62596773]
+visible = false
+z_index = 23
+position = Vector2(128.2283, 81.679214)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee4" type="Sprite2D" parent="officeDesk2" unique_id=250587312]
+visible = false
+z_index = 22
+position = Vector2(182.21909, 16.337711)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee5" type="Sprite2D" parent="officeDesk2" unique_id=2064497906]
+visible = false
+z_index = 21
+position = Vector2(236.2099, -57.17151)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee6" type="Sprite2D" parent="officeDesk2" unique_id=415644213]
+visible = false
+z_index = 20
+position = Vector2(290.2005, -130.68073)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="officeDesk3" type="Sprite2D" parent="." unique_id=1399611069]
+position = Vector2(218, 567.9999)
+scale = Vector2(0.19349784, 0.14419347)
+texture = ExtResource("86_63lxy")
+script = ExtResource("64_r4ag1")
+baseCost = 40
+
+[node name="OfficeLaptop" type="Sprite2D" parent="officeDesk3" unique_id=1990807232]
+visible = false
+position = Vector2(-188.9556, -50.49585)
+scale = Vector2(0.7087001, 0.8794975)
+texture = ExtResource("65_4ue30")
+
+[node name="coffee1" type="Sprite2D" parent="officeDesk3" unique_id=1334906721]
+visible = false
+position = Vector2(-94.48377, 81.67922)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee2" type="Sprite2D" parent="officeDesk3" unique_id=1929705476]
+visible = false
+position = Vector2(13.497835, 81.67923)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee3" type="Sprite2D" parent="officeDesk3" unique_id=2107225292]
+visible = false
+z_index = 23
+position = Vector2(128.2283, 81.679214)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee4" type="Sprite2D" parent="officeDesk3" unique_id=668331414]
+visible = false
+z_index = 22
+position = Vector2(182.21909, 16.337711)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee5" type="Sprite2D" parent="officeDesk3" unique_id=479570414]
+visible = false
+z_index = 21
+position = Vector2(236.2099, -57.17151)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee6" type="Sprite2D" parent="officeDesk3" unique_id=1372029491]
+visible = false
+z_index = 20
+position = Vector2(290.2005, -130.68073)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="officeDesk4" type="Sprite2D" parent="." unique_id=1314895924]
+position = Vector2(547, 572.9999)
+scale = Vector2(0.19349784, 0.14419347)
+texture = ExtResource("86_63lxy")
+script = ExtResource("64_r4ag1")
+baseCost = 80
+
+[node name="OfficeLaptop" type="Sprite2D" parent="officeDesk4" unique_id=772650593]
+visible = false
+position = Vector2(-188.9556, -50.49585)
+scale = Vector2(0.7087001, 0.8794975)
+texture = ExtResource("65_4ue30")
+
+[node name="coffee1" type="Sprite2D" parent="officeDesk4" unique_id=1795529664]
+visible = false
+position = Vector2(-94.48377, 81.67922)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee2" type="Sprite2D" parent="officeDesk4" unique_id=1371283594]
+visible = false
+position = Vector2(13.497835, 81.67923)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee3" type="Sprite2D" parent="officeDesk4" unique_id=962609263]
+visible = false
+z_index = 23
+position = Vector2(128.2283, 81.679214)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee4" type="Sprite2D" parent="officeDesk4" unique_id=1083909068]
+visible = false
+z_index = 22
+position = Vector2(182.21909, 16.337711)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee5" type="Sprite2D" parent="officeDesk4" unique_id=416701055]
+visible = false
+z_index = 21
+position = Vector2(236.2099, -57.17151)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee6" type="Sprite2D" parent="officeDesk4" unique_id=1227072274]
+visible = false
+z_index = 20
+position = Vector2(290.2005, -130.68073)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="officeDesk5" type="Sprite2D" parent="." unique_id=1239901296]
+position = Vector2(204.43752, 838.2809)
+scale = Vector2(0.19349784, 0.14419347)
+texture = ExtResource("86_63lxy")
+script = ExtResource("64_r4ag1")
+baseCost = 160
+
+[node name="OfficeLaptop" type="Sprite2D" parent="officeDesk5" unique_id=1303563670]
+visible = false
+position = Vector2(-188.9556, -50.49585)
+scale = Vector2(0.7087001, 0.8794975)
+texture = ExtResource("65_4ue30")
+
+[node name="coffee1" type="Sprite2D" parent="officeDesk5" unique_id=861289668]
+visible = false
+position = Vector2(-94.48377, 81.67922)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee2" type="Sprite2D" parent="officeDesk5" unique_id=774061759]
+visible = false
+position = Vector2(13.497835, 81.67923)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee3" type="Sprite2D" parent="officeDesk5" unique_id=1228099528]
+visible = false
+z_index = 23
+position = Vector2(128.2283, 81.679214)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee4" type="Sprite2D" parent="officeDesk5" unique_id=341010486]
+visible = false
+z_index = 22
+position = Vector2(182.21909, 16.337711)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee5" type="Sprite2D" parent="officeDesk5" unique_id=1289381613]
+visible = false
+z_index = 21
+position = Vector2(236.2099, -57.17151)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee6" type="Sprite2D" parent="officeDesk5" unique_id=123924918]
+visible = false
+z_index = 20
+position = Vector2(290.2005, -130.68073)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="officeDesk6" type="Sprite2D" parent="." unique_id=483563458]
+position = Vector2(533.4375, 843.2809)
+scale = Vector2(0.19349784, 0.14419347)
+texture = ExtResource("86_63lxy")
+script = ExtResource("64_r4ag1")
+baseCost = 320
+
+[node name="OfficeLaptop" type="Sprite2D" parent="officeDesk6" unique_id=357406506]
+visible = false
+position = Vector2(-188.9556, -50.49585)
+scale = Vector2(0.7087001, 0.8794975)
+texture = ExtResource("65_4ue30")
+
+[node name="coffee1" type="Sprite2D" parent="officeDesk6" unique_id=700094651]
+visible = false
+position = Vector2(-94.48377, 81.67922)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee2" type="Sprite2D" parent="officeDesk6" unique_id=1772613696]
+visible = false
+position = Vector2(13.497835, 81.67923)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee3" type="Sprite2D" parent="officeDesk6" unique_id=2052874063]
+visible = false
+z_index = 23
+position = Vector2(128.2283, 81.679214)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee4" type="Sprite2D" parent="officeDesk6" unique_id=1102011571]
+visible = false
+z_index = 22
+position = Vector2(182.21909, 16.337711)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee5" type="Sprite2D" parent="officeDesk6" unique_id=1736927965]
+visible = false
+z_index = 21
+position = Vector2(236.2099, -57.17151)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="coffee6" type="Sprite2D" parent="officeDesk6" unique_id=199013036]
+visible = false
+z_index = 20
+position = Vector2(290.2005, -130.68073)
+scale = Vector2(0.2968953, 0.4192212)
+texture = ExtResource("67_gr8w0")
+
+[node name="upgradesOffice" type="TextureButton" parent="." unique_id=1534130102]
+layout_mode = 0
+offset_left = 350.99997
+offset_top = 54.0
+offset_right = 1481.0
+offset_bottom = 568.33105
+scale = Vector2(0.14273988, 0.16455439)
+texture_normal = ExtResource("31_akjxb")
+texture_hover = ExtResource("32_vrx01")
+
+[node name="OfficeUI" type="Control" parent="." unique_id=1841313357]
+visible = false
+z_index = 200
+anchors_preset = 0
+offset_left = 27.0
+offset_top = 197.0
+offset_right = 723.0
+offset_bottom = 1180.0
+
+[node name="UiUpgradesBg4" type="Sprite2D" parent="OfficeUI" unique_id=1347527746]
+position = Vector2(343, 482)
+scale = Vector2(1.564655, 1.6847825)
+texture = ExtResource("43_07pt3")
+
+[node name="Upgrades" type="Sprite2D" parent="OfficeUI" unique_id=1786824402]
+z_index = 21
+position = Vector2(181.94205, 94.72266)
+scale = Vector2(0.2630435, 0.28794006)
+texture = ExtResource("34_tc087")
+
+[node name="upgrade1" type="TextureButton" parent="OfficeUI" unique_id=99061680]
+z_index = 21
+layout_mode = 0
+offset_left = 36.48004
+offset_top = 174.34644
+offset_right = 1342.48
+offset_bottom = 1343.3464
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("103_vuqay")
+texture_hover = ExtResource("104_wfmv0")
+
+[node name="upgrade2" type="TextureButton" parent="OfficeUI" unique_id=1916751476]
+z_index = 21
+layout_mode = 0
+offset_left = 36.94203
+offset_top = 315.72266
+offset_right = 1342.942
+offset_bottom = 1484.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("105_wxrqn")
+texture_hover = ExtResource("106_n756u")
+
+[node name="upgrade3" type="TextureButton" parent="OfficeUI" unique_id=794012866]
+z_index = 21
+layout_mode = 0
+offset_left = 37.94203
+offset_top = 462.72266
+offset_right = 1343.942
+offset_bottom = 1631.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("107_k33j2")
+texture_hover = ExtResource("108_2cjf7")
+
+[node name="upgrade4" type="TextureButton" parent="OfficeUI" unique_id=1302140032]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 607.72266
+offset_right = 1344.942
+offset_bottom = 1776.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("49_ga3rw")
+texture_hover = ExtResource("50_f5chs")
+
+[node name="upgrade5" type="TextureButton" parent="OfficeUI" unique_id=442418658]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 764.72266
+offset_right = 1344.942
+offset_bottom = 1933.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("109_4e8e3")
+texture_hover = ExtResource("110_5gihh")
+
+[node name="upgrade1Cost" type="Label" parent="OfficeUI" unique_id=599060491]
+z_index = 22
+layout_mode = 0
+offset_left = 195.94202
+offset_top = 185.72266
+offset_right = 322.94202
+offset_bottom = 266.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade1Desc" type="Label" parent="OfficeUI" unique_id=320129421]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 220.72266
+offset_right = 549.942
+offset_bottom = 259.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "More eels for faster Servers"
+
+[node name="upgrade1Value" type="Label" parent="OfficeUI" unique_id=1452024814]
+z_index = 22
+layout_mode = 0
+offset_left = 196.94202
+offset_top = 254.72266
+offset_right = 548.942
+offset_bottom = 293.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade2Cost" type="Label" parent="OfficeUI" unique_id=2027856229]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 319.72266
+offset_right = 324.94202
+offset_bottom = 400.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade2Desc" type="Label" parent="OfficeUI" unique_id=352318940]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 358.72266
+offset_right = 549.942
+offset_bottom = 397.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "CLawde tokens"
+
+[node name="upgrade2Value" type="Label" parent="OfficeUI" unique_id=1185618866]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 394.72266
+offset_right = 551.942
+offset_bottom = 433.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade3Cost" type="Label" parent="OfficeUI" unique_id=1552373343]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 471.72266
+offset_right = 325.94202
+offset_bottom = 552.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade3Desc" type="Label" parent="OfficeUI" unique_id=915043297]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 510.72266
+offset_right = 550.942
+offset_bottom = 549.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Mouse upgrade"
+
+[node name="upgrade3Value" type="Label" parent="OfficeUI" unique_id=893807905]
+z_index = 22
+layout_mode = 0
+offset_left = 200.94202
+offset_top = 546.72266
+offset_right = 552.942
+offset_bottom = 585.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current multiplier: XXX"
+
+[node name="upgrade4Cost" type="Label" parent="OfficeUI" unique_id=1861047498]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 614.72266
+offset_right = 326.94202
+offset_bottom = 695.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX"
+
+[node name="upgrade4Desc" type="Label" parent="OfficeUI" unique_id=180403145]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 653.72266
+offset_right = 554.942
+offset_bottom = 692.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "web app UI upgrade"
+
+[node name="upgrade4Value" type="Label" parent="OfficeUI" unique_id=1788260690]
+z_index = 22
+layout_mode = 0
+offset_left = 201.94202
+offset_top = 689.72266
+offset_right = 553.942
+offset_bottom = 728.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade5Cost" type="Label" parent="OfficeUI" unique_id=687797663]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 774.72266
+offset_right = 330.94202
+offset_bottom = 855.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade5Desc" type="Label" parent="OfficeUI" unique_id=1753967194]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 813.72266
+offset_right = 558.942
+offset_bottom = 852.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Extra Coffee boost"
+
+[node name="upgrade5Value" type="Label" parent="OfficeUI" unique_id=34571347]
+z_index = 22
+layout_mode = 0
+offset_left = 205.94202
+offset_top = 849.72266
+offset_right = 557.942
+offset_bottom = 888.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="xButton" type="TextureButton" parent="OfficeUI" unique_id=103568624]
+layout_mode = 0
+offset_left = 630.0
+offset_top = -14.0
+offset_right = 985.0
+offset_bottom = 327.0
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+script = ExtResource("71_m4o51")
+
+[connection signal="pressed" from="upgradesOffice" to="." method="onUpgradesOfficePressed"]
+[connection signal="pressed" from="OfficeUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="OfficeUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="OfficeUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="OfficeUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="OfficeUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="OfficeUI/xButton" to="OfficeUI/xButton" method="_onPressed"]

@@ -1,0 +1,440 @@
+[gd_scene format=3 uid="uid://qe43wwf08o8u"]
+
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://fp6kuq2jiyor" path="res://assets/topOven.png" id="30_x3rt8"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI-upgradesHover.png" id="32_vrx01"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI-upgradesText.png" id="34_tc087"]
+[ext_resource type="Texture2D" uid="uid://d4a07son86dqf" path="res://assets/store-speedyTurtle.png" id="35_73205"]
+[ext_resource type="Texture2D" uid="uid://bnjwv8r8p11qm" path="res://assets/store-speedyTurtleHover.png" id="36_0tljd"]
+[ext_resource type="Texture2D" uid="uid://bxhr842gb1oe0" path="res://assets/store-feedWorkers.png" id="37_mgpkq"]
+[ext_resource type="Texture2D" uid="uid://c357puwdbyomg" path="res://assets/store-feedWorkersHover.png" id="38_xmrkg"]
+[ext_resource type="Texture2D" uid="uid://b8onj4rhd0mia" path="res://assets/store-betterApplesWhite.png" id="39_wvlrk"]
+[ext_resource type="Texture2D" uid="uid://7vxplco8ch6u" path="res://assets/store-betterApplesGrey.png" id="40_engxj"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI-upgradesBG.png" id="43_07pt3"]
+[ext_resource type="Texture2D" uid="uid://b0ae226bpkb6l" path="res://assets/store-moreApples.png" id="43_gm02q"]
+[ext_resource type="Texture2D" uid="uid://c26tfcuf3xgsb" path="res://assets/store-moreApplesGrey.png" id="44_07pt3"]
+[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store-timer.png" id="49_ga3rw"]
+[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store-timerHover.png" id="50_f5chs"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/xButton.gd" id="71_m4o51"]
+[ext_resource type="Script" uid="uid://pykfrwga6r1p" path="res://code/PIZZASTORE.gd" id="123_jjh0s"]
+[ext_resource type="Texture2D" uid="uid://c8gwje6x74328" path="res://assets/pizzaStore-textTop.png" id="124_34ffc"]
+[ext_resource type="Texture2D" uid="uid://bcotlm24rig5x" path="res://assets/pizzaStore-betterMovingTable.png" id="125_5eoch"]
+[ext_resource type="Texture2D" uid="uid://dtt0kj0we2yo5" path="res://assets/pizzaStore-smallCircl.png" id="126_dl2iq"]
+[ext_resource type="Script" uid="uid://cpop366hw4fhi" path="res://code/pizzaStation.gd" id="126_mm77e"]
+[ext_resource type="Texture2D" uid="uid://bm35h6tyor12w" path="res://assets/pizzaStore-belt1.png" id="127_1nfnm"]
+[ext_resource type="Texture2D" uid="uid://dlp3d8ri2uwh" path="res://assets/pizzaStore-belt2.png" id="128_mm77e"]
+[ext_resource type="Texture2D" uid="uid://laowcd0j7j8g" path="res://assets/pizzaStore-chute2.png" id="129_1nfnm"]
+[ext_resource type="Texture2D" uid="uid://by6an57ncd0dt" path="res://assets/pizzaStore-chute1.png" id="130_mm77e"]
+[ext_resource type="Texture2D" uid="uid://pb8msskrpvrs" path="res://assets/pizzaStore-chute3.png" id="131_2yqmv"]
+[ext_resource type="Texture2D" uid="uid://bwsajwtuftcy8" path="res://assets/pizzaStore-boringOven.png" id="132_7x15c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f53b3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("127_1nfnm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_mm77e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6lq6x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("129_1nfnm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_mm77e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_2yqmv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_mm77e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("129_1nfnm")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
+
+[node name="PIZZASTORE" type="Control" unique_id=1272905067]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -2.0
+offset_top = 24.0
+offset_right = 720.0
+offset_bottom = 1305.0
+scale = Vector2(0.99876344, 1)
+script = ExtResource("123_jjh0s")
+worker_offset = Vector2(260, 0)
+
+[node name="PizzaStoreTextTop" type="Sprite2D" parent="." unique_id=1962811596]
+position = Vector2(155.24998, 79.50023)
+scale = Vector2(0.27639446, 0.3115402)
+texture = ExtResource("124_34ffc")
+
+[node name="pizzaStation" type="Sprite2D" parent="." unique_id=191279708]
+position = Vector2(283.49994, 301.12488)
+scale = Vector2(0.4989095, 0.19525255)
+texture = ExtResource("125_5eoch")
+script = ExtResource("126_mm77e")
+
+[node name="PizzaStoreSmallCircl" type="Sprite2D" parent="pizzaStation" unique_id=1352250707]
+position = Vector2(-630.8441, 208.96094)
+scale = Vector2(0.698846, 1.1987579)
+texture = ExtResource("126_dl2iq")
+
+[node name="PizzaStoreSmallCircl2" type="Sprite2D" parent="pizzaStation" unique_id=306186588]
+position = Vector2(754.41144, 197.13672)
+scale = Vector2(0.6275352, 1.0123057)
+texture = ExtResource("126_dl2iq")
+
+[node name="conveyorBelt" type="AnimatedSprite2D" parent="pizzaStation" unique_id=1925535912]
+position = Vector2(-0.00012207031, 0)
+scale = Vector2(1.0000001, 1)
+sprite_frames = SubResource("SpriteFrames_f53b3")
+frame_progress = 0.6933158
+
+[node name="chute" type="AnimatedSprite2D" parent="pizzaStation" unique_id=731444574]
+z_index = 11
+position = Vector2(874.9084, -354.02646)
+scale = Vector2(0.39292905, 0.74724835)
+sprite_frames = SubResource("SpriteFrames_6lq6x")
+frame_progress = 0.13365334
+
+[node name="variousLines" type="Control" parent="." unique_id=1233713521]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LineNoBg" type="Sprite2D" parent="variousLines" unique_id=44826936]
+position = Vector2(369.87503, 937.376)
+scale = Vector2(0.38928586, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg3" type="Sprite2D" parent="variousLines" unique_id=1663107759]
+position = Vector2(373.87503, 672.375)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg4" type="Sprite2D" parent="variousLines" unique_id=1066940645]
+position = Vector2(368.87503, 411.375)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg5" type="Sprite2D" parent="variousLines" unique_id=1375499702]
+position = Vector2(373.87503, 148.375)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg2" type="Sprite2D" parent="variousLines" unique_id=289249438]
+position = Vector2(374.87503, 1211.375)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="upgradesStore" type="TextureButton" parent="." unique_id=992866552]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 45.0
+offset_right = 1476.0
+offset_bottom = 559.33105
+scale = Vector2(0.14273988, 0.16455439)
+texture_normal = ExtResource("31_akjxb")
+texture_hover = ExtResource("32_vrx01")
+
+[node name="PizzaUI" type="Control" parent="." unique_id=2031361458]
+visible = false
+z_index = 22
+anchors_preset = 0
+offset_left = 27.0
+offset_top = 197.0
+offset_right = 723.0
+offset_bottom = 1180.0
+
+[node name="UiUpgradesBg3" type="Sprite2D" parent="PizzaUI" unique_id=432537070]
+position = Vector2(337, 471)
+scale = Vector2(1.564655, 1.6847825)
+texture = ExtResource("43_07pt3")
+
+[node name="BackImage" type="Sprite2D" parent="PizzaUI" unique_id=883577344]
+z_index = 20
+position = Vector2(339.69202, 490.59766)
+scale = Vector2(1.5503967, 1.6441398)
+texture = SubResource("CompressedTexture2D_roort")
+
+[node name="Upgrades" type="Sprite2D" parent="PizzaUI" unique_id=537187160]
+z_index = 21
+position = Vector2(181.94205, 94.72266)
+scale = Vector2(0.2630435, 0.28794006)
+texture = ExtResource("34_tc087")
+
+[node name="upgrade1" type="TextureButton" parent="PizzaUI" unique_id=1877600424]
+z_index = 21
+layout_mode = 0
+offset_left = 36.48004
+offset_top = 174.34644
+offset_right = 1342.48
+offset_bottom = 1343.3464
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("35_73205")
+texture_hover = ExtResource("36_0tljd")
+
+[node name="upgrade2" type="TextureButton" parent="PizzaUI" unique_id=1813302603]
+z_index = 21
+layout_mode = 0
+offset_left = 36.94203
+offset_top = 315.72266
+offset_right = 1342.942
+offset_bottom = 1484.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("37_mgpkq")
+texture_hover = ExtResource("38_xmrkg")
+
+[node name="upgrade3" type="TextureButton" parent="PizzaUI" unique_id=1409348260]
+z_index = 21
+layout_mode = 0
+offset_left = 37.94203
+offset_top = 462.72266
+offset_right = 1343.942
+offset_bottom = 1631.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("39_wvlrk")
+texture_hover = ExtResource("40_engxj")
+
+[node name="upgrade4" type="TextureButton" parent="PizzaUI" unique_id=191596296]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 607.72266
+offset_right = 1344.942
+offset_bottom = 1776.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("49_ga3rw")
+texture_hover = ExtResource("50_f5chs")
+
+[node name="upgrade5" type="TextureButton" parent="PizzaUI" unique_id=1594813412]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 764.72266
+offset_right = 1344.942
+offset_bottom = 1933.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("43_gm02q")
+texture_hover = ExtResource("44_07pt3")
+
+[node name="upgrade1Cost" type="Label" parent="PizzaUI" unique_id=1799831616]
+z_index = 22
+layout_mode = 0
+offset_left = 195.94202
+offset_top = 185.72266
+offset_right = 322.94202
+offset_bottom = 266.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade1Desc" type="Label" parent="PizzaUI" unique_id=1852166991]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 220.72266
+offset_right = 549.942
+offset_bottom = 259.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increases customer speed"
+
+[node name="upgrade1Value" type="Label" parent="PizzaUI" unique_id=154269780]
+z_index = 22
+layout_mode = 0
+offset_left = 196.94202
+offset_top = 254.72266
+offset_right = 548.942
+offset_bottom = 293.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade2Cost" type="Label" parent="PizzaUI" unique_id=1491195539]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 319.72266
+offset_right = 324.94202
+offset_bottom = 400.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade2Desc" type="Label" parent="PizzaUI" unique_id=2116525087]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 358.72266
+offset_right = 549.942
+offset_bottom = 397.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increases sale speed"
+
+[node name="upgrade2Value" type="Label" parent="PizzaUI" unique_id=2106307881]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 394.72266
+offset_right = 551.942
+offset_bottom = 433.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade3Cost" type="Label" parent="PizzaUI" unique_id=686603528]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 471.72266
+offset_right = 325.94202
+offset_bottom = 552.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade3Desc" type="Label" parent="PizzaUI" unique_id=1439197699]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 510.72266
+offset_right = 550.942
+offset_bottom = 591.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increases apple value
+"
+
+[node name="upgrade3Value" type="Label" parent="PizzaUI" unique_id=1304104194]
+z_index = 22
+layout_mode = 0
+offset_left = 200.94202
+offset_top = 546.72266
+offset_right = 552.942
+offset_bottom = 585.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current multiplier: XXX"
+
+[node name="upgrade4Cost" type="Label" parent="PizzaUI" unique_id=529166526]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 614.72266
+offset_right = 326.94202
+offset_bottom = 695.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade4Desc" type="Label" parent="PizzaUI" unique_id=932572774]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 653.72266
+offset_right = 554.942
+offset_bottom = 692.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Decreases customer timer"
+
+[node name="upgrade4Value" type="Label" parent="PizzaUI" unique_id=707795056]
+z_index = 22
+layout_mode = 0
+offset_left = 201.94202
+offset_top = 689.72266
+offset_right = 553.942
+offset_bottom = 728.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade5Cost" type="Label" parent="PizzaUI" unique_id=855153585]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 774.72266
+offset_right = 330.94202
+offset_bottom = 855.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade5Desc" type="Label" parent="PizzaUI" unique_id=1383357302]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 813.72266
+offset_right = 558.942
+offset_bottom = 852.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Doubles Apples"
+
+[node name="upgrade5Value" type="Label" parent="PizzaUI" unique_id=978051064]
+z_index = 22
+layout_mode = 0
+offset_left = 205.94202
+offset_top = 849.72266
+offset_right = 557.942
+offset_bottom = 888.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="xButton" type="TextureButton" parent="PizzaUI" unique_id=7463655]
+layout_mode = 0
+offset_left = 626.0
+offset_top = -24.0
+offset_right = 981.0
+offset_bottom = 317.0
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+script = ExtResource("71_m4o51")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1142007561]
+
+[node name="PizzaStoreBoringOven" type="Sprite2D" parent="." unique_id=2145633656]
+position = Vector2(158, 294)
+scale = Vector2(0.24719626, 0.23211683)
+texture = ExtResource("132_7x15c")
+
+[node name="TopOven" type="Sprite2D" parent="." unique_id=1999055218]
+z_index = 12
+position = Vector2(138.17087, 294)
+scale = Vector2(0.2547177, 0.23229615)
+texture = ExtResource("30_x3rt8")
+
+[connection signal="pressed" from="upgradesStore" to="." method="onUpgradesStorePressed"]
+[connection signal="pressed" from="PizzaUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="PizzaUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="PizzaUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="PizzaUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="PizzaUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="PizzaUI/xButton" to="PizzaUI/xButton" method="_onPressed"]

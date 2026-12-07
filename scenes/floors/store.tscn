@@ -1,0 +1,381 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI-upgradesHover.png" id="32_vrx01"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI-upgradesText.png" id="34_tc087"]
+[ext_resource type="Texture2D" uid="uid://d4a07son86dqf" path="res://assets/store-speedyTurtle.png" id="35_73205"]
+[ext_resource type="Texture2D" uid="uid://bnjwv8r8p11qm" path="res://assets/store-speedyTurtleHover.png" id="36_0tljd"]
+[ext_resource type="Texture2D" uid="uid://bxhr842gb1oe0" path="res://assets/store-feedWorkers.png" id="37_mgpkq"]
+[ext_resource type="Texture2D" uid="uid://c357puwdbyomg" path="res://assets/store-feedWorkersHover.png" id="38_xmrkg"]
+[ext_resource type="Texture2D" uid="uid://b8onj4rhd0mia" path="res://assets/store-betterApplesWhite.png" id="39_wvlrk"]
+[ext_resource type="Texture2D" uid="uid://7vxplco8ch6u" path="res://assets/store-betterApplesGrey.png" id="40_engxj"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI-upgradesBG.png" id="43_07pt3"]
+[ext_resource type="Texture2D" uid="uid://b0ae226bpkb6l" path="res://assets/store-moreApples.png" id="43_gm02q"]
+[ext_resource type="Texture2D" uid="uid://c26tfcuf3xgsb" path="res://assets/store-moreApplesGrey.png" id="44_07pt3"]
+[ext_resource type="Script" uid="uid://b2m5mlvdo42qg" path="res://code/STORE.gd" id="45_mlv25"]
+[ext_resource type="Texture2D" uid="uid://dc423hqet2bqx" path="res://assets/store-text.png" id="46_83607"]
+[ext_resource type="Texture2D" uid="uid://27fb28qknlw2" path="res://assets/store-cashRegister.png" id="47_vny5k"]
+[ext_resource type="Script" uid="uid://bgtx877jsf1no" path="res://code/cashRegister.gd" id="48_8lcmr"]
+[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store-timer.png" id="49_ga3rw"]
+[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store-timerHover.png" id="50_f5chs"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/xButton.gd" id="71_m4o51"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
+
+[node name="STORE" type="Control" unique_id=1154920962]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -4.0
+offset_top = -3.0
+offset_right = 718.0
+offset_bottom = 1278.0
+script = ExtResource("45_mlv25")
+floorNumber = -1
+floorSpecialHats = Array[int]([23, 10, 27])
+buttonOffset = Vector2(-300, -60)
+
+[node name="StoreNoBg" type="Sprite2D" parent="." unique_id=1229957735]
+position = Vector2(171.87503, 103.375)
+scale = Vector2(0.1708995, 0.14011475)
+texture = ExtResource("46_83607")
+
+[node name="CashRegister1" type="Sprite2D" parent="." unique_id=599831646]
+modulate = Color(0.52906674, 0.5290667, 0.5290667, 1)
+position = Vector2(355.40628, 326.37512)
+scale = Vector2(0.44199967, 0.25138354)
+texture = ExtResource("47_vny5k")
+script = ExtResource("48_8lcmr")
+baseCost = 20
+
+[node name="CashRegister2" type="Sprite2D" parent="." unique_id=167163349]
+modulate = Color(0.5294118, 0.5294118, 0.5294118, 1)
+position = Vector2(356.9063, 585.3751)
+scale = Vector2(0.4439812, 0.25138354)
+texture = ExtResource("47_vny5k")
+script = ExtResource("48_8lcmr")
+baseCost = 40
+
+[node name="CashRegister3" type="Sprite2D" parent="." unique_id=174330305]
+modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+position = Vector2(363.90628, 852.375)
+scale = Vector2(0.4426602, 0.25138354)
+texture = ExtResource("47_vny5k")
+script = ExtResource("48_8lcmr")
+baseCost = 80
+
+[node name="CashRegister4" type="Sprite2D" parent="." unique_id=1601957721]
+modulate = Color(0.581033, 0.58103293, 0.5810329, 1)
+position = Vector2(360.90628, 1126.375)
+scale = Vector2(0.44662318, 0.25138354)
+texture = ExtResource("47_vny5k")
+script = ExtResource("48_8lcmr")
+baseCost = 160
+
+[node name="LineNoBg" type="Sprite2D" parent="." unique_id=2120682538]
+position = Vector2(369.87503, 937.3756)
+scale = Vector2(0.38928586, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg3" type="Sprite2D" parent="." unique_id=519897394]
+position = Vector2(373.87503, 672.3755)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg4" type="Sprite2D" parent="." unique_id=12210971]
+position = Vector2(368.87503, 411.37537)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg5" type="Sprite2D" parent="." unique_id=310251075]
+position = Vector2(373.87503, 147.37512)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="LineNoBg2" type="Sprite2D" parent="." unique_id=1199954359]
+position = Vector2(374.87503, 1211.3754)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("8_xljpf")
+
+[node name="upgradesStore" type="TextureButton" parent="." unique_id=1873753868]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 45.0
+offset_right = 1476.0
+offset_bottom = 559.33105
+scale = Vector2(0.14273988, 0.16455439)
+texture_normal = ExtResource("31_akjxb")
+texture_hover = ExtResource("32_vrx01")
+
+[node name="StoreUI" type="Control" parent="." unique_id=227781087]
+visible = false
+z_index = 22
+anchors_preset = 0
+offset_left = 27.0
+offset_top = 197.0
+offset_right = 723.0
+offset_bottom = 1180.0
+
+[node name="UiUpgradesBg3" type="Sprite2D" parent="StoreUI" unique_id=924001932]
+position = Vector2(337, 471)
+scale = Vector2(1.564655, 1.6847825)
+texture = ExtResource("43_07pt3")
+
+[node name="BackImage" type="Sprite2D" parent="StoreUI" unique_id=1776418527]
+z_index = 20
+position = Vector2(339.69202, 490.59766)
+scale = Vector2(1.5503967, 1.6441398)
+texture = SubResource("CompressedTexture2D_roort")
+
+[node name="Upgrades" type="Sprite2D" parent="StoreUI" unique_id=117387151]
+z_index = 21
+position = Vector2(181.94205, 94.72266)
+scale = Vector2(0.2630435, 0.28794006)
+texture = ExtResource("34_tc087")
+
+[node name="upgrade1" type="TextureButton" parent="StoreUI" unique_id=1772774168]
+z_index = 21
+layout_mode = 0
+offset_left = 36.48004
+offset_top = 174.34644
+offset_right = 1342.48
+offset_bottom = 1343.3464
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("35_73205")
+texture_hover = ExtResource("36_0tljd")
+
+[node name="upgrade2" type="TextureButton" parent="StoreUI" unique_id=366704706]
+z_index = 21
+layout_mode = 0
+offset_left = 36.94203
+offset_top = 315.72266
+offset_right = 1342.942
+offset_bottom = 1484.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("37_mgpkq")
+texture_hover = ExtResource("38_xmrkg")
+
+[node name="upgrade3" type="TextureButton" parent="StoreUI" unique_id=615860551]
+z_index = 21
+layout_mode = 0
+offset_left = 37.94203
+offset_top = 462.72266
+offset_right = 1343.942
+offset_bottom = 1631.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("39_wvlrk")
+texture_hover = ExtResource("40_engxj")
+
+[node name="upgrade4" type="TextureButton" parent="StoreUI" unique_id=456524947]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 607.72266
+offset_right = 1344.942
+offset_bottom = 1776.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("49_ga3rw")
+texture_hover = ExtResource("50_f5chs")
+
+[node name="upgrade5" type="TextureButton" parent="StoreUI" unique_id=254566192]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 764.72266
+offset_right = 1344.942
+offset_bottom = 1933.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("43_gm02q")
+texture_hover = ExtResource("44_07pt3")
+
+[node name="upgrade1Cost" type="Label" parent="StoreUI" unique_id=2116158718]
+z_index = 22
+layout_mode = 0
+offset_left = 195.94202
+offset_top = 185.72266
+offset_right = 322.94202
+offset_bottom = 266.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade1Desc" type="Label" parent="StoreUI" unique_id=375198911]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 220.72266
+offset_right = 549.942
+offset_bottom = 259.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increases customer speed"
+
+[node name="upgrade1Value" type="Label" parent="StoreUI" unique_id=932721829]
+z_index = 22
+layout_mode = 0
+offset_left = 196.94202
+offset_top = 254.72266
+offset_right = 548.942
+offset_bottom = 293.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade2Cost" type="Label" parent="StoreUI" unique_id=1350284315]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 319.72266
+offset_right = 324.94202
+offset_bottom = 400.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade2Desc" type="Label" parent="StoreUI" unique_id=513093476]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 358.72266
+offset_right = 549.942
+offset_bottom = 397.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increases sale speed"
+
+[node name="upgrade2Value" type="Label" parent="StoreUI" unique_id=154587580]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 394.72266
+offset_right = 551.942
+offset_bottom = 433.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade3Cost" type="Label" parent="StoreUI" unique_id=1448740127]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 471.72266
+offset_right = 325.94202
+offset_bottom = 552.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade3Desc" type="Label" parent="StoreUI" unique_id=2103102444]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 510.72266
+offset_right = 550.942
+offset_bottom = 591.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Increases apple value
+"
+
+[node name="upgrade3Value" type="Label" parent="StoreUI" unique_id=859409353]
+z_index = 22
+layout_mode = 0
+offset_left = 200.94202
+offset_top = 546.72266
+offset_right = 552.942
+offset_bottom = 585.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current multiplier: XXX"
+
+[node name="upgrade4Cost" type="Label" parent="StoreUI" unique_id=1972316916]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 614.72266
+offset_right = 326.94202
+offset_bottom = 695.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade4Desc" type="Label" parent="StoreUI" unique_id=933106510]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 653.72266
+offset_right = 554.942
+offset_bottom = 692.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Decreases customer timer"
+
+[node name="upgrade4Value" type="Label" parent="StoreUI" unique_id=735997440]
+z_index = 22
+layout_mode = 0
+offset_left = 201.94202
+offset_top = 689.72266
+offset_right = 553.942
+offset_bottom = 728.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade5Cost" type="Label" parent="StoreUI" unique_id=1839442395]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 774.72266
+offset_right = 330.94202
+offset_bottom = 855.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade5Desc" type="Label" parent="StoreUI" unique_id=818860415]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 813.72266
+offset_right = 558.942
+offset_bottom = 852.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Doubles Apples"
+
+[node name="upgrade5Value" type="Label" parent="StoreUI" unique_id=252085316]
+z_index = 22
+layout_mode = 0
+offset_left = 205.94202
+offset_top = 849.72266
+offset_right = 557.942
+offset_bottom = 888.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="xButton" type="TextureButton" parent="StoreUI" unique_id=353384788]
+layout_mode = 0
+offset_left = 626.0
+offset_top = -24.0
+offset_right = 981.0
+offset_bottom = 317.0
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+script = ExtResource("71_m4o51")
+
+[connection signal="pressed" from="upgradesStore" to="." method="onUpgradesStorePressed"]
+[connection signal="pressed" from="StoreUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="StoreUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="StoreUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="StoreUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="StoreUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="StoreUI/xButton" to="StoreUI/xButton" method="_onPressed"]
