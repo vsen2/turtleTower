@@ -115,8 +115,9 @@ func updateUiState() -> void:
 			# print("no")
 			createUnlockCostLabel()
 			
-func createUnlockCostLabel() -> void:
-	unlockCostLabel = Label.new()
+func createUnlockCostLabel() -> void: # creates an unlock cost label
+	# first it instantiates a new label
+	unlockCostLabel = Label.new() 
 	unlockCostLabel.name = "unlockCostLabel"
 	unlockCostLabel.text = "Cost: %s" % GameManager.coinCount(unlockCost)
 	unlockCostLabel.top_level = true
@@ -129,6 +130,7 @@ func createUnlockCostLabel() -> void:
 	unlockButton.add_child(unlockCostLabel)
 	
 func getSpotSaveData() -> Dictionary:
+	# saves data to the main file then
 	return {"spot_id": spot_id, "unlocked": unlocked, "has_worker": hasWorker} ## code code coed dioajdfoifjasoupjhgfoia
 
 func loadSpotSaveData(data: Dictionary) -> void:
