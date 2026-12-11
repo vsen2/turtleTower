@@ -2,24 +2,23 @@
 
 A game where you collect turtles, give them jobs, and build up a tower. Jobs earn turtle coins, which you can spend on more turtles, more floors, and upgrades.
 
-I made it because I like turtles and laptops. It's still a work in progress, and I add new floors and features every week.
+I made it because I like turtles and laptops. It's still being worked on, and new things are added every week
 
 Play it in your browser here: [victortheturtle.itch.io/turtletower](https://victortheturtle.itch.io/turtletower)
 
 ## How to play
 
-1. Press Start.
-2. Buy some turtles in the turtle pen.
-3. Scroll or use the slider on the side to move between floors.
-4. Press the `+` button on a job spot to unlock it with coins.
-5. Open the turtle menu in the top right and click a turtle to put it to work.
-6. Buy upgrades for each floor to earn coins faster.
+First, buy some turtles in the turtle pen.
+Then scroll or use the slider on the side to switch to a different floor.
+Next, press the + button on a job spot to unlock it with coins.
+After that, pick a turtle from the menu to give it a job.
+Finally, buy upgrades for each floor to earn coins faster.
 
 Your progress saves automatically.
 
 ## Turtles
 
-- Land turtles work in the store, mine, office, wheatfields, and power plant.
+- Land turtles work in the store, mine, office, wheat fields, and power plant.
 - Sea turtles live in the pool and work on the beach.
 
 ## Hats
