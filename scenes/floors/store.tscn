@@ -1,37 +1,36 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
-[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI-upgrades.png" id="31_akjxb"]
-[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI-upgradesHover.png" id="32_vrx01"]
-[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI-upgradesText.png" id="34_tc087"]
-[ext_resource type="Texture2D" uid="uid://d4a07son86dqf" path="res://assets/store-speedyTurtle.png" id="35_73205"]
-[ext_resource type="Texture2D" uid="uid://bnjwv8r8p11qm" path="res://assets/store-speedyTurtleHover.png" id="36_0tljd"]
-[ext_resource type="Texture2D" uid="uid://bxhr842gb1oe0" path="res://assets/store-feedWorkers.png" id="37_mgpkq"]
-[ext_resource type="Texture2D" uid="uid://c357puwdbyomg" path="res://assets/store-feedWorkersHover.png" id="38_xmrkg"]
-[ext_resource type="Texture2D" uid="uid://b8onj4rhd0mia" path="res://assets/store-betterApplesWhite.png" id="39_wvlrk"]
-[ext_resource type="Texture2D" uid="uid://7vxplco8ch6u" path="res://assets/store-betterApplesGrey.png" id="40_engxj"]
-[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI-upgradesBG.png" id="43_07pt3"]
-[ext_resource type="Texture2D" uid="uid://b0ae226bpkb6l" path="res://assets/store-moreApples.png" id="43_gm02q"]
-[ext_resource type="Texture2D" uid="uid://c26tfcuf3xgsb" path="res://assets/store-moreApplesGrey.png" id="44_07pt3"]
-[ext_resource type="Script" uid="uid://b2m5mlvdo42qg" path="res://code/STORE.gd" id="45_mlv25"]
-[ext_resource type="Texture2D" uid="uid://dc423hqet2bqx" path="res://assets/store-text.png" id="46_83607"]
-[ext_resource type="Texture2D" uid="uid://27fb28qknlw2" path="res://assets/store-cashRegister.png" id="47_vny5k"]
-[ext_resource type="Script" uid="uid://bgtx877jsf1no" path="res://code/cashRegister.gd" id="48_8lcmr"]
-[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store-timer.png" id="49_ga3rw"]
-[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store-timerHover.png" id="50_f5chs"]
-[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI-xButton.png" id="62_683hg"]
-[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI-xButtonHover.png" id="63_ow8of"]
-[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/xButton.gd" id="71_m4o51"]
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="32_vrx01"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="34_tc087"]
+[ext_resource type="Texture2D" uid="uid://d4a07son86dqf" path="res://assets/store/store-speedyTurtle.png" id="35_73205"]
+[ext_resource type="Texture2D" uid="uid://bnjwv8r8p11qm" path="res://assets/store/store-speedyTurtleHover.png" id="36_0tljd"]
+[ext_resource type="Texture2D" uid="uid://bxhr842gb1oe0" path="res://assets/store/store-feedWorkers.png" id="37_mgpkq"]
+[ext_resource type="Texture2D" uid="uid://c357puwdbyomg" path="res://assets/store/store-feedWorkersHover.png" id="38_xmrkg"]
+[ext_resource type="Texture2D" uid="uid://b8onj4rhd0mia" path="res://assets/store/store-betterApplesWhite.png" id="39_wvlrk"]
+[ext_resource type="Texture2D" uid="uid://7vxplco8ch6u" path="res://assets/store/store-betterApplesGrey.png" id="40_engxj"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="43_07pt3"]
+[ext_resource type="Texture2D" uid="uid://b0ae226bpkb6l" path="res://assets/store/store-moreApples.png" id="43_gm02q"]
+[ext_resource type="Texture2D" uid="uid://c26tfcuf3xgsb" path="res://assets/store/store-moreApplesGrey.png" id="44_07pt3"]
+[ext_resource type="Script" uid="uid://b2m5mlvdo42qg" path="res://code/floorCode/STORE.gd" id="45_mlv25"]
+[ext_resource type="Texture2D" uid="uid://dc423hqet2bqx" path="res://assets/store/store-text.png" id="46_83607"]
+[ext_resource type="Texture2D" uid="uid://27fb28qknlw2" path="res://assets/store/store-cashRegister.png" id="47_vny5k"]
+[ext_resource type="Script" uid="uid://bgtx877jsf1no" path="res://code/workstationCode/cashRegister.gd" id="48_8lcmr"]
+[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store/store-timer.png" id="49_ga3rw"]
+[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store/store-timerHover.png" id="50_f5chs"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="71_m4o51"]
+
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
 
 [node name="STORE" type="Control" unique_id=1154920962]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -4.0
-offset_top = -3.0
-offset_right = 718.0
-offset_bottom = 1278.0
+offset_right = 720.0
+offset_bottom = 1280.0
 script = ExtResource("45_mlv25")
 floorNumber = -1
 floorSpecialHats = Array[int]([23, 10, 27])

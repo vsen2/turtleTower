@@ -1,45 +1,43 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dlkdt5s6sn48y"]
 
-[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
-[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI-upgrades.png" id="31_akjxb"]
-[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI-upgradesHover.png" id="32_vrx01"]
-[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI-upgradesText.png" id="34_tc087"]
-[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI-upgradesBG.png" id="43_07pt3"]
-[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store-timer.png" id="49_ga3rw"]
-[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store-timerHover.png" id="50_f5chs"]
-[ext_resource type="Texture2D" uid="uid://ny653qmcrf3q" path="res://assets/wheatfields-text2.png" id="55_07pt3"]
-[ext_resource type="Script" uid="uid://v132k62w1d4v" path="res://code/WHEATFIELDS.gd" id="55_37xlc"]
-[ext_resource type="Texture2D" uid="uid://d33ssv06f8lkh" path="res://assets/wheatfields-chute.png" id="57_eh25q"]
-[ext_resource type="Script" uid="uid://cl0isj5iflj1y" path="res://code/wheatChute.gd" id="58_joh2r"]
-[ext_resource type="Texture2D" uid="uid://bn224kyns7uq4" path="res://assets/wheatfields-flourMachineText.png" id="59_pfcs8"]
-[ext_resource type="Texture2D" uid="uid://c5srh182c35lt" path="res://assets/wheatfields-wheatPlant02.png" id="59_yton5"]
-[ext_resource type="Texture2D" uid="uid://ckd54e7qs6c5u" path="res://assets/wheatfields-wheatPlant01.png" id="60_4ahvx"]
-[ext_resource type="Texture2D" uid="uid://b2qhci5ksqhqm" path="res://assets/wheatfields-wheatPlant03.png" id="61_2cr71"]
-[ext_resource type="Texture2D" uid="uid://bu1mh4u66nhkj" path="res://assets/wheatfields-scythe.png" id="62_1hbcg"]
-[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI-xButton.png" id="62_683hg"]
-[ext_resource type="Texture2D" uid="uid://ibow1b472hc8" path="res://assets/wheatfields-wheat.png" id="62_m4o51"]
-[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI-xButtonHover.png" id="63_ow8of"]
-[ext_resource type="Texture2D" uid="uid://vs2tjbfl8vgc" path="res://assets/wheatfields-machineLeg.png" id="64_jp61a"]
-[ext_resource type="Texture2D" uid="uid://bkmq11nscxhkc" path="res://assets/wheatfields-machine.png" id="65_esrwe"]
-[ext_resource type="Texture2D" uid="uid://21xj7m1ju42i" path="res://assets/wheatfields-gear.png" id="66_4b36k"]
-[ext_resource type="Texture2D" uid="uid://dyttgh2l0jmn1" path="res://assets/wheatfields-dropper.png" id="69_1v8b0"]
-[ext_resource type="Texture2D" uid="uid://cqyetrd6ta0hg" path="res://assets/upgradesWheatfields-fasterScythe.png" id="70_kqx4a"]
-[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/xButton.gd" id="71_m4o51"]
-[ext_resource type="Texture2D" uid="uid://gfcwm85ai7uw" path="res://assets/upgradesWheatfields-fasterScytheHover.png.png" id="71_pfcs8"]
-[ext_resource type="Texture2D" uid="uid://2r8tg1xfiejs" path="res://assets/upgradesWheatfields-betterWheat.png.png" id="72_50d7c"]
-[ext_resource type="Texture2D" uid="uid://cfmht303wmenb" path="res://assets/upgradesWheatfields-betterWheatHover.png.png" id="73_ruytr"]
-[ext_resource type="Texture2D" uid="uid://cile6u0ont8tc" path="res://assets/upgradesWheatfields-NutrientsHover.png" id="76_la3dr"]
-[ext_resource type="Texture2D" uid="uid://gmn84tu71fgd" path="res://assets/upgradesWheatfields-NutritentsHover.png.png" id="77_hcsi8"]
-[ext_resource type="Texture2D" uid="uid://yvh3hmkjsx7t" path="res://assets/upgradesWheatfields-doubleWheat.png" id="78_wi1le"]
-[ext_resource type="Texture2D" uid="uid://ciwar42wiilyu" path="res://assets/upgradesWheatfields-doubleWheatHover.png" id="79_o7pr5"]
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="32_vrx01"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="34_tc087"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="43_07pt3"]
+[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store/store-timer.png" id="49_ga3rw"]
+[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store/store-timerHover.png" id="50_f5chs"]
+[ext_resource type="Texture2D" uid="uid://ny653qmcrf3q" path="res://assets/wheatFields/wheatfields-text2.png" id="55_07pt3"]
+[ext_resource type="Script" uid="uid://v132k62w1d4v" path="res://code/mainGameCode/WHEATFIELDS.gd" id="55_37xlc"]
+[ext_resource type="Texture2D" uid="uid://d33ssv06f8lkh" path="res://assets/wheatFields/wheatfields-chute.png" id="57_eh25q"]
+[ext_resource type="Script" uid="uid://cl0isj5iflj1y" path="res://code/workstationAdjacentCode/wheatChute.gd" id="58_joh2r"]
+[ext_resource type="Texture2D" uid="uid://bn224kyns7uq4" path="res://assets/wheatFields/wheatfields-flourMachineText.png" id="59_pfcs8"]
+[ext_resource type="Texture2D" uid="uid://c5srh182c35lt" path="res://assets/wheatFields/wheatfields-wheatPlant02.png" id="59_yton5"]
+[ext_resource type="Texture2D" uid="uid://ckd54e7qs6c5u" path="res://assets/wheatFields/wheatfields-wheatPlant01.png" id="60_4ahvx"]
+[ext_resource type="Texture2D" uid="uid://b2qhci5ksqhqm" path="res://assets/wheatFields/wheatfields-wheatPlant03.png" id="61_2cr71"]
+[ext_resource type="Texture2D" uid="uid://bu1mh4u66nhkj" path="res://assets/wheatFields/wheatfields-scythe.png" id="62_1hbcg"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Texture2D" uid="uid://ibow1b472hc8" path="res://assets/wheatFields/wheatfields-wheat.png" id="62_m4o51"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Texture2D" uid="uid://vs2tjbfl8vgc" path="res://assets/wheatFields/wheatfields-machineLeg.png" id="64_jp61a"]
+[ext_resource type="Texture2D" uid="uid://bkmq11nscxhkc" path="res://assets/wheatFields/wheatfields-machine.png" id="65_esrwe"]
+[ext_resource type="Texture2D" uid="uid://21xj7m1ju42i" path="res://assets/wheatFields/wheatfields-gear.png" id="66_4b36k"]
+[ext_resource type="Texture2D" uid="uid://dyttgh2l0jmn1" path="res://assets/wheatFields/wheatfields-dropper.png" id="69_1v8b0"]
+[ext_resource type="Texture2D" uid="uid://cqyetrd6ta0hg" path="res://assets/wheatFields/upgradesWheatfields-fasterScythe.png" id="70_kqx4a"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="71_m4o51"]
+[ext_resource type="Texture2D" uid="uid://gfcwm85ai7uw" path="res://assets/wheatFields/upgradesWheatfields-fasterScytheHover.png.png" id="71_pfcs8"]
+[ext_resource type="Texture2D" uid="uid://2r8tg1xfiejs" path="res://assets/wheatFields/upgradesWheatfields-betterWheat.png.png" id="72_50d7c"]
+[ext_resource type="Texture2D" uid="uid://cfmht303wmenb" path="res://assets/wheatFields/upgradesWheatfields-betterWheatHover.png.png" id="73_ruytr"]
+[ext_resource type="Texture2D" uid="uid://cile6u0ont8tc" path="res://assets/wheatFields/upgradesWheatfields-NutrientsHover.png" id="76_la3dr"]
+[ext_resource type="Texture2D" uid="uid://gmn84tu71fgd" path="res://assets/wheatFields/upgradesWheatfields-NutritentsHover.png.png" id="77_hcsi8"]
+[ext_resource type="Texture2D" uid="uid://yvh3hmkjsx7t" path="res://assets/wheatFields/upgradesWheatfields-doubleWheat.png" id="78_wi1le"]
+[ext_resource type="Texture2D" uid="uid://ciwar42wiilyu" path="res://assets/wheatFields/upgradesWheatfields-doubleWheatHover.png" id="79_o7pr5"]
 
 [node name="WHEATFIELDS" type="Control" unique_id=68914919]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 5.0
-offset_top = 15.0
-offset_right = 726.0
-offset_bottom = 1294.0
+offset_right = 720.0
+offset_bottom = 1280.0
 script = ExtResource("55_37xlc")
 worker_offset = Vector2(-70, -60)
 buttonOffset = Vector2(-50, -50)
@@ -371,7 +369,7 @@ offset = Vector2(-950, -1000)
 
 [node name="WheatfieldsChute3" type="Sprite2D" parent="." unique_id=1460147009]
 z_index = 30
-position = Vector2(605, 902)
+position = Vector2(620, 899.00006)
 scale = Vector2(0.18315507, 0.17450981)
 texture = ExtResource("57_eh25q")
 script = ExtResource("58_joh2r")

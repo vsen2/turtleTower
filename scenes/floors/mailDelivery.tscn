@@ -1,34 +1,32 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dhi8nnu7cxmhx"]
 
-[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
-[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI-upgrades.png" id="31_akjxb"]
-[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI-upgradesHover.png" id="32_vrx01"]
-[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI-upgradesText.png" id="34_tc087"]
-[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI-upgradesBG.png" id="43_07pt3"]
-[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI-xButton.png" id="62_683hg"]
-[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI-xButtonHover.png" id="63_ow8of"]
-[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/xButton.gd" id="71_m4o51"]
-[ext_resource type="Texture2D" uid="uid://5d2xsrp8vkbd" path="res://assets/beach-buttonSpeed.png" id="155_lwxg6"]
-[ext_resource type="Texture2D" uid="uid://dho1nuym76mm0" path="res://assets/beach-buttonSpeedHover.png" id="156_2b86i"]
-[ext_resource type="Texture2D" uid="uid://6aeq5b3q04aj" path="res://assets/beach-buttonCola.png" id="157_hkub5"]
-[ext_resource type="Texture2D" uid="uid://drqxfce5mrkx0" path="res://assets/beach-buttonColaHover.png" id="158_b6g1r"]
-[ext_resource type="Texture2D" uid="uid://bi6o5px6ytab3" path="res://assets/beach-buttonStrength.png" id="159_hyoe7"]
-[ext_resource type="Texture2D" uid="uid://brbe8aswa5kx6" path="res://assets/beach-buttonStrengthHover.png" id="160_b7yds"]
-[ext_resource type="Texture2D" uid="uid://cbevjtkmc2qmp" path="res://assets/beach-buttonHidden.png" id="161_mnra2"]
-[ext_resource type="Texture2D" uid="uid://c0jscn4nvxo5o" path="res://assets/beach-buttonHiddenHover.png" id="162_jjh0s"]
-[ext_resource type="Texture2D" uid="uid://d3ttw0uuxd0yy" path="res://assets/beach-buttonMoreGarbage.png" id="163_34ffc"]
-[ext_resource type="Texture2D" uid="uid://bkc5yrp33xws1" path="res://assets/beach-buttonMoreGarbageHover.png" id="164_5eoch"]
-[ext_resource type="Texture2D" uid="uid://cno5tismasru" path="res://assets/mailDelivery-titleText.png" id="166_2b86i"]
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="32_vrx01"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="34_tc087"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="43_07pt3"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="71_m4o51"]
+[ext_resource type="Texture2D" uid="uid://5d2xsrp8vkbd" path="res://assets/beach/beach-buttonSpeed.png" id="155_lwxg6"]
+[ext_resource type="Texture2D" uid="uid://dho1nuym76mm0" path="res://assets/beach/beach-buttonSpeedHover.png" id="156_2b86i"]
+[ext_resource type="Texture2D" uid="uid://6aeq5b3q04aj" path="res://assets/beach/beach-buttonCola.png" id="157_hkub5"]
+[ext_resource type="Texture2D" uid="uid://drqxfce5mrkx0" path="res://assets/beach/beach-buttonColaHover.png" id="158_b6g1r"]
+[ext_resource type="Texture2D" uid="uid://bi6o5px6ytab3" path="res://assets/beach/beach-buttonStrength.png" id="159_hyoe7"]
+[ext_resource type="Texture2D" uid="uid://brbe8aswa5kx6" path="res://assets/beach/beach-buttonStrengthHover.png" id="160_b7yds"]
+[ext_resource type="Texture2D" uid="uid://cbevjtkmc2qmp" path="res://assets/beach/beach-buttonHidden.png" id="161_mnra2"]
+[ext_resource type="Texture2D" uid="uid://c0jscn4nvxo5o" path="res://assets/beach/beach-buttonHiddenHover.png" id="162_jjh0s"]
+[ext_resource type="Texture2D" uid="uid://d3ttw0uuxd0yy" path="res://assets/beach/beach-buttonMoreGarbage.png" id="163_34ffc"]
+[ext_resource type="Texture2D" uid="uid://bkc5yrp33xws1" path="res://assets/beach/beach-buttonMoreGarbageHover.png" id="164_5eoch"]
+[ext_resource type="Texture2D" uid="uid://cno5tismasru" path="res://assets/mailDelivery/mailDelivery-titleText.png" id="166_2b86i"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
 
 [node name="MAILDELIVERY" type="Control" unique_id=946632695]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -1.0
-offset_top = -12.0
-offset_right = 721.0
-offset_bottom = 1269.0
+offset_right = 720.0
+offset_bottom = 1280.0
 
 [node name="LineNoBg" type="Sprite2D" parent="." unique_id=758565222]
 z_index = 8
@@ -67,10 +65,10 @@ texture = ExtResource("8_xljpf")
 
 [node name="upgradesMailDelivery" type="TextureButton" parent="." unique_id=1140869595]
 layout_mode = 0
-offset_left = 350.99997
-offset_top = 54.0
-offset_right = 1481.0
-offset_bottom = 568.33105
+offset_left = 347.0
+offset_top = 41.000004
+offset_right = 1477.0
+offset_bottom = 555.33105
 scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("31_akjxb")
 texture_hover = ExtResource("32_vrx01")
@@ -336,7 +334,7 @@ texture_hover = ExtResource("63_ow8of")
 script = ExtResource("71_m4o51")
 
 [node name="MailDeliveryTitleText" type="Sprite2D" parent="." unique_id=1642533207]
-position = Vector2(208, 225.99988)
+position = Vector2(213, 209)
 scale = Vector2(0.2830073, 0.34885788)
 texture = ExtResource("166_2b86i")
 

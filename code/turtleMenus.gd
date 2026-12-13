@@ -6,7 +6,7 @@ extends Node
 enum TurtleAction { JOB, PEN, HAT }
 
 var pending_spot: Node = null   # set when a spot's + button was pressed
-var menu_turtle: Node = null    # the turtle the open menu is about
+var menu_turtle: Node = null    # the turtle the open menu is about 
 var turtle_menu: PopupMenu = null
 var hat_menu: PopupMenu = null
 var floor_chooser: PopupMenu = null
@@ -17,7 +17,7 @@ var floor_chooser: PopupMenu = null
 func beginSpotAssignment(spot: Node) -> void:
 	pending_spot = spot
 	main.ui.showTurtleUi()
-	# Open the right list straight away (sea turtles for the beach, etc.)
+	# Open the right list straight away (sea turtles for the beach, etc.) 
 	var floor_node: Node = main.getFloorOf(spot)
 	if floor_node != null and floor_node.turtleType == "sea":
 		main.ui.onSeaTurtleScrollPressed()
@@ -51,6 +51,9 @@ func onTurtleIconSelected(turtle: Node) -> void:
 		return
 	showTurtleMenu(turtle)
 
+# shows the turtl menu for when you click on a turtle in the turtl emenu
+# shows options for different things
+# options include move, put him back in the pen, and remove or add hat
 func showTurtleMenu(turtle: Node) -> void:
 	if turtle_menu == null:
 		turtle_menu = PopupMenu.new()
@@ -66,16 +69,20 @@ func showTurtleMenu(turtle: Node) -> void:
 	turtle_menu.add_item("Give a hat", TurtleAction.HAT)
 	popupAtMouse(turtle_menu)
 
+# happens when you click the turtle menu and does the option you picked
 func onTurtleMenuChosen(id: int) -> void:
 	var turtle: Node = menu_turtle
 	if not is_instance_valid(turtle):
 		return
 	match id:
+		# shows the turtle jobs available
 		TurtleAction.JOB:
 			showFloorChooser.call_deferred(turtle)
+		# sends the turtle back to its pen where it came from
 		TurtleAction.PEN:
 			sendTurtleToPen(turtle)
 			main.saveGame()
+		# opens the hat menu so you can pick a hat if you have any
 		TurtleAction.HAT:
 			showHatMenu.call_deferred(turtle)
 

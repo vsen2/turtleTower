@@ -1,0 +1,585 @@
+[gd_scene format=3 uid="uid://8x74inh2eu35"]
+
+[ext_resource type="Script" uid="uid://bmknanxfs4vu8" path="res://code/mainGameCode/mainGame.gd" id="1_r4e17"]
+[ext_resource type="Texture2D" uid="uid://c485tyocvel8h" path="res://assets/UI/UI-Background.webp" id="2_y57op"]
+[ext_resource type="Script" uid="uid://byrve8gr2y7pj" path="res://code/floorCode/turtlePenFloor.gd" id="3_11yus"]
+[ext_resource type="Texture2D" uid="uid://cjs8q137dnn3f" path="res://assets/turtlePen/turtlePen-border.png" id="3_mlv25"]
+[ext_resource type="Texture2D" uid="uid://ci4t6q8l0p7ej" path="res://assets/turtles/turtle-icon.png" id="4_155or"]
+[ext_resource type="PackedScene" uid="uid://dcb22h11blrgx" path="res://scenes/turtle.tscn" id="5_vtx2l"]
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://b61llc7bk4nq1" path="res://assets/button/button-buyTurtle.png" id="15_ih3m7"]
+[ext_resource type="Texture2D" uid="uid://br5womqpf3516" path="res://assets/button/button-buyTurtleHover.png" id="16_11yus"]
+[ext_resource type="Texture2D" uid="uid://dfq7apr3l6yrb" path="res://assets/UI/UI-upgradePen.png" id="17_b6ruc"]
+[ext_resource type="Texture2D" uid="uid://c6vfe8gx6gj5l" path="res://assets/UI/UI-upgradePenHover.png" id="18_155or"]
+[ext_resource type="Script" uid="uid://cdmt0somwrnfm" path="res://code/mainGameCode/menuCode.gd" id="51_r4e17"]
+[ext_resource type="Texture2D" uid="uid://dneg4ij2ds66k" path="res://assets/button/button-turtleMenu.png" id="52_joh2r"]
+[ext_resource type="Texture2D" uid="uid://b7nhlrwwjxs8b" path="res://assets/button/button-turtleMenuHover.png" id="53_yton5"]
+[ext_resource type="Texture2D" uid="uid://b5vn6u86iv88b" path="res://assets/shop/shop-button.png" id="54_4ahvx"]
+[ext_resource type="Texture2D" uid="uid://ddiha7mtws15h" path="res://assets/shop/shop-buttonHover.png" id="55_2cr71"]
+[ext_resource type="Texture2D" uid="uid://dnafcu5mg104x" path="res://assets/UI/UI-file1.png" id="56_1hbcg"]
+[ext_resource type="Texture2D" uid="uid://b87j0jvsk2fif" path="res://assets/turtles/turtle-text.png" id="57_m4o51"]
+[ext_resource type="Texture2D" uid="uid://cahudswuitt16" path="res://assets/UI/UI-file2.png" id="58_jp61a"]
+[ext_resource type="Texture2D" uid="uid://dp1hx43excpn4" path="res://assets/hats/text-Hats.png" id="59_esrwe"]
+[ext_resource type="Texture2D" uid="uid://bxa1p7ley2oca" path="res://assets/UI/UI-file3.png" id="60_4b36k"]
+[ext_resource type="Texture2D" uid="uid://bpete4h63n7n8" path="res://assets/UI/UI-TBDimage.png" id="61_1v8b0"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="62_683hg"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="63_ow8of"]
+[ext_resource type="Texture2D" uid="uid://7wwy45ldta1b" path="res://assets/shop/shop-Background.png" id="64_hj4tt"]
+[ext_resource type="Texture2D" uid="uid://bss83turmerq7" path="res://assets/shop/shop-text.png" id="65_kqx4a"]
+[ext_resource type="Texture2D" uid="uid://01lchbjs1mig" path="res://assets/hats/hatMachine-coin.png" id="66_pfcs8"]
+[ext_resource type="Texture2D" uid="uid://cgkxrjxhh0tgp" path="res://assets/button/button-buy.png" id="67_50d7c"]
+[ext_resource type="Texture2D" uid="uid://d2pchthksrixp" path="res://assets/button/button-buyHover.png" id="68_ruytr"]
+[ext_resource type="Texture2D" uid="uid://dfhqkk8r35ad3" path="res://assets/UI/UI-Turtle.png" id="69_155or"]
+[ext_resource type="Texture2D" uid="uid://c85s8u1wgej7e" path="res://assets/UI/UI-TurtleHover.png" id="70_155or"]
+[ext_resource type="Texture2D" uid="uid://w52pbfc6m6b2" path="res://assets/UI/UI-SeaTurtle.png" id="71_63lxy"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="71_m4o51"]
+[ext_resource type="Texture2D" uid="uid://dkevsjnl1key4" path="res://assets/UI/UI-SeaTurtleHover.png" id="72_fjhjs"]
+[ext_resource type="Texture2D" uid="uid://qekjvtrfkxfy" path="res://assets/UI/UI-SpaceTurtle.png" id="73_bfu41"]
+[ext_resource type="Texture2D" uid="uid://nx27w4l1pep2" path="res://assets/UI/UI-SpaceTurtleHover.png" id="74_vtx2l"]
+[ext_resource type="Texture2D" uid="uid://c6ugmy2goshor" path="res://assets/button/button-clearData.png" id="92_6nfnn"]
+[ext_resource type="Texture2D" uid="uid://b64ocwd3y6fov" path="res://assets/button/button-clearDataHover.png" id="93_4ue30"]
+[ext_resource type="Texture2D" uid="uid://gyivlyybsw3e" path="res://assets/UI/UI-menuNormal.png" id="153_aiee3"]
+[ext_resource type="Texture2D" uid="uid://dwmynqlfcxw7v" path="res://assets/UI/UI-menu.png" id="154_8ojta"]
+[ext_resource type="Texture2D" uid="uid://ct1mp3d40fbqk" path="res://assets/UI/UI-menuBackground.png" id="155_f4wrh"]
+[ext_resource type="Texture2D" uid="uid://bq8twbq7xgwx0" path="res://assets/UI/UI-textMenu.png" id="156_smy15"]
+[ext_resource type="Texture2D" uid="uid://cmkc6hbeyf5ki" path="res://assets/UI/UI-textMusic.png" id="157_d51im"]
+[ext_resource type="Texture2D" uid="uid://8vel4hkxs16l" path="res://assets/UI/UI-textSoundEffects.png" id="158_og54j"]
+[ext_resource type="Texture2D" uid="uid://wnt1qnpsbtj5" path="res://assets/UI/UI-textVolume.png" id="159_404go"]
+[ext_resource type="Texture2D" uid="uid://cms0frokpkvp4" path="res://assets/UI/UI-textGlobalMulti.png" id="160_smy15"]
+[ext_resource type="Texture2D" uid="uid://dwqmnuorq5ge2" path="res://assets/UI/UI-textFloorHatMultiplier.png" id="175_dl2iq"]
+
+[node name="Node2D" type="Node2D" unique_id=1208055871]
+script = ExtResource("1_r4e17")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1554020935]
+position = Vector2(371.99997, -2835)
+scale = Vector2(1.522, 32.774)
+texture = ExtResource("2_y57op")
+
+[node name="TURTLE PEN" type="Control" parent="." unique_id=1170629106 node_paths=PackedStringArray("grid")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 720.0
+offset_bottom = 1280.0
+script = ExtResource("3_11yus")
+turtle_icon = ExtResource("4_155or")
+turtle_scene = ExtResource("5_vtx2l")
+grid = NodePath("../CanvasLayer/TurtleUI/File1/scrollTurtles/turtleGrid")
+penID = 2
+floorNumber = null
+floor_id = null
+worker_offset = null
+worker_flip = null
+floorType = null
+turtleType = null
+floorSpecialHats = null
+buttonOffset = null
+workerScale = null
+floorDifficulty = null
+
+[node name="TurtlePen" type="Sprite2D" parent="TURTLE PEN" unique_id=910034301]
+position = Vector2(364.00003, 718)
+scale = Vector2(0.84944916, 0.85900265)
+texture = ExtResource("3_mlv25")
+
+[node name="addTurtle" type="TextureButton" parent="TURTLE PEN" unique_id=1403598825]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 36.0
+offset_right = 1746.0
+offset_bottom = 912.0
+scale = Vector2(0.20036061, 0.18369158)
+texture_normal = ExtResource("15_ih3m7")
+texture_hover = ExtResource("16_11yus")
+
+[node name="turtleCost" type="Label" parent="TURTLE PEN/addTurtle" unique_id=1541145669]
+layout_mode = 0
+offset_left = 499.1001
+offset_top = 495.39575
+offset_right = 1880.1001
+offset_bottom = 773.03503
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 160
+text = "Cost: XXX"
+
+[node name="addPenSpace" type="TextureButton" parent="TURTLE PEN" unique_id=611735595]
+z_index = 50
+layout_mode = 0
+offset_left = 19.0
+offset_top = 1132.0
+offset_right = 1589.6143
+offset_bottom = 1779.0
+scale = Vector2(0.23073152, 0.19869651)
+texture_normal = ExtResource("17_b6ruc")
+texture_hover = ExtResource("18_155or")
+
+[node name="penSpaceLabel" type="Label" parent="TURTLE PEN/addPenSpace" unique_id=712537936]
+layout_mode = 0
+offset_left = 589.4296
+offset_top = 412.68958
+offset_right = 2424.1711
+offset_bottom = 1424.3116
+scale = Vector2(0.5066718, 0.6269463)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "Cost: XXX"
+
+[node name="turtleCount" type="Label" parent="TURTLE PEN" unique_id=1950608965]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 1214.0
+offset_right = 691.0
+offset_bottom = 1276.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "XX/XX"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1540102641]
+script = ExtResource("51_r4e17")
+
+[node name="menubutton" type="TextureButton" parent="CanvasLayer" unique_id=730464387]
+offset_left = 649.0
+offset_top = 6.0
+offset_right = 934.0
+offset_bottom = 298.0
+scale = Vector2(0.131522, 0.12194201)
+texture_normal = ExtResource("153_aiee3")
+texture_hover = ExtResource("154_8ojta")
+
+[node name="menu" type="Sprite2D" parent="CanvasLayer" unique_id=624598921]
+visible = false
+position = Vector2(350.99997, 671)
+scale = Vector2(1.2172414, 1.470665)
+texture = ExtResource("155_f4wrh")
+
+[node name="UiTextMenu" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1989172768]
+position = Vector2(-156.09062, -300.5443)
+scale = Vector2(0.7029047, 0.5585982)
+texture = ExtResource("156_smy15")
+
+[node name="UiTextMusic" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1514515540]
+position = Vector2(-184.60439, -172.50677)
+scale = Vector2(0.5540445, 0.47413403)
+texture = ExtResource("157_d51im")
+
+[node name="UiTextSoundEffects" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1786977159]
+position = Vector2(-129.80167, -135.9929)
+scale = Vector2(0.46285096, 0.48794812)
+texture = ExtResource("158_og54j")
+
+[node name="UiTextVolume" type="Sprite2D" parent="CanvasLayer/menu" unique_id=948451774]
+position = Vector2(-138.01698, -205.34927)
+rotation = -0.04363323
+scale = Vector2(0.5609812, 0.4614189)
+texture = ExtResource("159_404go")
+
+[node name="UiTextGlobalMulti" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1988617293]
+position = Vector2(-107.17276, -102.632965)
+scale = Vector2(0.4365731, 0.37250662)
+texture = ExtResource("160_smy15")
+
+[node name="globalMultiplierLabel" type="Label" parent="CanvasLayer/menu" unique_id=1467233643]
+offset_left = 14.413624
+offset_top = -120.31206
+offset_right = 61.240833
+offset_bottom = -92.31206
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 20
+text = "XXX"
+
+[node name="globalMultiplierLabel2" type="Label" parent="CanvasLayer/menu" unique_id=288334027]
+offset_left = -217.25775
+offset_top = -93.79344
+offset_right = -71.25775
+offset_bottom = -65.79344
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 13
+text = "(amount of magic hats)"
+
+[node name="xButton" type="TextureButton" parent="CanvasLayer/menu" unique_id=1670047611]
+offset_left = 216.88388
+offset_top = -378.06024
+offset_right = 571.8839
+offset_bottom = -37.06024
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+script = ExtResource("71_m4o51")
+
+[node name="hatMultiplierText" type="Sprite2D" parent="CanvasLayer/menu" unique_id=466782484]
+position = Vector2(-110.49573, -55.672085)
+scale = Vector2(0.17556886, 0.16380963)
+texture = ExtResource("175_dl2iq")
+
+[node name="hatMultiplier" type="Label" parent="CanvasLayer/menu" unique_id=1774810361]
+offset_left = -1.643034
+offset_top = -67.99645
+offset_right = 58.356964
+offset_bottom = -32.996452
+theme_override_font_sizes/font_size = 20
+text = ": XXX"
+
+[node name="hatMultiplier2" type="Label" parent="CanvasLayer/menu" unique_id=1825177471]
+offset_left = -216.06229
+offset_top = -43.517727
+offset_right = 4.9377136
+offset_bottom = -8.517727
+scale = Vector2(0.813359, 0.6376642)
+theme_override_font_sizes/font_size = 20
+text = "special hats: (per floor)"
+
+[node name="featuredHat1" type="Sprite2D" parent="CanvasLayer/menu" unique_id=29997754]
+position = Vector2(-181.39122, 8.5125885)
+scale = Vector2(0.096442506, 0.08465231)
+
+[node name="featuredHat2" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1335066358]
+position = Vector2(-101.869675, 9.519504)
+scale = Vector2(0.096442506, 0.08465231)
+
+[node name="featuredHat3" type="Sprite2D" parent="CanvasLayer/menu" unique_id=664149849]
+position = Vector2(-25.467396, 10.879433)
+scale = Vector2(0.096442506, 0.08465231)
+
+[node name="turtleCoins" type="Label" parent="CanvasLayer" unique_id=1745811126]
+unique_name_in_owner = true
+offset_left = 476.0
+offset_top = 9.0
+offset_right = 626.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Turtle Coins: XXX"
+
+[node name="ChangeTurtles" type="TextureButton" parent="CanvasLayer" unique_id=372462518]
+offset_left = 604.0
+offset_top = 46.0
+offset_right = 1466.0
+offset_bottom = 794.0
+scale = Vector2(0.10426618, 0.09999122)
+texture_normal = ExtResource("52_joh2r")
+texture_hover = ExtResource("53_yton5")
+
+[node name="shop" type="TextureButton" parent="CanvasLayer" unique_id=1431974678]
+offset_left = 511.00003
+offset_top = 45.0
+offset_right = 1162.0
+offset_bottom = 678.0
+scale = Vector2(0.12998438, 0.12108254)
+texture_normal = ExtResource("54_4ahvx")
+texture_hover = ExtResource("55_2cr71")
+
+[node name="TurtleUI" type="Control" parent="CanvasLayer" unique_id=815006092]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="File1" type="Sprite2D" parent="CanvasLayer/TurtleUI" unique_id=927709203]
+z_index = 49
+position = Vector2(358.76675, 658.14594)
+scale = Vector2(1.0607215, 1.0978576)
+texture = ExtResource("56_1hbcg")
+
+[node name="textTurtles" type="Sprite2D" parent="CanvasLayer/TurtleUI/File1" unique_id=950649438]
+z_index = 53
+position = Vector2(-179.84622, -356.2812)
+scale = Vector2(0.3559482, 0.35658726)
+texture = ExtResource("57_m4o51")
+
+[node name="scrollTurtles" type="ScrollContainer" parent="CanvasLayer/TurtleUI/File1" unique_id=910715122]
+visible = false
+z_index = 51
+custom_minimum_size = Vector2(200, 200)
+offset_left = -282.60648
+offset_top = -297.98575
+offset_right = 287.76004
+offset_bottom = 427.9736
+horizontal_scroll_mode = 0
+
+[node name="turtleGrid" type="GridContainer" parent="CanvasLayer/TurtleUI/File1/scrollTurtles" unique_id=1406594791]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="scrollSeaTurtles" type="ScrollContainer" parent="CanvasLayer/TurtleUI/File1" unique_id=339819395]
+visible = false
+z_index = 51
+custom_minimum_size = Vector2(200, 200)
+offset_left = -282.60648
+offset_top = -297.98575
+offset_right = 287.76004
+offset_bottom = 427.9736
+horizontal_scroll_mode = 0
+
+[node name="turtleGrid" type="GridContainer" parent="CanvasLayer/TurtleUI/File1/scrollSeaTurtles" unique_id=85686074]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="scrollSpaceTurtles" type="ScrollContainer" parent="CanvasLayer/TurtleUI/File1" unique_id=2136846237]
+visible = false
+z_index = 51
+custom_minimum_size = Vector2(200, 200)
+offset_left = -282.60648
+offset_top = -297.98575
+offset_right = 287.76004
+offset_bottom = 427.9736
+horizontal_scroll_mode = 0
+
+[node name="turtleGrid" type="GridContainer" parent="CanvasLayer/TurtleUI/File1/scrollSpaceTurtles" unique_id=1314258645]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/TurtleUI/File1" unique_id=837619009]
+z_index = 51
+offset_left = -268.46515
+offset_top = -470.13922
+offset_right = -160.46515
+offset_bottom = -425.13922
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Turtles"
+
+[node name="turtleScroll" type="TextureButton" parent="CanvasLayer/TurtleUI/File1" unique_id=1098159392]
+offset_left = -0.7229004
+offset_top = -391.80518
+offset_right = 361.2771
+offset_bottom = -41.805176
+scale = Vector2(0.2369473, 0.22211008)
+texture_normal = ExtResource("69_155or")
+texture_hover = ExtResource("70_155or")
+
+[node name="seaTurtleScroll" type="TextureButton" parent="CanvasLayer/TurtleUI/File1" unique_id=1978040564]
+offset_left = 92.60986
+offset_top = -391.80518
+offset_right = 454.60986
+offset_bottom = -41.805176
+scale = Vector2(0.2369473, 0.22211008)
+texture_normal = ExtResource("71_63lxy")
+texture_hover = ExtResource("72_fjhjs")
+
+[node name="spaceTurtleScroll" type="TextureButton" parent="CanvasLayer/TurtleUI/File1" unique_id=771758787]
+offset_left = 186.88531
+offset_top = -391.80518
+offset_right = 548.8853
+offset_bottom = -41.805176
+scale = Vector2(0.2369473, 0.22211008)
+texture_normal = ExtResource("73_bfu41")
+texture_hover = ExtResource("74_vtx2l")
+
+[node name="File2" type="Sprite2D" parent="CanvasLayer/TurtleUI" unique_id=1208346686]
+position = Vector2(359, 658)
+scale = Vector2(1.0607215, 1.0978576)
+texture = ExtResource("58_jp61a")
+
+[node name="TextHats" type="Sprite2D" parent="CanvasLayer/TurtleUI/File2" unique_id=2123903927]
+visible = false
+z_index = 51
+position = Vector2(-201.52957, -358.10272)
+scale = Vector2(0.3993327, 0.3411134)
+texture = ExtResource("59_esrwe")
+
+[node name="hatContainer" type="ScrollContainer" parent="CanvasLayer/TurtleUI/File2" unique_id=515555799]
+visible = false
+z_index = 51
+custom_minimum_size = Vector2(200, 200)
+offset_left = -282.8264
+offset_top = -297.85278
+offset_right = 284.71182
+offset_bottom = 428.10657
+horizontal_scroll_mode = 0
+
+[node name="hatGrid" type="GridContainer" parent="CanvasLayer/TurtleUI/File2/hatContainer" unique_id=2098254594]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/TurtleUI/File2" unique_id=1410566812]
+z_index = 51
+offset_left = -36.767395
+offset_top = -471.82803
+offset_right = 38.652954
+offset_bottom = -426.82803
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Hats"
+
+[node name="File3" type="Sprite2D" parent="CanvasLayer/TurtleUI" unique_id=897265506]
+position = Vector2(358.76672, 658.14594)
+scale = Vector2(1.0607215, 1.0978576)
+texture = ExtResource("60_4b36k")
+
+[node name="Label" type="Label" parent="CanvasLayer/TurtleUI/File3" unique_id=1984659739]
+z_index = 51
+offset_left = 182.17157
+offset_top = -471.82803
+offset_right = 274.56146
+offset_bottom = -420.9525
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "TBD"
+
+[node name="TBDimage" type="Sprite2D" parent="CanvasLayer/TurtleUI/File3" unique_id=969631696]
+visible = false
+position = Vector2(86.010574, 17.173492)
+scale = Vector2(0.9427545, 0.91086495)
+texture = ExtResource("61_1v8b0")
+
+[node name="fileButton1" type="Button" parent="CanvasLayer/TurtleUI" unique_id=95537812]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 124.0
+offset_right = 238.0
+offset_bottom = 197.0
+flat = true
+
+[node name="fileButton2" type="Button" parent="CanvasLayer/TurtleUI" unique_id=365582612]
+layout_mode = 0
+offset_left = 243.0
+offset_top = 124.0
+offset_right = 478.0
+offset_bottom = 194.0
+flat = true
+
+[node name="fileButton3" type="Button" parent="CanvasLayer/TurtleUI" unique_id=190172858]
+layout_mode = 0
+offset_left = 483.0
+offset_top = 125.0
+offset_right = 703.0
+offset_bottom = 197.0
+flat = true
+
+[node name="Line" type="Sprite2D" parent="CanvasLayer/TurtleUI" unique_id=404695884]
+z_index = 99
+position = Vector2(366.99997, 331)
+scale = Vector2(0.3439153, 0.31067982)
+texture = ExtResource("8_xljpf")
+
+[node name="xButton2" type="TextureButton" parent="CanvasLayer/TurtleUI" unique_id=1453153705]
+z_index = 120
+layout_mode = 0
+offset_left = 655.0
+offset_top = 171.0
+offset_right = 1010.0
+offset_bottom = 512.0
+scale = Vector2(0.19441256, 0.17229211)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+
+[node name="ShopUI" type="Control" parent="CanvasLayer" unique_id=337924757]
+unique_name_in_owner = true
+visible = false
+z_index = 110
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="background" type="Sprite2D" parent="CanvasLayer/ShopUI" unique_id=1534131056]
+position = Vector2(361.99997, 698)
+scale = Vector2(1.5179069, 1.8162432)
+texture = ExtResource("64_hj4tt")
+
+[node name="xButton" type="TextureButton" parent="CanvasLayer/ShopUI" unique_id=696881754]
+z_index = 120
+layout_mode = 0
+offset_left = 640.0
+offset_top = 206.00002
+offset_right = 995.0
+offset_bottom = 547.0
+scale = Vector2(0.19441256, 0.17229211)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+
+[node name="TextShop" type="Sprite2D" parent="CanvasLayer/ShopUI" unique_id=1455714080]
+position = Vector2(164.5, 307.875)
+scale = Vector2(0.34923664, 0.36191338)
+texture = ExtResource("65_kqx4a")
+
+[node name="Item1" type="Control" parent="CanvasLayer/ShopUI" unique_id=1004279770]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="hatCoin" type="Label" parent="CanvasLayer/ShopUI/Item1" unique_id=1445403820]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 363.0
+offset_right = 281.0
+offset_bottom = 447.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Hat coin"
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ShopUI/Item1" unique_id=502660663]
+position = Vector2(140, 453)
+scale = Vector2(0.17802617, 0.17600513)
+texture = ExtResource("66_pfcs8")
+
+[node name="buy" type="TextureButton" parent="CanvasLayer/ShopUI/Item1" unique_id=1084045292]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 416.00003
+offset_right = 1028.0
+offset_bottom = 978.0
+scale = Vector2(0.21172564, 0.15579157)
+texture_normal = ExtResource("67_50d7c")
+texture_hover = ExtResource("68_ruytr")
+
+[node name="cost" type="Label" parent="CanvasLayer/ShopUI/Item1" unique_id=1656935380]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 364.0
+offset_right = 350.0
+offset_bottom = 398.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "COST: XXX"
+
+[node name="floorSlider" type="VSlider" parent="CanvasLayer" unique_id=950049280]
+custom_minimum_size = Vector2(40, 600)
+offset_left = 681.0
+offset_top = 368.0
+offset_right = 721.0
+offset_bottom = 1127.0
+
+[node name="floorLabel" type="Label" parent="CanvasLayer" unique_id=223557582]
+offset_left = 615.0
+offset_top = 1130.0
+offset_right = 655.0
+offset_bottom = 1153.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=34444522]
+position = Vector2(361, 638)
+
+[node name="clearDataButton" type="TextureButton" parent="." unique_id=850471365]
+offset_left = 216.0
+offset_top = 4199.0
+offset_right = 1121.0
+offset_bottom = 4524.0
+scale = Vector2(0.3231552, 0.35503286)
+texture_normal = ExtResource("92_6nfnn")
+texture_hover = ExtResource("93_4ue30")
+
+[connection signal="pressed" from="CanvasLayer/menubutton" to="CanvasLayer" method="_onPressedMenu"]
+[connection signal="pressed" from="CanvasLayer/menu/xButton" to="CanvasLayer/menu/xButton" method="_onPressed"]
+[connection signal="pressed" from="CanvasLayer/ChangeTurtles" to="CanvasLayer" method="onChangeTurtlesPressed"]
+[connection signal="pressed" from="CanvasLayer/shop" to="CanvasLayer" method="onShopPressed"]
+[connection signal="pressed" from="CanvasLayer/TurtleUI/File1/turtleScroll" to="CanvasLayer" method="onTurtleScrollPressed"]
+[connection signal="pressed" from="CanvasLayer/TurtleUI/File1/seaTurtleScroll" to="CanvasLayer" method="onSeaTurtleScrollPressed"]
+[connection signal="pressed" from="CanvasLayer/TurtleUI/File1/spaceTurtleScroll" to="CanvasLayer" method="onSpaceTurtleScrollPressed"]
+[connection signal="pressed" from="CanvasLayer/TurtleUI/fileButton1" to="CanvasLayer" method="onFileButton1Pressed"]
+[connection signal="pressed" from="CanvasLayer/TurtleUI/fileButton2" to="CanvasLayer" method="onFileButton2Pressed"]
+[connection signal="pressed" from="CanvasLayer/TurtleUI/fileButton3" to="CanvasLayer" method="onFileButton3Pressed"]
+[connection signal="pressed" from="CanvasLayer/TurtleUI/xButton2" to="CanvasLayer" method="onXButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/ShopUI/xButton" to="CanvasLayer" method="onXButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/ShopUI/Item1/buy" to="CanvasLayer" method="onBuyPressed"]
+[connection signal="pressed" from="clearDataButton" to="." method="onClearDataButtonPressed"]

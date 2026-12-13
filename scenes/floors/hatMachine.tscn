@@ -1,20 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://bomlan7l2ae6u" path="res://code/theHatMachine.gd" id="4_r4e17"]
-[ext_resource type="Texture2D" uid="uid://c7qtmxrur1ixk" path="res://assets/hatMachine-Text.png" id="5_gdvew"]
-[ext_resource type="Texture2D" uid="uid://nx1pvje7idgt" path="res://assets/hatMachine-Text2.png" id="6_kjtvk"]
-[ext_resource type="Texture2D" uid="uid://dvawbeb512ub3" path="res://assets/hatMachine.png" id="7_xrs0c"]
-[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI-lineNoBG.png" id="8_xljpf"]
-[ext_resource type="Texture2D" uid="uid://5j3u43h7g3l8" path="res://assets/hatMachine-betterBall.png" id="9_r4e17"]
-[ext_resource type="Texture2D" uid="uid://jx1wykui2por" path="res://assets/hatMachine-PrizeBall.png" id="10_ksmap"]
-[ext_resource type="Texture2D" uid="uid://dlwh0utkxpp6t" path="res://assets/hatMachine-Spinner.png" id="11_ygd8o"]
+[ext_resource type="Script" uid="uid://bomlan7l2ae6u" path="res://code/floorCode/theHatMachine.gd" id="4_r4e17"]
+[ext_resource type="Texture2D" uid="uid://c7qtmxrur1ixk" path="res://assets/hats/hatMachine-Text.png" id="5_gdvew"]
+[ext_resource type="Texture2D" uid="uid://nx1pvje7idgt" path="res://assets/hats/hatMachine-Text2.png" id="6_kjtvk"]
+[ext_resource type="Texture2D" uid="uid://dvawbeb512ub3" path="res://assets/hats/hatMachine.png" id="7_xrs0c"]
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://5j3u43h7g3l8" path="res://assets/hats/hatMachine-betterBall.png" id="9_r4e17"]
+[ext_resource type="Texture2D" uid="uid://jx1wykui2por" path="res://assets/hats/hatMachine-PrizeBall.png" id="10_ksmap"]
+[ext_resource type="Texture2D" uid="uid://dlwh0utkxpp6t" path="res://assets/hats/hatMachine-Spinner.png" id="11_ygd8o"]
+
 
 [node name="THE HAT MACHINE" type="Control" unique_id=2083350201]
 layout_mode = 3
 anchors_preset = 0
-offset_top = -4.0
-offset_right = 721.0
-offset_bottom = 1279.0
+offset_right = 720.0
+offset_bottom = 1280.0
 script = ExtResource("4_r4e17")
 
 [node name="the hat" type="Sprite2D" parent="." unique_id=1841397177]

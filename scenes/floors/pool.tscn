@@ -1,21 +1,22 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://cjs8q137dnn3f" path="res://assets/turtlePen-border.png" id="3_mlv25"]
-[ext_resource type="Script" uid="uid://d3ugol80ugtbq" path="res://code/turtlePenPool.gd" id="4_kjtvk"]
-[ext_resource type="Texture2D" uid="uid://msrnjkvfrupf" path="res://assets/turtle-seaTurtleIcon.png" id="5_155or"]
-[ext_resource type="Texture2D" uid="uid://cdwjnnsf1eysj" path="res://assets/turtlePen-kelp4.png" id="5_ksmap"]
-[ext_resource type="Texture2D" uid="uid://cve5eu58bmf8a" path="res://assets/turtlePen-squigglyLine1.png" id="5_xrs0c"]
+[ext_resource type="Texture2D" uid="uid://cjs8q137dnn3f" path="res://assets/turtlePen/turtlePen-border.png" id="3_mlv25"]
+[ext_resource type="Script" uid="uid://d3ugol80ugtbq" path="res://code/floorCode/turtlePenPool.gd" id="4_kjtvk"]
+[ext_resource type="Texture2D" uid="uid://msrnjkvfrupf" path="res://assets/turtles/turtle-seaTurtleIcon.png" id="5_155or"]
+[ext_resource type="Texture2D" uid="uid://cdwjnnsf1eysj" path="res://assets/turtlePen/turtlePen-kelp4.png" id="5_ksmap"]
+[ext_resource type="Texture2D" uid="uid://cve5eu58bmf8a" path="res://assets/turtlePen/turtlePen-squigglyLine1.png" id="5_xrs0c"]
 [ext_resource type="PackedScene" uid="uid://c36xiuwba7i07" path="res://scenes/seaTurtle.tscn" id="6_xaipn"]
-[ext_resource type="Texture2D" uid="uid://do362u85g6suc" path="res://assets/turtlePen-squigglyLine3.png" id="6_xljpf"]
-[ext_resource type="Texture2D" uid="uid://c6qxvbnij2ued" path="res://assets/turtlePen-kelp3.png" id="6_ygd8o"]
-[ext_resource type="Texture2D" uid="uid://cuokb6cyw42y8" path="res://assets/turtlePen-kelp2.png" id="7_2s0kr"]
-[ext_resource type="Texture2D" uid="uid://btdfcs7rpp6ja" path="res://assets/turtlePen-squigglyLine4.png" id="7_j4bwh"]
-[ext_resource type="Texture2D" uid="uid://bv5ut0nqe03no" path="res://assets/turtlePen-squigglyLine2.png" id="8_ksmap"]
-[ext_resource type="Texture2D" uid="uid://s3g1jykfckmv" path="res://assets/turtlePen-kelp1.png" id="8_xaipn"]
-[ext_resource type="Texture2D" uid="uid://b61llc7bk4nq1" path="res://assets/button-buyTurtle.png" id="15_ih3m7"]
-[ext_resource type="Texture2D" uid="uid://br5womqpf3516" path="res://assets/button-buyTurtleHover.png" id="16_11yus"]
-[ext_resource type="Texture2D" uid="uid://dfq7apr3l6yrb" path="res://assets/UI-upgradePen.png" id="17_b6ruc"]
-[ext_resource type="Texture2D" uid="uid://c6vfe8gx6gj5l" path="res://assets/UI-upgradePenHover.png" id="18_155or"]
+[ext_resource type="Texture2D" uid="uid://do362u85g6suc" path="res://assets/turtlePen/turtlePen-squigglyLine3.png" id="6_xljpf"]
+[ext_resource type="Texture2D" uid="uid://c6qxvbnij2ued" path="res://assets/turtlePen/turtlePen-kelp3.png" id="6_ygd8o"]
+[ext_resource type="Texture2D" uid="uid://cuokb6cyw42y8" path="res://assets/turtlePen/turtlePen-kelp2.png" id="7_2s0kr"]
+[ext_resource type="Texture2D" uid="uid://btdfcs7rpp6ja" path="res://assets/turtlePen/turtlePen-squigglyLine4.png" id="7_j4bwh"]
+[ext_resource type="Texture2D" uid="uid://bv5ut0nqe03no" path="res://assets/turtlePen/turtlePen-squigglyLine2.png" id="8_ksmap"]
+[ext_resource type="Texture2D" uid="uid://s3g1jykfckmv" path="res://assets/turtlePen/turtlePen-kelp1.png" id="8_xaipn"]
+[ext_resource type="Texture2D" uid="uid://b61llc7bk4nq1" path="res://assets/button/button-buyTurtle.png" id="15_ih3m7"]
+[ext_resource type="Texture2D" uid="uid://br5womqpf3516" path="res://assets/button/button-buyTurtleHover.png" id="16_11yus"]
+[ext_resource type="Texture2D" uid="uid://dfq7apr3l6yrb" path="res://assets/UI/UI-upgradePen.png" id="17_b6ruc"]
+[ext_resource type="Texture2D" uid="uid://c6vfe8gx6gj5l" path="res://assets/UI/UI-upgradePenHover.png" id="18_155or"]
+
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dwrc3"]
 animations = [{
@@ -132,10 +133,8 @@ animations = [{
 [node name="TURTLE PEN POOL" type="Control" unique_id=1560913267]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 2.0
-offset_top = 7.0
-offset_right = 721.0
-offset_bottom = 1284.0
+offset_right = 720.0
+offset_bottom = 1280.0
 script = ExtResource("4_kjtvk")
 turtle_icon = ExtResource("5_155or")
 turtle_scene = ExtResource("6_xaipn")

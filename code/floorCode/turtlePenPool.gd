@@ -1,0 +1,62 @@
+extends "res://code/floorCode/turtlePenBase.gd"
+
+@export var waterSpeeds: Array[float] = [1.7, 2.5, 2.3, 2.7]
+@onready var waterLines: Array[AnimatedSprite2D] = [$decor/waterLine1, $decor/waterLine2, $decor/waterLine3, $decor/waterLine4]
+
+@onready var kelp1: AnimatedSprite2D = $decor/Kelp1
+@onready var kelp2: AnimatedSprite2D = $decor/Kelp2
+@onready var kelp3: AnimatedSprite2D = $decor/Kelp3
+@onready var kelp4: AnimatedSprite2D = $decor/Kelp4
+
+var directions: Array[int] = []
+
+
+func _ready() -> void:
+	super()
+	turtleType = "sea"
+	kelp1.play("default")
+	kelp2.play("default")
+	kelp3.play("default")
+	kelp4.play("default")
+	
+	for i in waterLines.size():
+		directions.append(1 if i % 2 == 0 else -1)
+		waterLines[i].play("default")
+		
+	for line in waterLines:
+		print(line.name, " width: ", getHalfWidth(line) * 2.0)
+
+func _process(delta: float) -> void:
+	if turtlePen == null or turtlePen.texture == null:
+		return
+	var pen_rect: Rect2 = getPenBounds()
+
+	for i in waterLines.size():
+		var line: AnimatedSprite2D = waterLines[i]
+		var speed: float = waterSpeeds[i] if i < waterSpeeds.size() else 2.0
+		var half_w: float = getHalfWidth(line)
+
+		# Keep the whole sprite inside the pen, not just its center.
+		var min_x: float = pen_rect.position.x + half_w
+		var max_x: float = pen_rect.end.x - half_w
+		if min_x > max_x:  # line is wider than the pen
+			min_x = pen_rect.get_center().x
+			max_x = min_x
+
+		line.global_position.x += speed * directions[i] * 60.0 * delta
+
+		if line.global_position.x >= max_x:
+			line.global_position.x = max_x
+			directions[i] = -1
+		elif line.global_position.x <= min_x:
+			line.global_position.x = min_x
+			directions[i] = 1
+
+
+func getHalfWidth(line: AnimatedSprite2D) -> float:
+	if line.sprite_frames == null:
+		return 0.0
+	var tex: Texture2D = line.sprite_frames.get_frame_texture(line.animation, line.frame)
+	if tex == null:
+		return 0.0
+	return tex.get_size().x * abs(line.global_scale.x) / 2.0

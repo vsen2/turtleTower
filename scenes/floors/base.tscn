@@ -1,0 +1,335 @@
+[gd_scene format=3 uid="uid://c6p5emo4w5smt"]
+
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="1_o52qe"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="2_mtmw6"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="3_v5ey0"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="4_w3k0i"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="5_27y5w"]
+[ext_resource type="Texture2D" uid="uid://bienb3mgb8kkt" path="res://assets/office/office-buttonEel.png" id="6_s7ghs"]
+[ext_resource type="Texture2D" uid="uid://vbf5y8qcc82" path="res://assets/office/office-buttonEelHover.png" id="7_4bap7"]
+[ext_resource type="Texture2D" uid="uid://bim2g8l6ffhjf" path="res://assets/office/office-buttonClawde.png" id="8_4hb7d"]
+[ext_resource type="Texture2D" uid="uid://c086tl8rl1nbf" path="res://assets/office/office-buttonClawdeHover.png" id="9_06uv4"]
+[ext_resource type="Texture2D" uid="uid://csstr4xdtsshl" path="res://assets/office/office-buttonMouse.png" id="10_w6k28"]
+[ext_resource type="Texture2D" uid="uid://v7omyt3l6y0s" path="res://assets/office/office-buttonMouseHover.png" id="11_f2qc4"]
+[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store/store-timer.png" id="12_s3noq"]
+[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store/store-timerHover.png" id="13_vwrko"]
+[ext_resource type="Texture2D" uid="uid://18vappxd303m" path="res://assets/office/office-buttonCoffee.png" id="14_2x7d7"]
+[ext_resource type="Texture2D" uid="uid://ceie3w886pjpj" path="res://assets/office/office-buttonCoffeeHover.png" id="15_rc1ya"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="16_knpdt"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="17_nei43"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="18_woy10"]
+[ext_resource type="Texture2D" uid="uid://bm45jo3j2ew65" path="res://assets/arcade/arcade-text.png" id="19_jydn7"]
+
+[node name="OFFICE" type="Control" unique_id=779344606]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 720.0
+offset_bottom = 1280.0
+
+[node name="lines" type="Control" parent="." unique_id=1426006552]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LineNoBg" type="Sprite2D" parent="lines" unique_id=1380881888]
+position = Vector2(369.87503, 937.3756)
+scale = Vector2(0.38928586, 0.26820475)
+texture = ExtResource("1_o52qe")
+
+[node name="LineNoBg2" type="Sprite2D" parent="lines" unique_id=1149792847]
+position = Vector2(369, 1232)
+scale = Vector2(0.38928586, 0.26820475)
+texture = ExtResource("1_o52qe")
+
+[node name="LineNoBg3" type="Sprite2D" parent="lines" unique_id=39981806]
+position = Vector2(373.87503, 672.3755)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("1_o52qe")
+
+[node name="LineNoBg4" type="Sprite2D" parent="lines" unique_id=1775373742]
+position = Vector2(368.87503, 411.37537)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("1_o52qe")
+
+[node name="LineNoBg5" type="Sprite2D" parent="lines" unique_id=1861678546]
+position = Vector2(373.87503, 147.37512)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("1_o52qe")
+
+[node name="upgradesOffice" type="TextureButton" parent="." unique_id=1534130102]
+layout_mode = 0
+offset_left = 350.99997
+offset_top = 54.0
+offset_right = 1481.0
+offset_bottom = 568.33105
+scale = Vector2(0.14273988, 0.16455439)
+texture_normal = ExtResource("2_mtmw6")
+texture_hover = ExtResource("3_v5ey0")
+
+[node name="OfficeUI" type="Control" parent="." unique_id=1841313357]
+visible = false
+z_index = 200
+anchors_preset = 0
+offset_left = 27.0
+offset_top = 197.0
+offset_right = 723.0
+offset_bottom = 1180.0
+
+[node name="UiUpgradesBg4" type="Sprite2D" parent="OfficeUI" unique_id=1347527746]
+position = Vector2(343, 482)
+scale = Vector2(1.564655, 1.6847825)
+texture = ExtResource("4_w3k0i")
+
+[node name="Upgrades" type="Sprite2D" parent="OfficeUI" unique_id=1786824402]
+z_index = 21
+position = Vector2(181.94205, 94.72266)
+scale = Vector2(0.2630435, 0.28794006)
+texture = ExtResource("5_27y5w")
+
+[node name="upgrade1" type="TextureButton" parent="OfficeUI" unique_id=99061680]
+z_index = 21
+layout_mode = 0
+offset_left = 36.48004
+offset_top = 174.34644
+offset_right = 1342.48
+offset_bottom = 1343.3464
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("6_s7ghs")
+texture_hover = ExtResource("7_4bap7")
+
+[node name="upgrade2" type="TextureButton" parent="OfficeUI" unique_id=1916751476]
+z_index = 21
+layout_mode = 0
+offset_left = 36.94203
+offset_top = 315.72266
+offset_right = 1342.942
+offset_bottom = 1484.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("8_4hb7d")
+texture_hover = ExtResource("9_06uv4")
+
+[node name="upgrade3" type="TextureButton" parent="OfficeUI" unique_id=794012866]
+z_index = 21
+layout_mode = 0
+offset_left = 37.94203
+offset_top = 462.72266
+offset_right = 1343.942
+offset_bottom = 1631.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("10_w6k28")
+texture_hover = ExtResource("11_f2qc4")
+
+[node name="upgrade4" type="TextureButton" parent="OfficeUI" unique_id=1302140032]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 607.72266
+offset_right = 1344.942
+offset_bottom = 1776.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("12_s3noq")
+texture_hover = ExtResource("13_vwrko")
+
+[node name="upgrade5" type="TextureButton" parent="OfficeUI" unique_id=442418658]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 764.72266
+offset_right = 1344.942
+offset_bottom = 1933.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("14_2x7d7")
+texture_hover = ExtResource("15_rc1ya")
+
+[node name="upgrade1Cost" type="Label" parent="OfficeUI" unique_id=599060491]
+z_index = 22
+layout_mode = 0
+offset_left = 195.94202
+offset_top = 185.72266
+offset_right = 322.94202
+offset_bottom = 266.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade1Desc" type="Label" parent="OfficeUI" unique_id=320129421]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 220.72266
+offset_right = 549.942
+offset_bottom = 259.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "More eels for faster Servers"
+
+[node name="upgrade1Value" type="Label" parent="OfficeUI" unique_id=1452024814]
+z_index = 22
+layout_mode = 0
+offset_left = 196.94202
+offset_top = 254.72266
+offset_right = 548.942
+offset_bottom = 293.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade2Cost" type="Label" parent="OfficeUI" unique_id=2027856229]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 319.72266
+offset_right = 324.94202
+offset_bottom = 400.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade2Desc" type="Label" parent="OfficeUI" unique_id=352318940]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 358.72266
+offset_right = 549.942
+offset_bottom = 397.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "CLawde tokens"
+
+[node name="upgrade2Value" type="Label" parent="OfficeUI" unique_id=1185618866]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 394.72266
+offset_right = 551.942
+offset_bottom = 433.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade3Cost" type="Label" parent="OfficeUI" unique_id=1552373343]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 471.72266
+offset_right = 325.94202
+offset_bottom = 552.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade3Desc" type="Label" parent="OfficeUI" unique_id=915043297]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 510.72266
+offset_right = 550.942
+offset_bottom = 549.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Mouse upgrade"
+
+[node name="upgrade3Value" type="Label" parent="OfficeUI" unique_id=893807905]
+z_index = 22
+layout_mode = 0
+offset_left = 200.94202
+offset_top = 546.72266
+offset_right = 552.942
+offset_bottom = 585.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current multiplier: XXX"
+
+[node name="upgrade4Cost" type="Label" parent="OfficeUI" unique_id=1861047498]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 614.72266
+offset_right = 326.94202
+offset_bottom = 695.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX"
+
+[node name="upgrade4Desc" type="Label" parent="OfficeUI" unique_id=180403145]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 653.72266
+offset_right = 554.942
+offset_bottom = 692.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "web app UI upgrade"
+
+[node name="upgrade4Value" type="Label" parent="OfficeUI" unique_id=1788260690]
+z_index = 22
+layout_mode = 0
+offset_left = 201.94202
+offset_top = 689.72266
+offset_right = 553.942
+offset_bottom = 728.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade5Cost" type="Label" parent="OfficeUI" unique_id=687797663]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 774.72266
+offset_right = 330.94202
+offset_bottom = 855.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade5Desc" type="Label" parent="OfficeUI" unique_id=1753967194]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 813.72266
+offset_right = 558.942
+offset_bottom = 852.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Extra Coffee boost"
+
+[node name="upgrade5Value" type="Label" parent="OfficeUI" unique_id=34571347]
+z_index = 22
+layout_mode = 0
+offset_left = 205.94202
+offset_top = 849.72266
+offset_right = 557.942
+offset_bottom = 888.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="xButton" type="TextureButton" parent="OfficeUI" unique_id=103568624]
+layout_mode = 0
+offset_left = 630.0
+offset_top = -14.0
+offset_right = 985.0
+offset_bottom = 327.0
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("16_knpdt")
+texture_hover = ExtResource("17_nei43")
+script = ExtResource("18_woy10")
+
+[node name="ArcadeText" type="Sprite2D" parent="." unique_id=1764492770]
+position = Vector2(170, 87.00001)
+scale = Vector2(0.36215538, 0.37748346)
+texture = ExtResource("19_jydn7")
+
+[connection signal="pressed" from="upgradesOffice" to="." method="onUpgradesOfficePressed"]
+[connection signal="pressed" from="OfficeUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="OfficeUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="OfficeUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="OfficeUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="OfficeUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="OfficeUI/xButton" to="OfficeUI/xButton" method="_onPressed"]

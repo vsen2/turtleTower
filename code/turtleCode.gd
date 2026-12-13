@@ -17,8 +17,8 @@ func _ready() -> void:
 			turtleHat.visible = true
 	else:
 		turtleHat.visible = false
-	# Calculate turtle size BEFORE any positioning,
-	# so _process can clamp correctly on save/load.
+	# Calculate turtle size BEFORE any positioning, 
+	# so _process can clamp correctly on save/load. vb 
 	calculateTurtleSize()
 	pickRandomDirection()
 	sprite.play("default")
@@ -39,6 +39,7 @@ func calculateTurtleSize() -> void:
 		print("calculateTurtleSize: sprite.texture is NULL - radius stays", turtle_radius)
 
 func _process(delta: float) -> void:
+	# moves the turtle around so it can look like it roams the pen around but the turtles have hats
 	if is_assigned_to_store or bounds == Rect2():
 		return
 	var min_x: float = bounds.position.x + turtle_radius
@@ -61,28 +62,21 @@ func _process(delta: float) -> void:
 		direction.x = abs(direction.x)
 	elif global_position.x >= max_x:
 		direction.x = -abs(direction.x)
-	if global_position.y <= min_y:
+	if global_position.y <= min_y: 
 		direction.y = abs(direction.y)
 	elif global_position.y >= max_y:
 		direction.y = -abs(direction.y)
 	global_position.x = clamp(global_position.x, min_x, max_x)
 	global_position.y = clamp(global_position.y, min_y, max_y)
 	if direction.x > 0:
-		sprite.flip_h = true
-		turtleHat.flip_h = true
-		turtleHat.global_position.x = sprite.global_position.x + 57
+		setFacing(true)
 	elif direction.x < 0:
-		sprite.flip_h = false
-		turtleHat.flip_h = false
-		turtleHat.global_position.x = sprite.global_position.x - 59
-
-func setFacing(flip: bool) -> void:
-	sprite.flip_h = flip
-	turtleHat.flip_h = flip
-	if flip:
-		turtleHat.global_position.x = sprite.global_position.x + 57
-	else:
-		turtleHat.global_position.x = sprite.global_position.x - 59
+		setFacing(false)
 		
+# flips the turtle and its hat together by mirroring sprite.scale.x (works at any workerScale)
+func setFacing(flip: bool) -> void:
+	sprite.scale.x = -absf(sprite.scale.x) if flip else absf(sprite.scale.x)
+
+# makes the turtles pick a random direction 
 func pickRandomDirection() -> void:
 	direction = Vector2.RIGHT.rotated(randf_range(0.0, TAU)).normalized()
