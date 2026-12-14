@@ -1,9 +1,28 @@
 [gd_scene format=3 uid="uid://bi64aabwec1w2"]
 
+[ext_resource type="Script" uid="uid://cnms1t7h0w62y" path="res://code/floorCode/GREENHOUSE.gd" id="1_6424r"]
 [ext_resource type="Texture2D" uid="uid://e375qs1krxj3" path="res://assets/greenhouse/background.png" id="2_uxbyo"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="3_kycwq"]
 [ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="4_i1koc"]
+[ext_resource type="Texture2D" uid="uid://c35147fg4n628" path="res://assets/greenhouse/wateringCan.png" id="5_pibvj"]
 [ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="5_yux3a"]
+[ext_resource type="Script" uid="uid://bogc4yhhd6c1j" path="res://code/workstationCode/wateringCan.gd" id="6_7qprh"]
+[ext_resource type="Texture2D" uid="uid://bvbk0jr2g8vso" path="res://assets/greenhouse/flowerPot.png" id="7_8lqc2"]
+[ext_resource type="Texture2D" uid="uid://bcccy4gjclgsp" path="res://assets/greenhouse/light.png" id="7_i1koc"]
+[ext_resource type="Script" uid="uid://ynte88gkcslh" path="res://code/workstationAdjacentCode/pot.gd" id="8_kycwq"]
+[ext_resource type="Texture2D" uid="uid://bkmdkfj1e37m4" path="res://assets/greenhouse/growLamp.png" id="8_yux3a"]
+[ext_resource type="Texture2D" uid="uid://dfqkfokb8fmfx" path="res://assets/greenhouse/plant1.png" id="9_i1koc"]
+[ext_resource type="Texture2D" uid="uid://dj3desoh527b4" path="res://assets/greenhouse/plant2.png" id="10_yux3a"]
+[ext_resource type="Texture2D" uid="uid://deve0ohfvwjcn" path="res://assets/greenhouse/plant3.png" id="11_e32xd"]
+[ext_resource type="Texture2D" uid="uid://bxskd1fx2h58f" path="res://assets/greenhouse/seed.png" id="11_yux3a"]
+[ext_resource type="Texture2D" uid="uid://bnfyjg1hl27w3" path="res://assets/greenhouse/plant4.png" id="12_y0fn4"]
+[ext_resource type="Texture2D" uid="uid://drhm8mjt4af7f" path="res://assets/greenhouse/plant5.png" id="13_hwncb"]
+[ext_resource type="Texture2D" uid="uid://dwxh0hr0lgmvo" path="res://assets/greenhouse/flower1.png" id="14_fiyno"]
+[ext_resource type="Texture2D" uid="uid://ov701af2e3e7" path="res://assets/greenhouse/flower2.png" id="15_6y6j7"]
+[ext_resource type="Texture2D" uid="uid://c8k7e4syw7ils" path="res://assets/greenhouse/flower3.png" id="16_11tut"]
+[ext_resource type="Texture2D" uid="uid://ceimwuaiyx4c5" path="res://assets/greenhouse/orangeAura.png" id="16_e32xd"]
+[ext_resource type="Texture2D" uid="uid://mjsi7ayhg5qi" path="res://assets/greenhouse/greenAura.png" id="18_y0fn4"]
+[ext_resource type="Texture2D" uid="uid://bkmv74uutvryi" path="res://assets/greenhouse/pinkAura.png" id="20_hwncb"]
 [ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="21_h62qv"]
 [ext_resource type="Texture2D" uid="uid://bk4fiqbl2x2ao" path="res://assets/greenhouse/text-greenhouse.png" id="21_ih53n"]
 [ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="22_7rgwr"]
@@ -21,13 +40,19 @@
 [ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="34_q7ut7"]
 [ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="35_ncawy"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6snss"]
+size = Vector2(502.91504, 485.58884)
+
 [node name="GREENHOUSE" type="Control" unique_id=779344606]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 724.0
-offset_bottom = 1284.0
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 733.0
+offset_bottom = 1292.0
+script = ExtResource("1_6424r")
+worker_offset = Vector2(0, -25)
+buttonOffset = Vector2(-280, -120)
 
 [node name="TextGreenhouse" type="Sprite2D" parent="." unique_id=772341056]
 position = Vector2(174, 71)
@@ -69,17 +94,135 @@ position = Vector2(373.87503, 147.37512)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("3_kycwq")
 
-[node name="upgradesArcade" type="TextureButton" parent="." unique_id=1534130102]
+[node name="WateringCan" type="Sprite2D" parent="." unique_id=1212332384]
+position = Vector2(638, 355.00003)
+scale = Vector2(0.13106073, 0.12851015)
+texture = ExtResource("5_pibvj")
+offset = Vector2(-0.28, 0)
+script = ExtResource("6_7qprh")
+
+[node name="Light" type="Sprite2D" parent="WateringCan" unique_id=2048072468]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0.03137255)
+position = Vector2(-3235.1416, -490.23425)
+scale = Vector2(3.5112197, 1.9706362)
+texture = ExtResource("7_i1koc")
+
+[node name="GrowLamp" type="Sprite2D" parent="WateringCan" unique_id=1725653415]
+visible = false
+position = Vector2(-4707.7417, -1330.6343)
+rotation = -0.1972222
+scale = Vector2(0.9406416, 1.0255907)
+texture = ExtResource("8_yux3a")
+
+[node name="pot1" type="Sprite2D" parent="WateringCan" unique_id=1667391798]
+z_index = 2
+position = Vector2(-831.6756, 15.562824)
+scale = Vector2(0.9406416, 1.0255907)
+texture = ExtResource("7_8lqc2")
+script = ExtResource("8_kycwq")
+
+[node name="Seed" type="Sprite2D" parent="WateringCan/pot1" unique_id=1748991883]
+visible = false
+position = Vector2(8.111328, -796.6688)
+scale = Vector2(0.4345413, 0.33303902)
+texture = ExtResource("11_yux3a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WateringCan/pot1" unique_id=1202603036]
+position = Vector2(8.112305, 15.174805)
+shape = SubResource("RectangleShape2D_6snss")
+
+[node name="Plant1" type="Sprite2D" parent="WateringCan/pot1" unique_id=638252876]
+visible = false
+position = Vector2(-4, -228)
+texture = ExtResource("9_i1koc")
+
+[node name="Plant2" type="Sprite2D" parent="WateringCan/pot1" unique_id=1521601918]
+visible = false
+position = Vector2(-55, -291)
+texture = ExtResource("10_yux3a")
+
+[node name="Plant3" type="Sprite2D" parent="WateringCan/pot1" unique_id=1857193163]
+visible = false
+position = Vector2(-12, -378)
+texture = ExtResource("11_e32xd")
+
+[node name="Plant4" type="Sprite2D" parent="WateringCan/pot1" unique_id=575897444]
+visible = false
+position = Vector2(8.111431, -432.4775)
+scale = Vector2(1.0740764, 1.1720353)
+texture = ExtResource("12_y0fn4")
+
+[node name="Plant5" type="Sprite2D" parent="WateringCan/pot1" unique_id=188280696]
+visible = false
+position = Vector2(-37, -488)
+texture = ExtResource("13_hwncb")
+
+[node name="Flowers" type="Control" parent="WateringCan/pot1/Plant5" unique_id=660702995]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 37.0
+offset_top = 488.0
+offset_right = 77.0
+offset_bottom = 528.0
+metadata/_edit_use_anchors_ = true
+
+[node name="OrangeAura" type="Sprite2D" parent="WateringCan/pot1/Plant5/Flowers" unique_id=988128309]
+visible = false
+position = Vector2(-81.11522, -713.20844)
+scale = Vector2(1.2812344, 1.271398)
+texture = ExtResource("16_e32xd")
+
+[node name="Flower1" type="Sprite2D" parent="WateringCan/pot1/Plant5/Flowers" unique_id=782557959]
+visible = false
+position = Vector2(-73.00374, -751.1449)
+scale = Vector2(1.2467638, 1.2078159)
+texture = ExtResource("14_fiyno")
+
+[node name="GreenAura" type="Sprite2D" parent="WateringCan/pot1/Plant5/Flowers" unique_id=1501221646]
+visible = false
+position = Vector2(-105.45024, -804.2561)
+scale = Vector2(1.0942942, 1.0722715)
+texture = ExtResource("18_y0fn4")
+
+[node name="Flower2" type="Sprite2D" parent="WateringCan/pot1/Plant5/Flowers" unique_id=1013907850]
+visible = false
+position = Vector2(-105.45016, -811.8435)
+scale = Vector2(1.6534481, 1.5253838)
+texture = ExtResource("15_6y6j7")
+
+[node name="PinkAura" type="Sprite2D" parent="WateringCan/pot1/Plant5/Flowers" unique_id=357551572]
+visible = false
+position = Vector2(-64.89238, -735.9703)
+scale = Vector2(1.0491257, 1.0486314)
+texture = ExtResource("20_hwncb")
+
+[node name="Flower3" type="Sprite2D" parent="WateringCan/pot1/Plant5/Flowers" unique_id=1721998453]
+visible = false
+position = Vector2(-89.22682, -789.0817)
+scale = Vector2(1.5746732, 1.4343101)
+texture = ExtResource("16_11tut")
+
+[node name="growthTimer" type="Label" parent="WateringCan/pot1" unique_id=1604906683]
+offset_left = -105.44983
+offset_top = 45.523926
+offset_right = 114.55017
+offset_bottom = 182.52393
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "200s"
+
+[node name="upgradesGreenhouse" type="TextureButton" parent="." unique_id=1534130102]
 layout_mode = 0
-offset_left = 342.0
+offset_left = 334.0
 offset_top = 37.0
-offset_right = 1472.0
+offset_right = 1464.0
 offset_bottom = 551.33105
 scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("4_i1koc")
 texture_hover = ExtResource("5_yux3a")
 
-[node name="greenhouseUI" type="Control" parent="." unique_id=1841313357]
+[node name="GreenhouseUI" type="Control" parent="." unique_id=1841313357]
 visible = false
 z_index = 200
 anchors_preset = 0
@@ -88,18 +231,18 @@ offset_top = 197.0
 offset_right = 723.0
 offset_bottom = 1180.0
 
-[node name="UiUpgradesBg4" type="Sprite2D" parent="greenhouseUI" unique_id=1347527746]
+[node name="UiUpgradesBg4" type="Sprite2D" parent="GreenhouseUI" unique_id=1347527746]
 position = Vector2(343, 482)
 scale = Vector2(1.564655, 1.6847825)
 texture = ExtResource("21_h62qv")
 
-[node name="Upgrades" type="Sprite2D" parent="greenhouseUI" unique_id=1786824402]
+[node name="Upgrades" type="Sprite2D" parent="GreenhouseUI" unique_id=1786824402]
 z_index = 21
 position = Vector2(181.94205, 94.72266)
 scale = Vector2(0.2630435, 0.28794006)
 texture = ExtResource("22_7rgwr")
 
-[node name="upgrade1" type="TextureButton" parent="greenhouseUI" unique_id=99061680]
+[node name="upgrade1" type="TextureButton" parent="GreenhouseUI" unique_id=99061680]
 z_index = 21
 layout_mode = 0
 offset_left = 36.48004
@@ -110,7 +253,7 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("23_40gbq")
 texture_hover = ExtResource("24_w547e")
 
-[node name="upgrade2" type="TextureButton" parent="greenhouseUI" unique_id=1916751476]
+[node name="upgrade2" type="TextureButton" parent="GreenhouseUI" unique_id=1916751476]
 z_index = 21
 layout_mode = 0
 offset_left = 36.94203
@@ -121,7 +264,7 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("25_meqdl")
 texture_hover = ExtResource("26_jllyf")
 
-[node name="upgrade3" type="TextureButton" parent="greenhouseUI" unique_id=794012866]
+[node name="upgrade3" type="TextureButton" parent="GreenhouseUI" unique_id=794012866]
 z_index = 21
 layout_mode = 0
 offset_left = 37.94203
@@ -132,7 +275,7 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("27_fugbu")
 texture_hover = ExtResource("28_8asgy")
 
-[node name="upgrade4" type="TextureButton" parent="greenhouseUI" unique_id=1302140032]
+[node name="upgrade4" type="TextureButton" parent="GreenhouseUI" unique_id=1302140032]
 z_index = 21
 layout_mode = 0
 offset_left = 38.94203
@@ -143,7 +286,7 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("29_av56m")
 texture_hover = ExtResource("30_b4xmx")
 
-[node name="upgrade5" type="TextureButton" parent="greenhouseUI" unique_id=442418658]
+[node name="upgrade5" type="TextureButton" parent="GreenhouseUI" unique_id=442418658]
 z_index = 21
 layout_mode = 0
 offset_left = 38.94203
@@ -154,7 +297,7 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("31_sttmm")
 texture_hover = ExtResource("32_ffhu1")
 
-[node name="upgrade1Cost" type="Label" parent="greenhouseUI" unique_id=599060491]
+[node name="upgrade1Cost" type="Label" parent="GreenhouseUI" unique_id=599060491]
 z_index = 22
 layout_mode = 0
 offset_left = 195.94202
@@ -166,7 +309,7 @@ theme_override_font_sizes/font_size = 28
 text = "Cost: XXX
 "
 
-[node name="upgrade1Desc" type="Label" parent="greenhouseUI" unique_id=320129421]
+[node name="upgrade1Desc" type="Label" parent="GreenhouseUI" unique_id=320129421]
 z_index = 22
 layout_mode = 0
 offset_left = 197.94202
@@ -175,9 +318,9 @@ offset_right = 549.942
 offset_bottom = 259.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Faster turtle games"
+text = "Faster worker speed"
 
-[node name="upgrade1Value" type="Label" parent="greenhouseUI" unique_id=1452024814]
+[node name="upgrade1Value" type="Label" parent="GreenhouseUI" unique_id=1452024814]
 z_index = 22
 layout_mode = 0
 offset_left = 196.94202
@@ -188,7 +331,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Current speed: XXX"
 
-[node name="upgrade2Cost" type="Label" parent="greenhouseUI" unique_id=2027856229]
+[node name="upgrade2Cost" type="Label" parent="GreenhouseUI" unique_id=2027856229]
 z_index = 22
 layout_mode = 0
 offset_left = 197.94202
@@ -200,7 +343,7 @@ theme_override_font_sizes/font_size = 28
 text = "Cost: XXX
 "
 
-[node name="upgrade2Desc" type="Label" parent="greenhouseUI" unique_id=352318940]
+[node name="upgrade2Desc" type="Label" parent="GreenhouseUI" unique_id=352318940]
 z_index = 22
 layout_mode = 0
 offset_left = 197.94202
@@ -209,9 +352,9 @@ offset_right = 549.942
 offset_bottom = 397.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Turbo buttons"
+text = "chance of rare plant"
 
-[node name="upgrade2Value" type="Label" parent="greenhouseUI" unique_id=1185618866]
+[node name="upgrade2Value" type="Label" parent="GreenhouseUI" unique_id=1185618866]
 z_index = 22
 layout_mode = 0
 offset_left = 199.94202
@@ -222,7 +365,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Current bonus: XXX"
 
-[node name="upgrade3Cost" type="Label" parent="greenhouseUI" unique_id=1552373343]
+[node name="upgrade3Cost" type="Label" parent="GreenhouseUI" unique_id=1552373343]
 z_index = 22
 layout_mode = 0
 offset_left = 198.94202
@@ -234,7 +377,7 @@ theme_override_font_sizes/font_size = 28
 text = "Cost: XXX
 "
 
-[node name="upgrade3Desc" type="Label" parent="greenhouseUI" unique_id=915043297]
+[node name="upgrade3Desc" type="Label" parent="GreenhouseUI" unique_id=915043297]
 z_index = 22
 layout_mode = 0
 offset_left = 198.94202
@@ -243,9 +386,9 @@ offset_right = 550.942
 offset_bottom = 549.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "High streak score"
+text = "Grow light speedup"
 
-[node name="upgrade3Value" type="Label" parent="greenhouseUI" unique_id=893807905]
+[node name="upgrade3Value" type="Label" parent="GreenhouseUI" unique_id=893807905]
 z_index = 22
 layout_mode = 0
 offset_left = 200.94202
@@ -256,7 +399,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Current multiplier: XXX"
 
-[node name="upgrade4Cost" type="Label" parent="greenhouseUI" unique_id=1861047498]
+[node name="upgrade4Cost" type="Label" parent="GreenhouseUI" unique_id=1861047498]
 z_index = 22
 layout_mode = 0
 offset_left = 199.94202
@@ -267,7 +410,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Cost: XXX"
 
-[node name="upgrade4Desc" type="Label" parent="greenhouseUI" unique_id=180403145]
+[node name="upgrade4Desc" type="Label" parent="GreenhouseUI" unique_id=180403145]
 z_index = 22
 layout_mode = 0
 offset_left = 199.94202
@@ -276,9 +419,10 @@ offset_right = 554.942
 offset_bottom = 692.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Energy drinks"
+text = "fertilizer
+"
 
-[node name="upgrade4Value" type="Label" parent="greenhouseUI" unique_id=1788260690]
+[node name="upgrade4Value" type="Label" parent="GreenhouseUI" unique_id=1788260690]
 z_index = 22
 layout_mode = 0
 offset_left = 201.94202
@@ -289,7 +433,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Caffeine Level: XXX"
 
-[node name="upgrade4Value2" type="Label" parent="greenhouseUI" unique_id=1483677126]
+[node name="upgrade4Value2" type="Label" parent="GreenhouseUI" unique_id=1483677126]
 z_index = 22
 layout_mode = 0
 offset_left = 202.0
@@ -300,7 +444,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 text = "Earnings + (CaffeineMultiplier/200)%"
 
-[node name="upgrade5Cost" type="Label" parent="greenhouseUI" unique_id=687797663]
+[node name="upgrade5Cost" type="Label" parent="GreenhouseUI" unique_id=687797663]
 z_index = 22
 layout_mode = 0
 offset_left = 203.94202
@@ -312,7 +456,7 @@ theme_override_font_sizes/font_size = 28
 text = "Cost: XXX
 "
 
-[node name="upgrade5Desc" type="Label" parent="greenhouseUI" unique_id=1753967194]
+[node name="upgrade5Desc" type="Label" parent="GreenhouseUI" unique_id=1753967194]
 z_index = 22
 layout_mode = 0
 offset_left = 203.94202
@@ -321,9 +465,9 @@ offset_right = 558.942
 offset_bottom = 852.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "More games"
+text = "More pots."
 
-[node name="upgrade5Value" type="Label" parent="greenhouseUI" unique_id=34571347]
+[node name="upgrade5Value" type="Label" parent="GreenhouseUI" unique_id=34571347]
 z_index = 22
 layout_mode = 0
 offset_left = 205.94202
@@ -334,7 +478,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Current Library: XXX"
 
-[node name="xButton" type="TextureButton" parent="greenhouseUI" unique_id=103568624]
+[node name="xButton" type="TextureButton" parent="GreenhouseUI" unique_id=103568624]
 layout_mode = 0
 offset_left = 630.0
 offset_top = -14.0
@@ -345,10 +489,10 @@ texture_normal = ExtResource("33_ghdfn")
 texture_hover = ExtResource("34_q7ut7")
 script = ExtResource("35_ncawy")
 
-[connection signal="pressed" from="upgradesArcade" to="." method="onUpgradesArcadePressed"]
-[connection signal="pressed" from="greenhouseUI/upgrade1" to="." method="onUpgrade1Pressed"]
-[connection signal="pressed" from="greenhouseUI/upgrade2" to="." method="onUpgrade2Pressed"]
-[connection signal="pressed" from="greenhouseUI/upgrade3" to="." method="onUpgrade3Pressed"]
-[connection signal="pressed" from="greenhouseUI/upgrade4" to="." method="onUpgrade4Pressed"]
-[connection signal="pressed" from="greenhouseUI/upgrade5" to="." method="onUpgrade5Pressed"]
-[connection signal="pressed" from="greenhouseUI/xButton" to="greenhouseUI/xButton" method="_onPressed"]
+[connection signal="pressed" from="upgradesGreenhouse" to="." method="onUpgradesGreenhousePressed"]
+[connection signal="pressed" from="GreenhouseUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="GreenhouseUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="GreenhouseUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="GreenhouseUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="GreenhouseUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="GreenhouseUI/xButton" to="GreenhouseUI/xButton" method="_onPressed"]

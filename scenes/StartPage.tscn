@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://ci4t6q8l0p7ej" path="res://assets/turtles/turtle-icon.png" id="5_67p1w"]
 [ext_resource type="Texture2D" uid="uid://dmb6alalsw8sm" path="res://assets/UI/UI-turtleTower.png" id="6_bfwpr"]
 [ext_resource type="Script" uid="uid://b6su2vlbr73pb" path="res://code/mainGameCode/startButton.gd" id="6_g252b"]
-[ext_resource type="Texture2D" uid="uid://bxpwc4jve7j2w" path="res://assets/UI/UI-madeByVictor.png" id="7_8g068"]
 
 [node name="Node2D" type="Node2D" unique_id=681850459]
 
@@ -31,13 +30,17 @@ scale = Vector2(0.30668908, 0.31066367)
 texture = ExtResource("5_67p1w")
 
 [node name="TurtleTower" type="Sprite2D" parent="." unique_id=897915445]
-position = Vector2(424, 296)
+position = Vector2(405.00003, 289)
 scale = Vector2(0.5152672, 0.48545766)
 texture = ExtResource("6_bfwpr")
 
-[node name="2026102310yKleki" type="Sprite2D" parent="." unique_id=2030652760]
-position = Vector2(547, 1267)
-scale = Vector2(0.1976554, 0.19482464)
-texture = ExtResource("7_8g068")
+[node name="credits" type="Label" parent="." unique_id=12861864]
+offset_left = 492.0
+offset_top = 1242.0
+offset_right = 715.0
+offset_bottom = 1276.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 33
+text = "Made by: Victor"
 
 [connection signal="pressed" from="Button" to="Button" method="onButtonPressed"]

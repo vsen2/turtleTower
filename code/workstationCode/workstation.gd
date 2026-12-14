@@ -44,7 +44,7 @@ func createUnlockButton() -> void:
 	unlockButton.ignore_texture_size = true
 	unlockButton.stretch_mode = TextureButton.STRETCH_SCALE
 	unlockButton.custom_minimum_size = Vector2(100, 100)
-	unlockButton.size = Vector2(100, 100)
+	unlockButton.size = Vector2(100, 100) 
 	add_child(unlockButton)
 	unlockButton.global_position = (global_position + buttonOffset)
 	#print("globalpos" + str(global_position) + " " + str(buttonOffset))
@@ -121,7 +121,7 @@ func createUnlockCostLabel() -> void: # creates an unlock cost label
 	unlockCostLabel.name = "unlockCostLabel"
 	unlockCostLabel.text = "Cost: %s" % GameManager.coinCount(unlockCost)
 	unlockCostLabel.top_level = true
-	unlockCostLabel.global_position.x = global_position.x + buttonOffset.x - 7
+	unlockCostLabel.global_position.x = global_position.x + buttonOffset.x + 2
 	unlockCostLabel.global_position.y = global_position.y + buttonOffset.y - 40
 	unlockCostLabel.z_index = 100
 	unlockCostLabel.add_theme_color_override("font_color", Color(0.0, 0.0, 0.0, 1.0)) # color

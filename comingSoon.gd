@@ -31,7 +31,7 @@ upgrades
 2. rare seeds - more money
 3. sun lamp and upgrades 1.25x money affter first purchases helps grow speed
 4. fancier pots - maybe add a design on them? 1.25x money multipler per level
-5. extra plants for potting - levelMultiplier
+5. extra plants for potting - levelMultiplier   
 
 hats: flower pot hat (has magic version), bee hat, leaf hat
 

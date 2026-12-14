@@ -51,22 +51,22 @@ func _process(delta: float) -> void:
 			var floor_mult: float = floor_node.getFloorMultiplier() if floor_node and floor_node.has_method("getFloorMultiplier") else 1.0
 			var earned: float = amountEarned * floor_mult
 			GameManager.addCoins(earned)
-			GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), get_parent().global_position + Vector2(-100,200), Color.WEB_GREEN, 25)
+			GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), get_parent().global_position + Vector2(-100,-70), Color.WEB_GREEN, 25)
 			if tips > 0:
 				var tip_earned: float = earned * (tips / 100.0)
 				GameManager.addCoins(tip_earned)
-				GameManager.spawnFloatingLabel(self, "+$%s tips" % GameManager.coinCount(tip_earned), get_parent().global_position + Vector2(-100,220), Color.LIGHT_GREEN, 25)
+				GameManager.spawnFloatingLabel(self, "+$%s tips" % GameManager.coinCount(tip_earned), get_parent().global_position + Vector2(-100,-50), Color.LIGHT_GREEN, 25)
 			madeMoney = true
 		elif global_position.x < 180:
 			var tween := create_tween()
 			tween.tween_property(pizzaBase, "modulate", Color(0.878, 0.643, 0.171, 1.0), 2.0)
-			tween.tween_property(cheese, "modulate", Color(0.931, 0.794, 0.3, 1.0), 2.0)
+			tween.tween_property(cheese, "modulate", Color(0.872, 0.839, 0.621, 1.0), 2.0)
 		elif global_position.x < 300:
 			showToppings()
 		elif global_position.x < 400:
 			cheese.visible = true # this makes sauce visibile 
 		elif global_position.x < 450:
-			sauce.visible = true # this makes the sauce visi
+			sauce.visible = true # this makes the sauce visible
 		
 		
 		

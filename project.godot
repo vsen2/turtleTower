@@ -29,6 +29,10 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[gui]
+
+theme/custom_font="uid://t5k6i0tuhrsx"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
