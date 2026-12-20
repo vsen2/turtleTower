@@ -25,18 +25,18 @@
 [ext_resource type="Texture2D" uid="uid://bkmv74uutvryi" path="res://assets/greenhouse/pinkAura.png" id="20_hwncb"]
 [ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="21_h62qv"]
 [ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="22_7rgwr"]
-[ext_resource type="Texture2D" uid="uid://wj81ld6nutlt" path="res://assets/arcade/button-gamer.png" id="23_40gbq"]
-[ext_resource type="Texture2D" uid="uid://c33726q263ogw" path="res://assets/arcade/button-gamerHover.png" id="24_w547e"]
-[ext_resource type="Texture2D" uid="uid://dyv572m5p4l4r" path="res://assets/arcade/button-turbo.png" id="25_meqdl"]
-[ext_resource type="Texture2D" uid="uid://bxtjny0y02rer" path="res://assets/arcade/button-turboHover.png" id="26_jllyf"]
-[ext_resource type="Texture2D" uid="uid://ijbj0kqyv3f2" path="res://assets/arcade/button-combo.png" id="27_fugbu"]
-[ext_resource type="Texture2D" uid="uid://2ehhe1d6an4b" path="res://assets/arcade/button-comboHover.png" id="28_8asgy"]
-[ext_resource type="Texture2D" uid="uid://dssxi6rlu1h1u" path="res://assets/arcade/button-energyDrinks.png" id="29_av56m"]
-[ext_resource type="Texture2D" uid="uid://c5qb3t3ttwyyk" path="res://assets/arcade/button-energyDrinksHover.png" id="30_b4xmx"]
-[ext_resource type="Texture2D" uid="uid://cxaerq51nj16f" path="res://assets/arcade/button-gameLibrary1.png" id="31_sttmm"]
-[ext_resource type="Texture2D" uid="uid://dqx8070cg7l3v" path="res://assets/arcade/button-gameLibrary.png" id="32_ffhu1"]
+[ext_resource type="Texture2D" uid="uid://d4a07son86dqf" path="res://assets/store/store-speedyTurtle.png" id="26_i1koc"]
+[ext_resource type="Texture2D" uid="uid://bnjwv8r8p11qm" path="res://assets/store/store-speedyTurtleHover.png" id="27_yux3a"]
+[ext_resource type="Texture2D" uid="uid://bwe2am23fqe6j" path="res://assets/greenhouse/button-rarePlant.png" id="28_e32xd"]
+[ext_resource type="Texture2D" uid="uid://dt0qm1eilx0cb" path="res://assets/greenhouse/button-rarePlantHover.png" id="29_y0fn4"]
+[ext_resource type="Texture2D" uid="uid://063e143efwkm" path="res://assets/greenhouse/button-lamp.png" id="30_hwncb"]
+[ext_resource type="Texture2D" uid="uid://b1shsrecc8ipc" path="res://assets/greenhouse/button-lampHover.png" id="31_fiyno"]
+[ext_resource type="Texture2D" uid="uid://c7mrd3gibeis4" path="res://assets/greenhouse/button-fertilizer.png" id="32_6y6j7"]
+[ext_resource type="Texture2D" uid="uid://bgw3haak73tnj" path="res://assets/greenhouse/button-fertilizerHover.png" id="33_11tut"]
 [ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="33_ghdfn"]
+[ext_resource type="Texture2D" uid="uid://bax31b50vl6c8" path="res://assets/greenhouse/button-morePots.png" id="34_d3i65"]
 [ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="34_q7ut7"]
+[ext_resource type="Texture2D" uid="uid://6tnwbt1rw4bv" path="res://assets/greenhouse/button-morePotsHover.png" id="35_aqu0r"]
 [ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="35_ncawy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6snss"]
@@ -5751,10 +5751,10 @@ text = "ON/OFF"
 
 [node name="upgradesGreenhouse" type="TextureButton" parent="." unique_id=1534130102]
 layout_mode = 0
-offset_left = 348.0
-offset_top = 41.0
-offset_right = 1478.0
-offset_bottom = 555.33105
+offset_left = 353.0
+offset_top = 36.0
+offset_right = 1483.0
+offset_bottom = 509.0
 scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("4_i1koc")
 texture_hover = ExtResource("5_yux3a")
@@ -5787,8 +5787,8 @@ offset_top = 174.34644
 offset_right = 1342.48
 offset_bottom = 1343.3464
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("23_40gbq")
-texture_hover = ExtResource("24_w547e")
+texture_normal = ExtResource("26_i1koc")
+texture_hover = ExtResource("27_yux3a")
 
 [node name="upgrade2" type="TextureButton" parent="GreenhouseUI" unique_id=1916751476]
 z_index = 21
@@ -5798,8 +5798,8 @@ offset_top = 315.72266
 offset_right = 1342.942
 offset_bottom = 1484.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("25_meqdl")
-texture_hover = ExtResource("26_jllyf")
+texture_normal = ExtResource("28_e32xd")
+texture_hover = ExtResource("29_y0fn4")
 
 [node name="upgrade3" type="TextureButton" parent="GreenhouseUI" unique_id=794012866]
 z_index = 21
@@ -5809,8 +5809,8 @@ offset_top = 462.72266
 offset_right = 1343.942
 offset_bottom = 1631.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("27_fugbu")
-texture_hover = ExtResource("28_8asgy")
+texture_normal = ExtResource("30_hwncb")
+texture_hover = ExtResource("31_fiyno")
 
 [node name="upgrade4" type="TextureButton" parent="GreenhouseUI" unique_id=1302140032]
 z_index = 21
@@ -5820,8 +5820,8 @@ offset_top = 607.72266
 offset_right = 1344.942
 offset_bottom = 1776.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("29_av56m")
-texture_hover = ExtResource("30_b4xmx")
+texture_normal = ExtResource("32_6y6j7")
+texture_hover = ExtResource("33_11tut")
 
 [node name="upgrade5" type="TextureButton" parent="GreenhouseUI" unique_id=442418658]
 z_index = 21
@@ -5831,8 +5831,8 @@ offset_top = 764.72266
 offset_right = 1344.942
 offset_bottom = 1933.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("31_sttmm")
-texture_hover = ExtResource("32_ffhu1")
+texture_normal = ExtResource("34_d3i65")
+texture_hover = ExtResource("35_aqu0r")
 
 [node name="upgrade1Cost" type="Label" parent="GreenhouseUI" unique_id=599060491]
 z_index = 22

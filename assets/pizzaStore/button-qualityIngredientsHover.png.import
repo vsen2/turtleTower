@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjvdjrc8fssp1"
-path="res://.godot/imported/2026_12_19_0y8_Kleki (3).png-370f9918a4131a14b9947ca5f84d32e6.ctex"
+uid="uid://8bs8o7hnqlkg"
+path="res://.godot/imported/button-qualityIngredientsHover.png-ae8680307453d4d56bf5fcf803931ed3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pizzaStore/2026_12_19_0y8_Kleki (3).png"
-dest_files=["res://.godot/imported/2026_12_19_0y8_Kleki (3).png-370f9918a4131a14b9947ca5f84d32e6.ctex"]
+source_file="res://assets/pizzaStore/button-qualityIngredientsHover.png"
+dest_files=["res://.godot/imported/button-qualityIngredientsHover.png-ae8680307453d4d56bf5fcf803931ed3.ctex"]
 
 [params]
 

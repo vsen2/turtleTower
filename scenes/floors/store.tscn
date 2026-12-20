@@ -100,7 +100,7 @@ position = Vector2(360.90628, 1126.375)
 scale = Vector2(0.44662318, 0.25138354)
 texture = ExtResource("47_vny5k")
 script = ExtResource("48_8lcmr")
-baseCost = 160
+baseCost = 15625
 
 [node name="timer_label" type="Label" parent="CashRegister4" unique_id=129812785]
 offset_left = 614.4659

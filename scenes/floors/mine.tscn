@@ -161,6 +161,7 @@ position = Vector2(339.84503, 277.1003)
 scale = Vector2(0.47093242, 0.21574041)
 texture = ExtResource("22_bfu41")
 script = ExtResource("23_y57op")
+baseCost = 5
 
 [node name="rock" type="AnimatedSprite2D" parent="TrainTracks1" unique_id=201378433]
 z_index = 15
@@ -184,7 +185,7 @@ position = Vector2(337.84503, 554.1003)
 scale = Vector2(0.47093242, 0.21574041)
 texture = ExtResource("22_bfu41")
 script = ExtResource("23_y57op")
-baseCost = 40
+baseCost = 25
 
 [node name="rock" type="AnimatedSprite2D" parent="TrainTracks2" unique_id=1270267395]
 z_index = 15
@@ -208,7 +209,7 @@ position = Vector2(348.84503, 850.1004)
 scale = Vector2(0.47093242, 0.21574041)
 texture = ExtResource("22_bfu41")
 script = ExtResource("23_y57op")
-baseCost = 80
+baseCost = 625
 
 [node name="rock" type="AnimatedSprite2D" parent="TrainTracks3" unique_id=1923985065]
 z_index = 15
@@ -232,7 +233,7 @@ position = Vector2(342.84503, 1134.4536)
 scale = Vector2(0.47093242, 0.21574041)
 texture = ExtResource("22_bfu41")
 script = ExtResource("23_y57op")
-baseCost = 160
+baseCost = 15625
 
 [node name="rock" type="AnimatedSprite2D" parent="TrainTracks4" unique_id=1512161757]
 z_index = 15

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fm6pxiyrcn5u"
-path="res://.godot/imported/2026_12_19_0yb_Kleki.png-245bede878c445bce3a9f5087dd8741c.ctex"
+uid="uid://c1qbd51tauxjo"
+path="res://.godot/imported/button-tipsRate.png-521e6f0ee7f750d4f086c9a671a8b8ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pizzaStore/2026_12_19_0yb_Kleki.png"
-dest_files=["res://.godot/imported/2026_12_19_0yb_Kleki.png-245bede878c445bce3a9f5087dd8741c.ctex"]
+source_file="res://assets/pizzaStore/button-tipsRate.png"
+dest_files=["res://.godot/imported/button-tipsRate.png-521e6f0ee7f750d4f086c9a671a8b8ed.ctex"]
 
 [params]
 

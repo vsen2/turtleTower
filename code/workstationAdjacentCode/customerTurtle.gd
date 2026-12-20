@@ -15,7 +15,7 @@ extends Area2D
 var target_x: float = 0.0
 var reached_target: bool = false
 var earned_money: bool = false
-var baseSpeed: float = 300.0 # speedy turtles measured for delta screen referesg rate
+var baseSpeed: float = 300.0 # speedy turtles measured for delta screen referesg rate also for resetting the speed in the ice cream store after the tu
 
 # ICE CREAM SPECIFIC STUFF
 var iceCreamShopper: bool = false

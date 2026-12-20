@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5fv1skv1idlj"
-path="res://.godot/imported/2026_12_19_0y6_Kleki (1).png-ad2016a715158f495087b8b46f440e8c.ctex"
+uid="uid://batiudp76y4om"
+path="res://.godot/imported/button-beltSpeed.png-6941f7ad1c6adaafa74cdd56a0cd260f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pizzaStore/2026_12_19_0y6_Kleki (1).png"
-dest_files=["res://.godot/imported/2026_12_19_0y6_Kleki (1).png-ad2016a715158f495087b8b46f440e8c.ctex"]
+source_file="res://assets/pizzaStore/button-beltSpeed.png"
+dest_files=["res://.godot/imported/button-beltSpeed.png-6941f7ad1c6adaafa74cdd56a0cd260f.ctex"]
 
 [params]
 

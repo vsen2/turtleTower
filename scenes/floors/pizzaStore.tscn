@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://qe43wwf08o8u"]
 
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://batiudp76y4om" path="res://assets/pizzaStore/button-beltSpeed.png" id="17_0k1ct"]
+[ext_resource type="Texture2D" uid="uid://c5fv1skv1idlj" path="res://assets/pizzaStore/button-beltSpeedHover.png" id="18_x3rt8"]
+[ext_resource type="Texture2D" uid="uid://bhc2jld3xcu38" path="res://assets/pizzaStore/button-moreToppings.png" id="19_taujc"]
+[ext_resource type="Texture2D" uid="uid://rb56ye88bnwa" path="res://assets/pizzaStore/button-moreToppingsHover.png" id="20_1wskc"]
+[ext_resource type="Texture2D" uid="uid://c6ybf233xgp2w" path="res://assets/pizzaStore/button-qualityIngredients.png" id="21_1mtsq"]
+[ext_resource type="Texture2D" uid="uid://8bs8o7hnqlkg" path="res://assets/pizzaStore/button-qualityIngredientsHover.png" id="22_7lpoe"]
 [ext_resource type="Texture2D" uid="uid://fp6kuq2jiyor" path="res://assets/pizzaStore/pizzaStore-topOven.png" id="30_x3rt8"]
 [ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="31_akjxb"]
 [ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="32_vrx01"]
 [ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="34_tc087"]
-[ext_resource type="Texture2D" uid="uid://d4a07son86dqf" path="res://assets/store/store-speedyTurtle.png" id="35_73205"]
-[ext_resource type="Texture2D" uid="uid://bnjwv8r8p11qm" path="res://assets/store/store-speedyTurtleHover.png" id="36_0tljd"]
-[ext_resource type="Texture2D" uid="uid://bxhr842gb1oe0" path="res://assets/store/store-feedWorkers.png" id="37_mgpkq"]
-[ext_resource type="Texture2D" uid="uid://c357puwdbyomg" path="res://assets/store/store-feedWorkersHover.png" id="38_xmrkg"]
-[ext_resource type="Texture2D" uid="uid://b8onj4rhd0mia" path="res://assets/store/store-betterApplesWhite.png" id="39_wvlrk"]
-[ext_resource type="Texture2D" uid="uid://7vxplco8ch6u" path="res://assets/store/store-betterApplesGrey.png" id="40_engxj"]
 [ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="43_07pt3"]
 [ext_resource type="Texture2D" uid="uid://b0ae226bpkb6l" path="res://assets/store/store-moreApples.png" id="43_gm02q"]
 [ext_resource type="Texture2D" uid="uid://c26tfcuf3xgsb" path="res://assets/store/store-moreApplesGrey.png" id="44_07pt3"]
@@ -327,8 +327,8 @@ offset_top = 174.34644
 offset_right = 1342.48
 offset_bottom = 1343.3464
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("35_73205")
-texture_hover = ExtResource("36_0tljd")
+texture_normal = ExtResource("17_0k1ct")
+texture_hover = ExtResource("18_x3rt8")
 
 [node name="upgrade2" type="TextureButton" parent="PizzaUI" unique_id=1813302603]
 z_index = 21
@@ -338,8 +338,8 @@ offset_top = 315.72266
 offset_right = 1342.942
 offset_bottom = 1484.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("37_mgpkq")
-texture_hover = ExtResource("38_xmrkg")
+texture_normal = ExtResource("19_taujc")
+texture_hover = ExtResource("20_1wskc")
 
 [node name="upgrade3" type="TextureButton" parent="PizzaUI" unique_id=1409348260]
 z_index = 21
@@ -349,8 +349,8 @@ offset_top = 462.72266
 offset_right = 1343.942
 offset_bottom = 1631.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("39_wvlrk")
-texture_hover = ExtResource("40_engxj")
+texture_normal = ExtResource("21_1mtsq")
+texture_hover = ExtResource("22_7lpoe")
 
 [node name="upgrade4" type="TextureButton" parent="PizzaUI" unique_id=191596296]
 z_index = 21

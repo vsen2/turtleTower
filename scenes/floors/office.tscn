@@ -242,7 +242,7 @@ position = Vector2(561, 305.99988)
 scale = Vector2(0.19349784, 0.14419347)
 texture = ExtResource("86_63lxy")
 script = ExtResource("64_r4ag1")
-baseCost = 20
+baseCost = 25
 
 [node name="OfficeLaptop" type="Sprite2D" parent="officeDesk2" unique_id=2083111222]
 visible = false
@@ -304,7 +304,8 @@ position = Vector2(218, 567.9999)
 scale = Vector2(0.19349784, 0.14419347)
 texture = ExtResource("86_63lxy")
 script = ExtResource("64_r4ag1")
-baseCost = 40
+timerLength = 125.0
+baseCost = 625
 
 [node name="OfficeLaptop" type="Sprite2D" parent="officeDesk3" unique_id=1990807232]
 visible = false
@@ -366,7 +367,7 @@ position = Vector2(547, 572.9999)
 scale = Vector2(0.19349784, 0.14419347)
 texture = ExtResource("86_63lxy")
 script = ExtResource("64_r4ag1")
-baseCost = 80
+baseCost = 3125
 
 [node name="OfficeLaptop" type="Sprite2D" parent="officeDesk4" unique_id=772650593]
 visible = false
@@ -428,7 +429,7 @@ position = Vector2(204.43752, 838.2809)
 scale = Vector2(0.19349784, 0.14419347)
 texture = ExtResource("86_63lxy")
 script = ExtResource("64_r4ag1")
-baseCost = 160
+baseCost = 15625
 
 [node name="OfficeLaptop" type="Sprite2D" parent="officeDesk5" unique_id=1303563670]
 visible = false
@@ -490,7 +491,7 @@ position = Vector2(533.4375, 843.2809)
 scale = Vector2(0.19349784, 0.14419347)
 texture = ExtResource("86_63lxy")
 script = ExtResource("64_r4ag1")
-baseCost = 320
+baseCost = 78125
 
 [node name="OfficeLaptop" type="Sprite2D" parent="officeDesk6" unique_id=357406506]
 visible = false

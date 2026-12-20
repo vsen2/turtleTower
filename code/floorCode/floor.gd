@@ -91,9 +91,9 @@ func updateHatMultiplierLabel() -> void:
 	var text_num: String = ("%.2f" % mult).rstrip("0").rstrip(".")
 	hatMultiplierLabel.text = "%sx" % text_num
 		
-## Scales costs and earnings with distance from floor 0: 1 + |floorNumber| / 4.
+## Scales costs and earnings exponentially with distance from floor 0: 1.25 ^ |floorNumber|.
 func getFloorMultiplier() -> float:
-	return 1.0 + absf(float(floorNumber)) / 4.0
+	return pow(1.25, absf(float(floorNumber)))
 
 ## Multiplies earnings by 1.5x for each turtle on this floor wearing a featured or secret hat.
 func getFloorHatMultiplier() -> float:
