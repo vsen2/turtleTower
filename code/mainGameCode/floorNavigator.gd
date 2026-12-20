@@ -35,13 +35,20 @@ func _isMouseOverTurtleMenu() -> bool:
 	var rect := Rect2(top_left, panel_size)
 	return rect.has_point(get_viewport().get_mouse_position())
 
+func _isAllHatsOpen() -> bool:
+	var main := get_parent()
+	if main == null or not "ui" in main or main.ui == null:
+		return false
+	var all_hats_scroll: ScrollContainer = main.ui.allHatsScroll
+	return all_hats_scroll != null and all_hats_scroll.is_visible_in_tree()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventMouseButton and event.is_pressed()):
 		return
 	var wheel: InputEventMouseButton = event
 	if wheel.button_index != MOUSE_BUTTON_WHEEL_UP and wheel.button_index != MOUSE_BUTTON_WHEEL_DOWN:
 		return
-	if _isMouseOverTurtleMenu():
+	if _isMouseOverTurtleMenu() or _isAllHatsOpen():
 		return
 	if wheel.button_index == MOUSE_BUTTON_WHEEL_UP:
 		goToFloor(floorLevel + 1)

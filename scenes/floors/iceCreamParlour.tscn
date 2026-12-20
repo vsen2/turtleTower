@@ -356,6 +356,7 @@ position = Vector2(194, 290)
 scale = Vector2(0.2855884, 0.25825924)
 texture = ExtResource("22_dpybe")
 script = ExtResource("21_1383x")
+baseCost = 25
 
 [node name="timer" type="Label" parent="IceCreamCase1" unique_id=1088370576]
 anchors_preset = -1
@@ -372,6 +373,7 @@ position = Vector2(190.72714, 556)
 scale = Vector2(0.2855884, 0.25825924)
 texture = ExtResource("22_dpybe")
 script = ExtResource("21_1383x")
+baseCost = 625
 
 [node name="timer" type="Label" parent="IceCreamCase2" unique_id=473041685]
 anchors_preset = -1
@@ -388,6 +390,7 @@ position = Vector2(194.72142, 820)
 scale = Vector2(0.2855884, 0.25825924)
 texture = ExtResource("22_dpybe")
 script = ExtResource("21_1383x")
+baseCost = 15625
 
 [node name="timer" type="Label" parent="IceCreamCase3" unique_id=1660581485]
 anchors_preset = -1
@@ -404,6 +407,7 @@ position = Vector2(196.7186, 1090)
 scale = Vector2(0.2855884, 0.25825924)
 texture = ExtResource("22_dpybe")
 script = ExtResource("21_1383x")
+baseCost = 390625
 
 [node name="timer" type="Label" parent="IceCreamCase4" unique_id=1443788366]
 anchors_preset = -1

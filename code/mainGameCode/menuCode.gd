@@ -21,6 +21,9 @@ var hatCoinCost: int = 100
 @onready var hatSpace2: Sprite2D = $menu/featuredHat2
 @onready var hatSpace3: Sprite2D = $menu/featuredHat3
 
+@onready var allHatsScroll: ScrollContainer = $menu/showAllHats/hatBox/ScrollContainer
+@onready var allHatsGrid: GridContainer = $menu/showAllHats/hatBox/ScrollContainer/GridContainer
+
 var floorNumber
 
 func _ready() -> void:
@@ -28,6 +31,7 @@ func _ready() -> void:
 	hatCost.text = "COST: %d" % hatCoinCost
 	
 	GameManager.coins_spent.connect(spawnSpentCoinsLabel)
+	populateAllHatsGrid()
 
 func getFloorByNumber(number: int) -> Node:
 	for f in get_parent().getFloors():
@@ -45,7 +49,7 @@ func updateSpecialHats(new_floor: int) -> void:
 
 func _process(_delta: float) -> void:
 	turtleCoinsLabel.text = "Turtle Coins: " + GameManager.coinCount(GameManager.turtle_coins)
-	globalMulti.text = "%.2fx" % GameManager.getGlobalMultiplier()
+	globalMulti.text = "Global Multiplier: %.2fx" % GameManager.getGlobalMultiplier()
 	
 
 func spawnSpentCoinsLabel(coins: float) -> void:
@@ -131,3 +135,49 @@ func updateTurtleUiPages() -> void:
 
 func _onPressedMenu() -> void:
 	menu.visible = not menu.visible
+
+## Fills the "All available hats" GridContainer in the exact order of GameManager.hatsCentered.
+func populateAllHatsGrid() -> void:
+	if allHatsGrid == null or allHatsScroll == null:
+		return
+
+	allHatsScroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	if allHatsGrid.columns <= 1:
+		allHatsGrid.columns = 5
+	allHatsGrid.add_theme_constant_override("h_separation", 40)
+	allHatsGrid.add_theme_constant_override("v_separation", 40)
+
+	for child in allHatsGrid.get_children():
+		allHatsGrid.remove_child(child)
+		child.queue_free()
+
+	var sep: int = allHatsGrid.get_theme_constant("h_separation")
+	var available: float = allHatsScroll.size.x - 60.0
+	var cell_w: float = floor((available - sep * (allHatsGrid.columns - 1)) / allHatsGrid.columns)
+
+	for hat_id in GameManager.hatsCentered.size():
+		var item_container: VBoxContainer = VBoxContainer.new()
+		item_container.alignment = BoxContainer.ALIGNMENT_CENTER
+		item_container.custom_minimum_size = Vector2(cell_w, 0)
+
+		var icon: TextureRect = TextureRect.new()
+		icon.texture = GameManager.hatsCentered[hat_id]
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.custom_minimum_size = Vector2(cell_w * 0.85, cell_w * 0.85)
+		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+		var name_label: Label = Label.new()
+		if hat_id < GameManager.hatNames.size():
+			name_label.text = GameManager.hatNames[hat_id]
+		else:
+			name_label.text = GameManager.hatsCentered[hat_id].resource_path.get_file().get_basename().capitalize()
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		name_label.custom_minimum_size = Vector2(cell_w, 0)
+		name_label.add_theme_color_override("font_color", Color.BLACK)
+		name_label.add_theme_font_size_override("font_size", 75)
+
+		item_container.add_child(icon)
+		item_container.add_child(name_label)
+		allHatsGrid.add_child(item_container)

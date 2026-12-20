@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var speed: float
-@export var coins_reward: int = 4
+@export var coins_reward: int = 8
 @export var location = get_parent()
 
 @export var speedMultiplier: float = 1.0

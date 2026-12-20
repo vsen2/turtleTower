@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://bmknanxfs4vu8" path="res://code/mainGameCode/mainGame.gd" id="1_r4e17"]
 [ext_resource type="Texture2D" uid="uid://c485tyocvel8h" path="res://assets/UI/UI-Background.webp" id="2_y57op"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="10_fuf3a"]
+[ext_resource type="Texture2D" uid="uid://dy21keibxdklc" path="res://assets/UI/mediumButtonBase.png" id="16_2cjbq"]
+[ext_resource type="Texture2D" uid="uid://cglh08bbrjnjs" path="res://assets/UI/mediumButtonBaseHover.png" id="17_chjal"]
+[ext_resource type="Texture2D" uid="uid://dqu5ah2ptofyg" path="res://assets/UI/hatIcon.png" id="18_cjqg0"]
 [ext_resource type="Script" uid="uid://cdmt0somwrnfm" path="res://code/mainGameCode/menuCode.gd" id="51_r4e17"]
 [ext_resource type="Texture2D" uid="uid://dneg4ij2ds66k" path="res://assets/button/button-turtleMenu.png" id="52_joh2r"]
 [ext_resource type="Texture2D" uid="uid://b7nhlrwwjxs8b" path="res://assets/button/button-turtleMenuHover.png" id="53_yton5"]
@@ -33,12 +37,6 @@
 [ext_resource type="Texture2D" uid="uid://gyivlyybsw3e" path="res://assets/UI/UI-menuNormal.png" id="153_aiee3"]
 [ext_resource type="Texture2D" uid="uid://dwmynqlfcxw7v" path="res://assets/UI/UI-menu.png" id="154_8ojta"]
 [ext_resource type="Texture2D" uid="uid://ct1mp3d40fbqk" path="res://assets/UI/UI-menuBackground.png" id="155_f4wrh"]
-[ext_resource type="Texture2D" uid="uid://bq8twbq7xgwx0" path="res://assets/UI/UI-textMenu.png" id="156_smy15"]
-[ext_resource type="Texture2D" uid="uid://cmkc6hbeyf5ki" path="res://assets/UI/UI-textMusic.png" id="157_d51im"]
-[ext_resource type="Texture2D" uid="uid://8vel4hkxs16l" path="res://assets/UI/UI-textSoundEffects.png" id="158_og54j"]
-[ext_resource type="Texture2D" uid="uid://wnt1qnpsbtj5" path="res://assets/UI/UI-textVolume.png" id="159_404go"]
-[ext_resource type="Texture2D" uid="uid://cms0frokpkvp4" path="res://assets/UI/UI-textGlobalMulti.png" id="160_smy15"]
-[ext_resource type="Texture2D" uid="uid://dwqmnuorq5ge2" path="res://assets/UI/UI-textFloorHatMultiplier.png" id="175_dl2iq"]
 
 [node name="Node2D" type="Node2D" unique_id=1208055871]
 script = ExtResource("1_r4e17")
@@ -66,99 +64,182 @@ position = Vector2(350.99997, 671)
 scale = Vector2(1.2172414, 1.470665)
 texture = ExtResource("155_f4wrh")
 
-[node name="UiTextMenu" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1989172768]
-position = Vector2(-156.09062, -300.5443)
-scale = Vector2(0.7029047, 0.5585982)
-texture = ExtResource("156_smy15")
+[node name="music" type="Label" parent="CanvasLayer/menu" unique_id=1510651896]
+offset_left = -216.06229
+offset_top = -187.67018
+offset_right = -139.06229
+offset_bottom = -154.67018
+scale = Vector2(1, 0.84695536)
+theme_override_font_sizes/font_size = 32
+text = "Music"
 
-[node name="UiTextMusic" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1514515540]
-position = Vector2(-184.60439, -172.50677)
-scale = Vector2(0.5540445, 0.47413403)
-texture = ExtResource("157_d51im")
+[node name="soundEffects" type="Label" parent="CanvasLayer/menu" unique_id=1486207217]
+offset_left = -218.52687
+offset_top = -156.39182
+offset_right = -21.52687
+offset_bottom = -123.391815
+scale = Vector2(1, 0.84695536)
+theme_override_font_sizes/font_size = 32
+text = "Sound Effects"
 
-[node name="UiTextSoundEffects" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1786977159]
-position = Vector2(-129.80167, -135.9929)
-scale = Vector2(0.46285096, 0.48794812)
-texture = ExtResource("158_og54j")
+[node name="currentFloorMultiplier" type="Label" parent="CanvasLayer/menu" unique_id=1108676860]
+offset_left = -216.06229
+offset_top = -76.83597
+offset_right = 231.93771
+offset_bottom = -43.835968
+scale = Vector2(1, 0.84695536)
+theme_override_font_sizes/font_size = 32
+text = "Current floor hat Multiplier: XXx"
 
-[node name="UiTextVolume" type="Sprite2D" parent="CanvasLayer/menu" unique_id=948451774]
-position = Vector2(-138.01698, -205.34927)
-rotation = -0.04363323
-scale = Vector2(0.5609812, 0.4614189)
-texture = ExtResource("159_404go")
-
-[node name="UiTextGlobalMulti" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1988617293]
-position = Vector2(-107.17276, -102.632965)
-scale = Vector2(0.4365731, 0.37250662)
-texture = ExtResource("160_smy15")
-
-[node name="globalMultiplierLabel" type="Label" parent="CanvasLayer/menu" unique_id=1467233643]
-offset_left = 14.413624
-offset_top = -120.31206
-offset_right = 61.240833
-offset_bottom = -92.31206
+[node name="globalMultiplierLabel" type="Label" parent="CanvasLayer/menu" unique_id=2068941728]
+offset_left = -216.88383
+offset_top = -123.75352
+offset_right = 59.116165
+offset_bottom = -90.75352
+scale = Vector2(1, 0.84695536)
 theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
-theme_override_font_sizes/font_size = 20
-text = "XXX"
+theme_override_font_sizes/font_size = 32
+text = "Global Multiplier: XXx"
 
-[node name="globalMultiplierLabel2" type="Label" parent="CanvasLayer/menu" unique_id=288334027]
-offset_left = -217.25775
-offset_top = -93.79344
-offset_right = -71.25775
-offset_bottom = -65.79344
+[node name="volume2" type="Label" parent="CanvasLayer/menu" unique_id=1630236198]
+offset_left = -216.88382
+offset_top = -221.66843
+offset_right = -123.88382
+offset_bottom = -188.66843
+scale = Vector2(1, 0.84695536)
+theme_override_font_sizes/font_size = 32
+text = "Volume"
+
+[node name="Menu" type="Label" parent="CanvasLayer/menu" unique_id=403451557]
+offset_left = -217.70535
+offset_top = -328.42282
+offset_right = -110.70535
+offset_bottom = -277.42282
+scale = Vector2(1, 0.84695536)
+theme_override_font_sizes/font_size = 50
+text = "Menu"
+
+[node name="l" type="Label" parent="CanvasLayer/menu" unique_id=1812889937]
+offset_left = -228.38525
+offset_top = -272.66574
+offset_right = -208.38525
+offset_bottom = -191.66574
+rotation = -1.5825759
+scale = Vector2(0.7003345, 1.6017199)
+theme_override_font_sizes/font_size = 80
+text = "l"
+
+[node name="amountOfMagicHats" type="Label" parent="CanvasLayer/menu" unique_id=288334027]
+offset_left = -212.77617
+offset_top = -99.95479
+offset_right = -66.77617
+offset_bottom = -71.95479
 theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
 theme_override_font_sizes/font_size = 13
 text = "(amount of magic hats)"
 
-[node name="xButton" type="TextureButton" parent="CanvasLayer/menu" unique_id=1670047611]
-offset_left = 216.88388
-offset_top = -378.06024
-offset_right = 571.8839
-offset_bottom = -37.06024
-scale = Vector2(0.1531572, 0.1365385)
-texture_normal = ExtResource("62_683hg")
-texture_hover = ExtResource("63_ow8of")
-script = ExtResource("71_m4o51")
-
-[node name="hatMultiplierText" type="Sprite2D" parent="CanvasLayer/menu" unique_id=466782484]
-position = Vector2(-110.49573, -55.672085)
-scale = Vector2(0.17556886, 0.16380963)
-texture = ExtResource("175_dl2iq")
-
-[node name="hatMultiplier" type="Label" parent="CanvasLayer/menu" unique_id=1774810361]
-offset_left = -1.643034
-offset_top = -67.99645
-offset_right = 58.356964
-offset_bottom = -32.996452
-theme_override_font_sizes/font_size = 20
-text = ": XXX"
-
-[node name="hatMultiplier2" type="Label" parent="CanvasLayer/menu" unique_id=1825177471]
-offset_left = -216.06229
-offset_top = -43.517727
-offset_right = 4.9377136
-offset_bottom = -8.517727
+[node name="specialHatsPerFloor" type="Label" parent="CanvasLayer/menu" unique_id=1825177471]
+offset_left = -213.59769
+offset_top = -49.63739
+offset_right = 7.402313
+offset_bottom = -14.63739
 scale = Vector2(0.813359, 0.6376642)
 theme_override_font_sizes/font_size = 20
 text = "special hats: (per floor)"
+
+[node name="hatBG" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1891676461]
+position = Vector2(-181.55807, 8.839523)
+scale = Vector2(0.24348518, 0.19409163)
+texture = ExtResource("16_2cjbq")
+
+[node name="hatBG2" type="Sprite2D" parent="CanvasLayer/menu" unique_id=944421932]
+position = Vector2(-96.53247, 9.002089)
+scale = Vector2(0.24348518, 0.19409163)
+texture = ExtResource("16_2cjbq")
+
+[node name="hatBG3" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1440494173]
+position = Vector2(-7.807268, 9.002086)
+scale = Vector2(0.24348518, 0.19409163)
+texture = ExtResource("16_2cjbq")
 
 [node name="featuredHat1" type="Sprite2D" parent="CanvasLayer/menu" unique_id=29997754]
 position = Vector2(-181.39122, 8.5125885)
 scale = Vector2(0.096442506, 0.08465231)
 
 [node name="featuredHat2" type="Sprite2D" parent="CanvasLayer/menu" unique_id=1335066358]
-position = Vector2(-101.869675, 9.519504)
+position = Vector2(-96.940475, 8.83954)
 scale = Vector2(0.096442506, 0.08465231)
 
 [node name="featuredHat3" type="Sprite2D" parent="CanvasLayer/menu" unique_id=664149849]
-position = Vector2(-25.467396, 10.879433)
+position = Vector2(-7.807266, 9.002102)
 scale = Vector2(0.096442506, 0.08465231)
 
-[node name="TextureButton" type="TextureButton" parent="CanvasLayer/menu" unique_id=972639521]
-offset_left = -197.98863
-offset_top = 44.877655
-offset_right = -157.98863
-offset_bottom = 84.877655
+[node name="showAllHats" type="TextureButton" parent="CanvasLayer/menu" unique_id=972639521]
+offset_left = -218.52689
+offset_top = 50.31738
+offset_right = 142.47311
+offset_bottom = 395.31738
+scale = Vector2(0.21405238, 0.17154768)
+texture_normal = ExtResource("16_2cjbq")
+texture_hover = ExtResource("17_chjal")
+
+[node name="hatIcon" type="Sprite2D" parent="CanvasLayer/menu/showAllHats" unique_id=879321113]
+position = Vector2(180.38538, 178.3667)
+scale = Vector2(0.9999998, 0.9999998)
+texture = ExtResource("18_cjqg0")
+
+[node name="hatBox" type="Control" parent="CanvasLayer/menu/showAllHats" unique_id=781983506]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BG" type="Sprite2D" parent="CanvasLayer/menu/showAllHats/hatBox" unique_id=1165260291]
+position = Vector2(1043.9318, -59.455566)
+scale = Vector2(5.1155066, 5.882155)
+texture = ExtResource("10_fuf3a")
+
+[node name="xButton" type="TextureButton" parent="CanvasLayer/menu/showAllHats/hatBox" unique_id=887307527]
+layout_mode = 0
+offset_left = 1961.2101
+offset_top = -1755.9215
+offset_right = 2316.21
+offset_bottom = -1414.9215
+scale = Vector2(0.54190207, 0.54245234)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+script = ExtResource("71_m4o51")
+
+[node name="soundEffects" type="Label" parent="CanvasLayer/menu/showAllHats/hatBox" unique_id=500317801]
+layout_mode = 0
+offset_left = 30.703888
+offset_top = -1644.9376
+offset_right = 1587.7039
+offset_bottom = -1443.9376
+scale = Vector2(0.8210996, 0.87551856)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "All available hats:"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/menu/showAllHats/hatBox" unique_id=98674550]
+layout_mode = 0
+offset_left = 26.865875
+offset_top = -1434.8612
+offset_right = 2022.6178
+offset_bottom = 1510.172
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/menu/showAllHats/hatBox/ScrollContainer" unique_id=849826544]
+layout_mode = 2
+
+[node name="xButton" type="TextureButton" parent="CanvasLayer/menu" unique_id=1670047611]
+offset_left = 216.88385
+offset_top = -378.06018
+offset_right = 571.88385
+offset_bottom = -37.06018
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("62_683hg")
+texture_hover = ExtResource("63_ow8of")
+script = ExtResource("71_m4o51")
 
 [node name="turtleCoins" type="Label" parent="CanvasLayer" unique_id=1745811126]
 unique_name_in_owner = true
@@ -490,6 +571,8 @@ texture_normal = ExtResource("92_6nfnn")
 texture_hover = ExtResource("93_4ue30")
 
 [connection signal="pressed" from="CanvasLayer/menubutton" to="CanvasLayer" method="_onPressedMenu"]
+[connection signal="pressed" from="CanvasLayer/menu/showAllHats" to="." method="onShowHatGridPressed"]
+[connection signal="pressed" from="CanvasLayer/menu/showAllHats/hatBox/xButton" to="CanvasLayer/menu/showAllHats/hatBox/xButton" method="_onPressed"]
 [connection signal="pressed" from="CanvasLayer/menu/xButton" to="CanvasLayer/menu/xButton" method="_onPressed"]
 [connection signal="pressed" from="CanvasLayer/ChangeTurtles" to="CanvasLayer" method="onChangeTurtlesPressed"]
 [connection signal="pressed" from="CanvasLayer/shop" to="CanvasLayer" method="onShopPressed"]

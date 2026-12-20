@@ -41,6 +41,12 @@ extends Node
 	preload("res://assets/hats/hat-bigFlowerSpecial.png"), #HAT NO. 36 BIG FLOWER
 	preload("res://assets/hats/hat-flowerPot.png"), #HAT NO. 37 flower pot
 	preload("res://assets/hats/hat-bumbleBee.png"), #HAT NO. 38 bee 
+	preload("res://assets/hats/hat-goggles.png"), #HAT NO. 39 goggles
+	preload("res://assets/hats/hat-hardHat.png"), #HAT NO. 40 hard hat
+	preload("res://assets/hats/hat-minerLight.png"), #HAT NO. 41 miner light
+	preload("res://assets/hats/hat-strawHat.png"), #HAT NO. 42 straw hat
+	preload("res://assets/hats/hat-tie.png"), #HAT NO. 43 tie
+	preload("res://assets/hats/hat-wheatCone.png"), #HAT NO. 44 cone hat 
 	]
 
 @export var hatsCentered: Array[Texture2D] = [
@@ -83,6 +89,12 @@ extends Node
 	preload("res://assets/hats/hatCentered-bigFlowerSpecial.png"),
 	preload("res://assets/hats/hatCentered-flowerPot.png"),
 	preload("res://assets/hats/hatCentered-bumbleBee.png"),
+	preload("res://assets/hats/hatCentered-goggles.png"),
+	preload("res://assets/hats/hatCentered-hardHat.png"),
+	preload("res://assets/hats/hatCentered-minerLight.png"),
+	preload("res://assets/hats/hatCentered-strawHat.png"),
+	preload("res://assets/hats/hatCentered-tie.png"),
+	preload("res://assets/hats/hatCentered-wheatCone.png"),
 	]
 	
 @export var hatNames: Array[String] = [
@@ -90,7 +102,7 @@ extends Node
 	"Queen Crown","Sombrero Hat","Top Hat","Traffic Cone Hat","Cowboy Hat","Beard Hat","Christmas Tree Hat","Special Christmas Hat",
 	"Sand Bucket Hat","Jack O Lantern","Halo","Dino Hat", "Ice Cream Hat", "Beanie", "Banana Hat", "Bat Hat", "Drink Hat", "Skull", 
 	"Steampunk Hat", "Special Steampunk Hat", "Joystick hat", "Pixel hat", "VR headset", "Cherry Hat", "Sprinkle Cone", "Big Flower Hat", 
-	"Special Big Flower Hat", "Flower Pot Hat", "Bee Hat"
+	"Special Big Flower Hat", "Flower Pot Hat", "Bee Hat", "Safety Goggles", "Hard Hat", "Mining Hat", "Straw Hat", "Tie", "Cone Straw Hat"
 	]
 		
 signal hats_changed

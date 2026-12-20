@@ -101,6 +101,7 @@ func setHat(hat_id: int, from_inventory: bool) -> void:
 		icon_hat.texture = hats[hat_id]
 		icon_hat.visible = true
 	GameManager.recountSpecialHats()  # hat changed, so recount the magic ones
+	get_tree().call_group("floors", "updateHatMultiplierLabel")
 
 # Override these in each turtle type.
 func setFacing(_flip: bool) -> void:
