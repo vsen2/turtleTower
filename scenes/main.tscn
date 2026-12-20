@@ -154,6 +154,12 @@ scale = Vector2(0.096442506, 0.08465231)
 position = Vector2(-25.467396, 10.879433)
 scale = Vector2(0.096442506, 0.08465231)
 
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/menu" unique_id=972639521]
+offset_left = -197.98863
+offset_top = 44.877655
+offset_right = -157.98863
+offset_bottom = 84.877655
+
 [node name="turtleCoins" type="Label" parent="CanvasLayer" unique_id=1745811126]
 unique_name_in_owner = true
 offset_left = 476.0

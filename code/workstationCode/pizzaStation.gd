@@ -9,7 +9,7 @@ var is_spawning: bool = false
 
 @onready var belt: AnimatedSprite2D = $conveyorBelt
 @onready var chute: AnimatedSprite2D = $chute
-@export var smokeTexture: Texture2D = preload("res://assets/powerPlant/powerPlant-furnaceClouds.png")
+@export var smokeTexture: Texture2D = preload("res://assets/powerPlant/powerPlant-furnaceClouds.png") 
 
 func _ready() -> void:
 	super()
