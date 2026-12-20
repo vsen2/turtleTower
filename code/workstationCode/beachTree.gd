@@ -1,6 +1,6 @@
 extends "res://code/workstationCode/workstation.gd"
 
-@export var wait_time: float = 2
+@export var timerLength: float = 2
 
 var nodeReady: bool = true
 
@@ -87,7 +87,7 @@ func _cleanBeach(delta: float) -> void:
 				worker.global_position = global_position + get_parent().worker_offset
 				centerGarbage.global_position.x = randf_range(200, 600)
 				phase = Phase.WALK_TO_GARBAGE
-				amountEarned = 2 * get_parent().upgrade2Multiplier * get_parent().upgrade4Multiplier/8 * (get_parent().upgrade5Multiplier+1) * get_parent().getFloorMultiplier()
+				amountEarned = 2 * get_parent().upgrade2Multiplier * get_parent().upgrade4Multiplier/8 * (get_parent().upgrade5Multiplier+1) * get_parent().getEarningsMultiplier()
 				GameManager.addCoins(amountEarned)
 				GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(amountEarned), global_position+ Vector2(-520,-30), Color.BLACK, 25)
 				if get_parent().upgrade4Multiplier > 0:

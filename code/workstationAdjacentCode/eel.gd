@@ -1,5 +1,8 @@
 extends Area2D
 
+# code for the electric eels to move around in the pen of the office
+# it moves the eels around in a as natural as can be way with nice shifts 
+
 @export var speed: float = 120
 @export var max_swim_angle: float = 50.0
 @export var max_tilt: float = 20.0
@@ -14,6 +17,7 @@ var facing_right: bool = false
 @onready var electricity: AnimatedSprite2D = $electricEel/electricity
 @onready var collision_shape: CollisionShape2D = $eelHitbox
 
+# starts teh eel in a random direction and makes sure both animations are pleying
 func _ready() -> void:
 	pickRandomDirection()
 	sprite.play("default")
@@ -22,7 +26,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# How far the eel's body reaches from its origin, so the whole eel
-	# (not just its center point) stays inside the tank.
+	# (not just its center point) stays inside the tank. 
 	var body: Rect2 = bodyRect()
 	var min_x: float = bounds.position.x - body.position.x
 	var max_x: float = bounds.end.x - body.end.x

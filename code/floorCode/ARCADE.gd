@@ -26,11 +26,11 @@ var upgrade3Cost = 5
 var upgrade4Cost = 5
 var upgrade5Cost = 100
 
-@export var upgrade1Multiplier: float = 1.0 # Gaming turtle speed
-@export var upgrade2Multiplier: float = 1.0 # turbo buttons - faster gaming
-@export var upgrade3Multiplier: int = 1     # high streak score
-@export var upgrade4Multiplier: int = 0     # energy drinks
-@export var upgrade5Multiplier: int = 1     # more games
+@export var upgrade1Multiplier: float = 1.0  # Gaming turtle speed
+@export var upgrade2Multiplier: float = 10.0 # turbo buttons - faster gaming
+@export var upgrade3Multiplier: int = 1      # high streak score
+@export var upgrade4Multiplier: int = 0      # energy drinks
+@export var upgrade5Multiplier: int = 1      # more games
 
 func _ready() -> void:
 	super()
@@ -47,7 +47,7 @@ func updateLabels() -> void:
 	upgrade4CostLabel.text = "Cost: $%s" % GameManager.coinCount(scaledCost(upgrade4Cost))
 	upgrade5CostLabel.text = "Cost: $%s" % GameManager.coinCount(scaledCost(upgrade5Cost))
 	upgrade1ValueLabel.text = "Current multiplier: %.2fx" % upgrade1Multiplier
-	upgrade2ValueLabel.text = "Current multiplier: %.2fx" % upgrade2Multiplier
+	upgrade2ValueLabel.text = "Current timer: %.2fx" % upgrade2Multiplier
 	upgrade3ValueLabel.text = "Current Combo: %dx" % upgrade3Multiplier
 	upgrade4ValueLabel.text = "Current Caffeine Level: %d%%" % (upgrade4Multiplier*100)
 	upgrade5ValueLabel.text = "Game Library size: %d" % upgrade5Multiplier
@@ -71,7 +71,8 @@ func onUpgrade1Pressed() -> void:
 func onUpgrade2Pressed() -> void:
 	if GameManager.spendCoins(scaledCost(upgrade2Cost)):
 		upgrade2Cost = upgrade2Cost * 2
-		upgrade2Multiplier += 0.25
+		if upgrade2Multiplier >= 0.5:
+			upgrade2Multiplier -= 0.5
 		updateLabels()
 		requestSave()
 
@@ -111,21 +112,17 @@ func getUpgradesData() -> Dictionary:
 		"upgrade5Multiplier": upgrade5Multiplier,
 	}
 
-## Reads the new key, or the old name from saves made before the rename. 
-func _read(data: Dictionary, key: String, oldKey: String, fallback):
-	return data.get(key, data.get(oldKey, fallback))
-
 func loadUpgradesData(data: Dictionary) -> void:
-	upgrade1Cost = int(_read(data, "upgrade1Cost", "customerSpeedCost", upgrade1Cost))
-	upgrade2Cost = int(_read(data, "upgrade2Cost", "feedWorkersCost", upgrade2Cost))
-	upgrade3Cost = int(_read(data, "upgrade3Cost", "betterFruitCost", upgrade3Cost))
-	upgrade4Cost = int(_read(data, "upgrade4Cost", "timerCost", upgrade4Cost))
-	upgrade5Cost = int(_read(data, "upgrade5Cost", "extraAppleCost", upgrade5Cost))
-	upgrade1Multiplier = float(_read(data, "upgrade1Multiplier", "customerSpeedMultiplier", upgrade1Multiplier))
-	upgrade2Multiplier = float(_read(data, "upgrade2Multiplier", "feedWorkersMultiplier", upgrade2Multiplier))
-	upgrade3Multiplier = float(_read(data, "upgrade3Multiplier", "betterFruitMultiplier", upgrade3Multiplier))
-	upgrade4Multiplier = float(_read(data, "upgrade4Multiplier", "timerMultiplier", upgrade4Multiplier))
-	upgrade5Multiplier = int(_read(data, "upgrade5Multiplier", "appleMultiplier", upgrade5Multiplier))
+	upgrade1Cost = int(data.get("upgrade1Cost", upgrade1Cost))
+	upgrade2Cost = int(data.get("upgrade2Cost", upgrade2Cost))
+	upgrade3Cost = int(data.get("upgrade3Cost", upgrade3Cost))
+	upgrade4Cost = int(data.get("upgrade4Cost", upgrade4Cost))
+	upgrade5Cost = int(data.get("upgrade5Cost", upgrade5Cost))
+	upgrade1Multiplier = float(data.get("upgrade1Multiplier", upgrade1Multiplier))
+	upgrade2Multiplier = float(data.get("upgrade2Multiplier", upgrade2Multiplier))
+	upgrade3Multiplier = int(data.get("upgrade3Multiplier", upgrade3Multiplier))
+	upgrade4Multiplier = int(data.get("upgrade4Multiplier", upgrade4Multiplier))
+	upgrade5Multiplier = int(data.get("upgrade5Multiplier", upgrade5Multiplier))
 	updateLabels()
 
 

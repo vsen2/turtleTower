@@ -26,7 +26,6 @@
 [ext_resource type="Texture2D" uid="uid://cmquap3wetlql" path="res://assets/office/office-water6.png" id="72_gm02q"]
 [ext_resource type="Texture2D" uid="uid://dt4hwykm5esxr" path="res://assets/office/office-barBorder.png" id="77_0tljd"]
 [ext_resource type="Texture2D" uid="uid://dxhvnbdrvb3cb" path="res://assets/office/office_table.png" id="86_63lxy"]
-[ext_resource type="Texture2D" uid="uid://c3ttsmga7kyh5" path="res://assets/office/office-text.png" id="87_fjhjs"]
 [ext_resource type="Texture2D" uid="uid://bienb3mgb8kkt" path="res://assets/office/office-buttonEel.png" id="103_vuqay"]
 [ext_resource type="Texture2D" uid="uid://vbf5y8qcc82" path="res://assets/office/office-buttonEelHover.png" id="104_wfmv0"]
 [ext_resource type="Texture2D" uid="uid://bim2g8l6ffhjf" path="res://assets/office/office-buttonClawde.png" id="105_wxrqn"]
@@ -97,10 +96,16 @@ script = ExtResource("62_v0wtd")
 worker_offset = Vector2(0, -40)
 buttonOffset = Vector2(-70, -50)
 
-[node name="TextOffice" type="Sprite2D" parent="." unique_id=321437871]
-position = Vector2(311.00003, 101)
-scale = Vector2(0.36827794, 0.30570903)
-texture = ExtResource("87_fjhjs")
+[node name="name" type="Label" parent="." unique_id=527156310]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 29.0
+offset_right = 205.0
+offset_bottom = 90.0
+scale = Vector2(1, 1.1336719)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 80
+text = "OFFICE"
 
 [node name="LineNoBg" type="Sprite2D" parent="." unique_id=1380881888]
 position = Vector2(369.87503, 937.3756)
@@ -223,6 +228,15 @@ position = Vector2(290.2005, -130.68073)
 scale = Vector2(0.2968953, 0.4192212)
 texture = ExtResource("67_gr8w0")
 
+[node name="timerLabel" type="Label" parent="officeDesk" unique_id=721131647]
+offset_left = 420.87033
+offset_top = -972.86743
+offset_right = 627.87036
+offset_bottom = -841.86743
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 130
+text = "00s"
+
 [node name="officeDesk2" type="Sprite2D" parent="." unique_id=1258954358]
 position = Vector2(561, 305.99988)
 scale = Vector2(0.19349784, 0.14419347)
@@ -275,6 +289,15 @@ z_index = 20
 position = Vector2(290.2005, -130.68073)
 scale = Vector2(0.2968953, 0.4192212)
 texture = ExtResource("67_gr8w0")
+
+[node name="timerLabel" type="Label" parent="officeDesk2" unique_id=311270622]
+offset_left = 420.87033
+offset_top = -972.86743
+offset_right = 627.87036
+offset_bottom = -841.86743
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 130
+text = "00s"
 
 [node name="officeDesk3" type="Sprite2D" parent="." unique_id=1399611069]
 position = Vector2(218, 567.9999)
@@ -329,6 +352,15 @@ position = Vector2(290.2005, -130.68073)
 scale = Vector2(0.2968953, 0.4192212)
 texture = ExtResource("67_gr8w0")
 
+[node name="timerLabel" type="Label" parent="officeDesk3" unique_id=609922643]
+offset_left = 420.87033
+offset_top = -972.86743
+offset_right = 627.87036
+offset_bottom = -841.86743
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 130
+text = "00s"
+
 [node name="officeDesk4" type="Sprite2D" parent="." unique_id=1314895924]
 position = Vector2(547, 572.9999)
 scale = Vector2(0.19349784, 0.14419347)
@@ -381,6 +413,15 @@ z_index = 20
 position = Vector2(290.2005, -130.68073)
 scale = Vector2(0.2968953, 0.4192212)
 texture = ExtResource("67_gr8w0")
+
+[node name="timerLabel" type="Label" parent="officeDesk4" unique_id=1561148737]
+offset_left = 420.87033
+offset_top = -972.86743
+offset_right = 627.87036
+offset_bottom = -841.86743
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 130
+text = "00s"
 
 [node name="officeDesk5" type="Sprite2D" parent="." unique_id=1239901296]
 position = Vector2(204.43752, 838.2809)
@@ -435,6 +476,15 @@ position = Vector2(290.2005, -130.68073)
 scale = Vector2(0.2968953, 0.4192212)
 texture = ExtResource("67_gr8w0")
 
+[node name="timerLabel" type="Label" parent="officeDesk5" unique_id=1576518025]
+offset_left = 420.87033
+offset_top = -972.86743
+offset_right = 627.87036
+offset_bottom = -841.86743
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 130
+text = "00s"
+
 [node name="officeDesk6" type="Sprite2D" parent="." unique_id=483563458]
 position = Vector2(533.4375, 843.2809)
 scale = Vector2(0.19349784, 0.14419347)
@@ -487,6 +537,15 @@ z_index = 20
 position = Vector2(290.2005, -130.68073)
 scale = Vector2(0.2968953, 0.4192212)
 texture = ExtResource("67_gr8w0")
+
+[node name="timerLabel" type="Label" parent="officeDesk6" unique_id=1872924027]
+offset_left = 420.87033
+offset_top = -972.86743
+offset_right = 627.87036
+offset_bottom = -841.86743
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 130
+text = "00s"
 
 [node name="upgradesOffice" type="TextureButton" parent="." unique_id=1534130102]
 layout_mode = 0

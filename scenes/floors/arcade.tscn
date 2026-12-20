@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://cmw4ewfachwvi" path="res://assets/arcade/gameStick.png" id="18_8wbeb"]
 [ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="19_tsb53"]
 [ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="20_d16vd"]
-[ext_resource type="Texture2D" uid="uid://bm45jo3j2ew65" path="res://assets/arcade/arcade-text.png" id="20_oiaeo"]
 [ext_resource type="Texture2D" uid="uid://cs005wec3ckoq" path="res://assets/arcade/arcadeMachine.png" id="21_7m144"]
 [ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="21_g3rki"]
 [ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="22_ledt6"]
@@ -108,27 +107,31 @@ scale = Vector2(0.42093784, 0.24358428)
 texture = ExtResource("2_o81w1")
 
 [node name="LineNoBg" type="Sprite2D" parent="lines" unique_id=1380881888]
+z_index = 20
 position = Vector2(369.87503, 937.3756)
 scale = Vector2(0.38928586, 0.26820475)
 texture = ExtResource("3_r5q4g")
 
 [node name="LineNoBg2" type="Sprite2D" parent="lines" unique_id=1149792847]
+z_index = 20
 position = Vector2(362, 1212.0001)
 scale = Vector2(0.38928586, 0.26820475)
 texture = ExtResource("3_r5q4g")
 
 [node name="LineNoBg3" type="Sprite2D" parent="lines" unique_id=39981806]
+z_index = 20
 position = Vector2(373.87503, 672.3755)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("3_r5q4g")
 
 [node name="LineNoBg4" type="Sprite2D" parent="lines" unique_id=1775373742]
+z_index = 20
 position = Vector2(368.87503, 411.37537)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("3_r5q4g")
 
 [node name="LineNoBg5" type="Sprite2D" parent="lines" unique_id=1861678546]
-position = Vector2(373.87503, 147.37512)
+position = Vector2(366.87503, 147.37512)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("3_r5q4g")
 
@@ -142,10 +145,16 @@ scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("19_tsb53")
 texture_hover = ExtResource("20_d16vd")
 
-[node name="ArcadeText" type="Sprite2D" parent="." unique_id=1764492770]
-position = Vector2(173, 68)
-scale = Vector2(0.36215538, 0.37748346)
-texture = ExtResource("20_oiaeo")
+[node name="name" type="Label" parent="." unique_id=1024280474]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 17.0
+offset_right = 271.0
+offset_bottom = 98.0
+scale = Vector2(1, 1.1336719)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 80
+text = "ARCADE"
 
 [node name="ArcadeMachine" type="Sprite2D" parent="." unique_id=24772928]
 z_index = 2
@@ -321,6 +330,7 @@ position = Vector2(469, 279.00003)
 scale = Vector2(0.2631772, 0.25911164)
 texture = ExtResource("21_7m144")
 script = ExtResource("22_o5qsb")
+baseCost = 25
 
 [node name="gameVisuals" type="AnimatedSprite2D" parent="ArcadeMachine2" unique_id=583964501]
 visible = false
@@ -489,6 +499,7 @@ position = Vector2(146, 545)
 scale = Vector2(0.2631772, 0.25911164)
 texture = ExtResource("21_7m144")
 script = ExtResource("22_o5qsb")
+baseCost = 125
 
 [node name="gameVisuals" type="AnimatedSprite2D" parent="ArcadeMachine3" unique_id=1376950221]
 visible = false
@@ -657,6 +668,7 @@ position = Vector2(469, 548.00006)
 scale = Vector2(0.2631772, 0.25911164)
 texture = ExtResource("21_7m144")
 script = ExtResource("22_o5qsb")
+baseCost = 3125
 
 [node name="gameVisuals" type="AnimatedSprite2D" parent="ArcadeMachine4" unique_id=444302626]
 visible = false
@@ -825,6 +837,7 @@ position = Vector2(148, 809)
 scale = Vector2(0.2631772, 0.25911164)
 texture = ExtResource("21_7m144")
 script = ExtResource("22_o5qsb")
+baseCost = 15625
 
 [node name="gameVisuals" type="AnimatedSprite2D" parent="ArcadeMachine5" unique_id=36948975]
 visible = false
@@ -993,6 +1006,7 @@ position = Vector2(473, 813)
 scale = Vector2(0.2631772, 0.25911164)
 texture = ExtResource("21_7m144")
 script = ExtResource("22_o5qsb")
+baseCost = 78125
 
 [node name="gameVisuals" type="AnimatedSprite2D" parent="ArcadeMachine6" unique_id=1423668420]
 visible = false
@@ -1161,6 +1175,7 @@ position = Vector2(146.00003, 1083)
 scale = Vector2(0.2631772, 0.25911164)
 texture = ExtResource("21_7m144")
 script = ExtResource("22_o5qsb")
+baseCost = 390625
 
 [node name="gameVisuals" type="AnimatedSprite2D" parent="ArcadeMachine7" unique_id=1921161697]
 visible = false
@@ -1329,6 +1344,7 @@ position = Vector2(483, 1075)
 scale = Vector2(0.2631772, 0.25911164)
 texture = ExtResource("21_7m144")
 script = ExtResource("22_o5qsb")
+baseCost = 1953125
 
 [node name="gameVisuals" type="AnimatedSprite2D" parent="ArcadeMachine8" unique_id=923618927]
 visible = false
@@ -1616,12 +1632,12 @@ text = "Cost: XXX
 z_index = 22
 layout_mode = 0
 offset_left = 197.94202
-offset_top = 358.72266
-offset_right = 549.942
-offset_bottom = 397.72266
+offset_top = 348.72266
+offset_right = 552.942
+offset_bottom = 387.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Turbo buttons"
+text = "Turbo buttons - faster timer"
 
 [node name="upgrade2Value" type="Label" parent="ArcadeUI" unique_id=1185618866]
 z_index = 22
@@ -1632,7 +1648,7 @@ offset_right = 551.942
 offset_bottom = 433.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Current bonus: XXX"
+text = "Current timer: XXX"
 
 [node name="upgrade3Cost" type="Label" parent="ArcadeUI" unique_id=1552373343]
 z_index = 22

@@ -18,10 +18,31 @@ func _ready() -> void:
 	cameraStartY = camera.position.y
 	setupFloorSlider()
 
+func _isMouseOverTurtleMenu() -> bool:
+	var main := get_parent()
+	if main == null or not "ui" in main or main.ui == null:
+		return false
+	var turtle_ui: Control = main.ui.turtleUI
+	if turtle_ui == null or not turtle_ui.visible:
+		return false
+	var panel: Sprite2D = main.ui.turtleFile1
+	if panel == null or panel.texture == null:
+		return true
+	var panel_size: Vector2 = panel.texture.get_size() * panel.global_scale.abs()
+	var top_left: Vector2 = panel.global_position
+	if panel.centered:
+		top_left -= panel_size / 2.0
+	var rect := Rect2(top_left, panel_size)
+	return rect.has_point(get_viewport().get_mouse_position())
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventMouseButton and event.is_pressed()):
 		return
 	var wheel: InputEventMouseButton = event
+	if wheel.button_index != MOUSE_BUTTON_WHEEL_UP and wheel.button_index != MOUSE_BUTTON_WHEEL_DOWN:
+		return
+	if _isMouseOverTurtleMenu():
+		return
 	if wheel.button_index == MOUSE_BUTTON_WHEEL_UP:
 		goToFloor(floorLevel + 1)
 	elif wheel.button_index == MOUSE_BUTTON_WHEEL_DOWN:

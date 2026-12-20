@@ -58,7 +58,7 @@ func onTargetReached() -> void:
 			jackpotMulti = 100
 			jackpot = true
 		var floor_node = parent.get_parent() if parent else null
-		var floor_mult: float = floor_node.getFloorMultiplier() if floor_node and floor_node.has_method("getFloorMultiplier") else 1.0
+		var floor_mult: float = floor_node.getEarningsMultiplier() if floor_node and floor_node.has_method("getEarningsMultiplier") else 1.0
 		spawnCoinLabel(coins_reward * gemMultiplier * cartMultiplier * jackpotMulti * floor_mult)
 		target_x = -1000
 

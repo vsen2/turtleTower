@@ -34,13 +34,24 @@ position = Vector2(405.00003, 289)
 scale = Vector2(0.5152672, 0.48545766)
 texture = ExtResource("6_bfwpr")
 
-[node name="credits" type="Label" parent="." unique_id=12861864]
-offset_left = 492.0
+[node name="byWho" type="Label" parent="." unique_id=2055651824]
+offset_left = 516.0
 offset_top = 1242.0
 offset_right = 715.0
-offset_bottom = 1276.0
+offset_bottom = 1273.0
+scale = Vector2(1, 1.1336719)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 33
-text = "Made by: Victor"
+theme_override_font_sizes/font_size = 30
+text = "MADE BY VICTOR"
+
+[node name="version" type="Label" parent="." unique_id=2068691197]
+offset_left = 656.0
+offset_top = 1218.9999
+offset_right = 715.0
+offset_bottom = 1239.9999
+scale = Vector2(1, 1.1336719)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "v0.08.1"
 
 [connection signal="pressed" from="Button" to="Button" method="onButtonPressed"]

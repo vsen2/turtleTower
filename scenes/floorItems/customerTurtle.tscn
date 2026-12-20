@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://cf5oicbcdo18t" path="res://assets/turtles/turtle-turtlewalk1.png" id="2_dfwo6"]
 [ext_resource type="Texture2D" uid="uid://b6386yhdnph12" path="res://assets/turtles/turtle-turtleWalk2.png" id="3_ptnus"]
 [ext_resource type="Texture2D" uid="uid://jq5geayp6ur3" path="res://assets/turtles/turtle-turtlewalk3.png" id="4_kw0fr"]
+[ext_resource type="Texture2D" uid="uid://c7ccqfst0yw68" path="res://assets/iceCreamParlor/cone.png" id="5_0aapv"]
+[ext_resource type="Texture2D" uid="uid://ca4chhbcjeyr" path="res://assets/iceCreamParlor/flavorBase.png" id="6_g2axo"]
+[ext_resource type="Texture2D" uid="uid://dgidkwqkwyn64" path="res://assets/iceCreamParlor/scoopOutline.png" id="7_xwrbv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6snss"]
 size = Vector2(168, 117)
@@ -35,8 +38,267 @@ shape = SubResource("RectangleShape2D_6snss")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=669674736]
 z_index = 11
-position = Vector2(13, -1)
+position = Vector2(12, -1)
 rotation = -0.005483886
 scale = Vector2(0.10383152, 0.10350519)
 sprite_frames = SubResource("SpriteFrames_ccrme")
-frame_progress = 0.6933919
+frame_progress = 0.382807
+
+[node name="Cone" type="Sprite2D" parent="." unique_id=1898903834]
+visible = false
+z_index = 12
+position = Vector2(-89, 22.999998)
+scale = Vector2(0.09046409, 0.08586233)
+texture = ExtResource("5_0aapv")
+
+[node name="scoop1" type="Control" parent="Cone" unique_id=1851756899]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2101.943
+offset_top = -434.7168
+offset_right = 2141.943
+offset_bottom = -394.7168
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop1" unique_id=1914469696]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop1" unique_id=1035538217]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop2" type="Control" parent="Cone" unique_id=791417482]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2088.121
+offset_top = -556.98047
+offset_right = 2128.121
+offset_bottom = -516.98047
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop2" unique_id=1811206614]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop2" unique_id=868975130]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop3" type="Control" parent="Cone" unique_id=1352088378]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2074.293
+offset_top = -692.8291
+offset_right = 2114.293
+offset_bottom = -652.8291
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop3" unique_id=2063959995]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop3" unique_id=989799113]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop4" type="Control" parent="Cone" unique_id=988571117]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2060.4648
+offset_top = -828.67773
+offset_right = 2100.4648
+offset_bottom = -788.67773
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop4" unique_id=2015760861]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop4" unique_id=1672500501]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop5" type="Control" parent="Cone" unique_id=227116155]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2046.6367
+offset_top = -964.52637
+offset_right = 2086.6367
+offset_bottom = -924.52637
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop5" unique_id=1318039431]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop5" unique_id=1573133739]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop6" type="Control" parent="Cone" unique_id=1362824724]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2032.8086
+offset_top = -1100.376
+offset_right = 2072.8086
+offset_bottom = -1060.376
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop6" unique_id=583071152]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop6" unique_id=902809816]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop7" type="Control" parent="Cone" unique_id=468356020]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2018.9805
+offset_top = -1222.6406
+offset_right = 2058.9805
+offset_bottom = -1182.6406
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop7" unique_id=1490803854]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop7" unique_id=930367852]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop8" type="Control" parent="Cone" unique_id=608983521]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2005.1523
+offset_top = -1344.9004
+offset_right = 2045.1523
+offset_bottom = -1304.9004
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop8" unique_id=1840599419]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop8" unique_id=1863383636]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop9" type="Control" parent="Cone" unique_id=1800813347]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1991.3242
+offset_top = -1467.1621
+offset_right = 2031.3242
+offset_bottom = -1427.1621
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop9" unique_id=2061570064]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop9" unique_id=321604110]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop10" type="Control" parent="Cone" unique_id=840833112]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1977.4961
+offset_top = -1589.4238
+offset_right = 2017.4961
+offset_bottom = -1549.4238
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop10" unique_id=478603658]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop10" unique_id=1697639997]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop11" type="Control" parent="Cone" unique_id=591752521]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1963.6699
+offset_top = -1711.6836
+offset_right = 2003.6699
+offset_bottom = -1671.6836
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop11" unique_id=1786542521]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop11" unique_id=955210979]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")
+
+[node name="scoop12" type="Control" parent="Cone" unique_id=611326822]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1949.8418
+offset_top = -1833.9453
+offset_right = 1989.8418
+offset_bottom = -1793.9453
+
+[node name="FlavorBase" type="Sprite2D" parent="Cone/scoop12" unique_id=1235254239]
+z_index = 13
+position = Vector2(-2113.1787, 228.39612)
+scale = Vector2(0.9948104, 1.0456359)
+texture = ExtResource("6_g2axo")
+
+[node name="ScoopOutline" type="Sprite2D" parent="Cone/scoop12" unique_id=1583186099]
+z_index = 13
+position = Vector2(-2112.7466, 223.72644)
+scale = Vector2(1.0444841, 1.0226413)
+texture = ExtResource("7_xwrbv")

@@ -20,7 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="63_ow8of"]
 [ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="71_m4o51"]
 [ext_resource type="Script" uid="uid://pykfrwga6r1p" path="res://code/floorCode/PIZZASTORE.gd" id="123_jjh0s"]
-[ext_resource type="Texture2D" uid="uid://c8gwje6x74328" path="res://assets/pizzaStore/pizzaStore-textTop.png" id="124_34ffc"]
 [ext_resource type="Texture2D" uid="uid://bcotlm24rig5x" path="res://assets/pizzaStore/pizzaStore-betterMovingTable.png" id="125_5eoch"]
 [ext_resource type="Texture2D" uid="uid://dtt0kj0we2yo5" path="res://assets/pizzaStore/pizzaStore-smallCircl.png" id="126_dl2iq"]
 [ext_resource type="Script" uid="uid://cpop366hw4fhi" path="res://code/workstationCode/pizzaStation.gd" id="126_mm77e"]
@@ -79,10 +78,16 @@ scale = Vector2(0.99876344, 1)
 script = ExtResource("123_jjh0s")
 worker_offset = Vector2(260, 0)
 
-[node name="PizzaStoreTextTop" type="Sprite2D" parent="." unique_id=1962811596]
-position = Vector2(155.24998, 79.50023)
-scale = Vector2(0.27639446, 0.3115402)
-texture = ExtResource("124_34ffc")
+[node name="name" type="Label" parent="." unique_id=1765488633]
+layout_mode = 0
+offset_left = 24.029715
+offset_top = 45.0
+offset_right = 338.02972
+offset_bottom = 106.0
+scale = Vector2(1, 1.1336719)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "PIZZA STORE"
 
 [node name="pizzaStation" type="Sprite2D" parent="." unique_id=191279708]
 position = Vector2(283.49994, 301.12488)
@@ -290,7 +295,7 @@ texture_hover = ExtResource("32_vrx01")
 
 [node name="PizzaUI" type="Control" parent="." unique_id=2031361458]
 visible = false
-z_index = 22
+z_index = 200
 anchors_preset = 0
 offset_left = 27.0
 offset_top = 197.0

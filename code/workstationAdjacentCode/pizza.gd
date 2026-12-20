@@ -46,9 +46,9 @@ func _process(delta: float) -> void:
 		elif global_position.x < 20 and not madeMoney:
 			print("made money")
 			var floor_node := get_parent()
-			if floor_node and not floor_node.has_method("getFloorMultiplier"):
+			if floor_node and not floor_node.has_method("getEarningsMultiplier"):
 				floor_node = floor_node.get_parent()
-			var floor_mult: float = floor_node.getFloorMultiplier() if floor_node and floor_node.has_method("getFloorMultiplier") else 1.0
+			var floor_mult: float = floor_node.getEarningsMultiplier() if floor_node and floor_node.has_method("getEarningsMultiplier") else 1.0
 			var earned: float = amountEarned * floor_mult
 			GameManager.addCoins(earned)
 			GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), get_parent().global_position + Vector2(-100,-70), Color.WEB_GREEN, 25)

@@ -2,15 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmknanxfs4vu8" path="res://code/mainGameCode/mainGame.gd" id="1_r4e17"]
 [ext_resource type="Texture2D" uid="uid://c485tyocvel8h" path="res://assets/UI/UI-Background.webp" id="2_y57op"]
-[ext_resource type="Script" uid="uid://byrve8gr2y7pj" path="res://code/floorCode/turtlePenFloor.gd" id="3_11yus"]
-[ext_resource type="Texture2D" uid="uid://cjs8q137dnn3f" path="res://assets/turtlePen/turtlePen-border.png" id="3_mlv25"]
-[ext_resource type="Texture2D" uid="uid://ci4t6q8l0p7ej" path="res://assets/turtles/turtle-icon.png" id="4_155or"]
-[ext_resource type="PackedScene" uid="uid://dcb22h11blrgx" path="res://scenes/turtle.tscn" id="5_vtx2l"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
-[ext_resource type="Texture2D" uid="uid://b61llc7bk4nq1" path="res://assets/button/button-buyTurtle.png" id="15_ih3m7"]
-[ext_resource type="Texture2D" uid="uid://br5womqpf3516" path="res://assets/button/button-buyTurtleHover.png" id="16_11yus"]
-[ext_resource type="Texture2D" uid="uid://dfq7apr3l6yrb" path="res://assets/UI/UI-upgradePen.png" id="17_b6ruc"]
-[ext_resource type="Texture2D" uid="uid://c6vfe8gx6gj5l" path="res://assets/UI/UI-upgradePenHover.png" id="18_155or"]
 [ext_resource type="Script" uid="uid://cdmt0somwrnfm" path="res://code/mainGameCode/menuCode.gd" id="51_r4e17"]
 [ext_resource type="Texture2D" uid="uid://dneg4ij2ds66k" path="res://assets/button/button-turtleMenu.png" id="52_joh2r"]
 [ext_resource type="Texture2D" uid="uid://b7nhlrwwjxs8b" path="res://assets/button/button-turtleMenuHover.png" id="53_yton5"]
@@ -55,74 +47,6 @@ script = ExtResource("1_r4e17")
 position = Vector2(371.99997, -2835)
 scale = Vector2(1.522, 32.774)
 texture = ExtResource("2_y57op")
-
-[node name="TURTLE PEN" type="Control" parent="." unique_id=1170629106 node_paths=PackedStringArray("grid")]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 720.0
-offset_bottom = 1280.0
-script = ExtResource("3_11yus")
-turtle_icon = ExtResource("4_155or")
-turtle_scene = ExtResource("5_vtx2l")
-grid = NodePath("../CanvasLayer/TurtleUI/File1/scrollTurtles/turtleGrid")
-penID = 2
-
-[node name="TurtlePen" type="Sprite2D" parent="TURTLE PEN" unique_id=910034301]
-position = Vector2(364.00003, 718)
-scale = Vector2(0.84944916, 0.85900265)
-texture = ExtResource("3_mlv25")
-
-[node name="addTurtle" type="TextureButton" parent="TURTLE PEN" unique_id=1403598825]
-layout_mode = 0
-offset_left = 186.0
-offset_top = 36.0
-offset_right = 1746.0
-offset_bottom = 912.0
-scale = Vector2(0.20036061, 0.18369158)
-texture_normal = ExtResource("15_ih3m7")
-texture_hover = ExtResource("16_11yus")
-
-[node name="turtleCost" type="Label" parent="TURTLE PEN/addTurtle" unique_id=1541145669]
-layout_mode = 0
-offset_left = 499.1001
-offset_top = 495.39575
-offset_right = 1880.1001
-offset_bottom = 773.03503
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 160
-text = "Cost: XXX"
-
-[node name="addPenSpace" type="TextureButton" parent="TURTLE PEN" unique_id=611735595]
-z_index = 50
-layout_mode = 0
-offset_left = 19.0
-offset_top = 1132.0
-offset_right = 1589.6143
-offset_bottom = 1779.0
-scale = Vector2(0.23073152, 0.19869651)
-texture_normal = ExtResource("17_b6ruc")
-texture_hover = ExtResource("18_155or")
-
-[node name="penSpaceLabel" type="Label" parent="TURTLE PEN/addPenSpace" unique_id=712537936]
-layout_mode = 0
-offset_left = 589.4296
-offset_top = 412.68958
-offset_right = 2424.1711
-offset_bottom = 1424.3116
-scale = Vector2(0.5066718, 0.6269463)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 200
-text = "Cost: XXX"
-
-[node name="turtleCount" type="Label" parent="TURTLE PEN" unique_id=1950608965]
-layout_mode = 0
-offset_left = 576.0
-offset_top = 1214.0
-offset_right = 691.0
-offset_bottom = 1276.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 40
-text = "XX/XX"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1540102641]
 script = ExtResource("51_r4e17")
@@ -282,9 +206,9 @@ visible = false
 z_index = 51
 custom_minimum_size = Vector2(200, 200)
 offset_left = -282.60648
-offset_top = -297.98575
+offset_top = -297.98572
 offset_right = 287.76004
-offset_bottom = 427.9736
+offset_bottom = 427.97363
 horizontal_scroll_mode = 0
 
 [node name="turtleGrid" type="GridContainer" parent="CanvasLayer/TurtleUI/File1/scrollTurtles" unique_id=1406594791]
@@ -298,9 +222,9 @@ visible = false
 z_index = 51
 custom_minimum_size = Vector2(200, 200)
 offset_left = -282.60648
-offset_top = -297.98575
+offset_top = -297.98572
 offset_right = 287.76004
-offset_bottom = 427.9736
+offset_bottom = 427.97363
 horizontal_scroll_mode = 0
 
 [node name="turtleGrid" type="GridContainer" parent="CanvasLayer/TurtleUI/File1/scrollSeaTurtles" unique_id=85686074]
@@ -328,12 +252,12 @@ columns = 5
 [node name="Label" type="Label" parent="CanvasLayer/TurtleUI/File1" unique_id=837619009]
 z_index = 51
 offset_left = -268.46515
-offset_top = -470.13922
-offset_right = -160.46515
-offset_bottom = -425.13922
+offset_top = -457.38666
+offset_right = -155.46515
+offset_bottom = -412.38666
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
-text = "Turtles"
+text = "TURTLES"
 
 [node name="turtleScroll" type="TextureButton" parent="CanvasLayer/TurtleUI/File1" unique_id=1098159392]
 offset_left = -0.7229004
@@ -393,13 +317,13 @@ columns = 5
 
 [node name="Label" type="Label" parent="CanvasLayer/TurtleUI/File2" unique_id=1410566812]
 z_index = 51
-offset_left = -36.767395
-offset_top = -471.82803
-offset_right = 38.652954
-offset_bottom = -426.82803
+offset_left = -34.881866
+offset_top = -462.5606
+offset_right = 31.118134
+offset_bottom = -429.5606
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
-text = "Hats"
+text = "HATS"
 
 [node name="File3" type="Sprite2D" parent="CanvasLayer/TurtleUI" unique_id=897265506]
 position = Vector2(358.76672, 658.14594)
@@ -408,10 +332,10 @@ texture = ExtResource("60_4b36k")
 
 [node name="Label" type="Label" parent="CanvasLayer/TurtleUI/File3" unique_id=1984659739]
 z_index = 51
-offset_left = 182.17157
-offset_top = -471.82803
-offset_right = 274.56146
-offset_bottom = -420.9525
+offset_left = 193.48462
+offset_top = -464.54102
+offset_right = 241.48462
+offset_bottom = -431.54102
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "TBD"
@@ -424,26 +348,26 @@ texture = ExtResource("61_1v8b0")
 
 [node name="fileButton1" type="Button" parent="CanvasLayer/TurtleUI" unique_id=95537812]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 124.0
-offset_right = 238.0
-offset_bottom = 197.0
+offset_left = 24.0
+offset_top = 143.0
+offset_right = 246.0
+offset_bottom = 216.0
 flat = true
 
 [node name="fileButton2" type="Button" parent="CanvasLayer/TurtleUI" unique_id=365582612]
 layout_mode = 0
 offset_left = 243.0
-offset_top = 124.0
+offset_top = 134.0
 offset_right = 478.0
-offset_bottom = 194.0
+offset_bottom = 204.0
 flat = true
 
 [node name="fileButton3" type="Button" parent="CanvasLayer/TurtleUI" unique_id=190172858]
 layout_mode = 0
-offset_left = 483.0
-offset_top = 125.0
-offset_right = 703.0
-offset_bottom = 197.0
+offset_left = 478.0
+offset_top = 131.0
+offset_right = 698.0
+offset_bottom = 203.0
 flat = true
 
 [node name="Line" type="Sprite2D" parent="CanvasLayer/TurtleUI" unique_id=404695884]

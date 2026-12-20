@@ -1,65 +1,48 @@
 extends Node
 
+# hats with corresponding full textures and names
 @export var hats: Array[Texture2D] = [
-	preload("res://assets/hats/hat-Chef.png"),
-	preload("res://assets/hats/hat-Dunce.png"),
-	preload("res://assets/hats/hat-Egg.png"),
-	preload("res://assets/hats/hat-FishingRod.png"),
-	preload("res://assets/hats/hat-FunnyPropellor.png"),
-	preload("res://assets/hats/hat-GooglyEyes.png"),
-	preload("res://assets/hats/hat-KingCrown.png"),
-	preload("res://assets/hats/hat-Leaf.png"),
-	preload("res://assets/hats/hat-Plunger.png"),
-	preload("res://assets/hats/hat-QueenCrown.png"),
-	preload("res://assets/hats/hat-Sombrero.png"),
-	preload("res://assets/hats/hat-Tophat.png"),
-	preload("res://assets/hats/hat-TrafficCone.png"),
-	preload("res://assets/hats/hat-Cowboy.png"),
-	preload("res://assets/hats/hat-Christmas.png"),
-	preload("res://assets/hats/hat-MagicChristmas.png"),
-	preload("res://assets/hats/hat-SandBucket.png"),
-	preload("res://assets/hats/hat-JackOlantern.png"),
-	preload("res://assets/hats/hat-Halo.png"),
-	preload("res://assets/hats/hat-Dino.png"),
-	preload("res://assets/hats/hat-IceCream.png"),
-	preload("res://assets/hats/hat-Beanie.png"),
-	preload("res://assets/hats/hat-Banana.png"),
-	preload("res://assets/hats/hat-Batman.png"),
-	preload("res://assets/hats/hat-Drinks.png"),
-	preload("res://assets/hats/hat-Skull.png"),
-	preload("res://assets/hats/hat-Steampunk.png"),
-	preload("res://assets/hats/hat-MagicSteampunk.png"),
-	preload("res://assets/hats/hat-joystick.png"), 
-	preload("res://assets/hats/hat-pixel.png"), 
-	preload("res://assets/hats/hat-VR.png"), 
+	preload("res://assets/hats/hat-Chef.png"), #HAT NO. 0 chef
+	preload("res://assets/hats/hat-Dunce.png"), #HAT NO. 1 dunce cone
+	preload("res://assets/hats/hat-Egg.png"), #HAT NO. 2 egg
+	preload("res://assets/hats/hat-Fishbowl.png"), #HAT NO. 3 fishbowl
+	preload("res://assets/hats/hat-FishingRod.png"), #HAT NO. 4 fishing rod
+	preload("res://assets/hats/hat-FunnyPropellor.png"), #HAT NO. 5 propellor
+	preload("res://assets/hats/hat-GooglyEyes.png"), #HAT NO. 6 googly eyes
+	preload("res://assets/hats/hat-KingCrown.png"), #HAT NO. 7 king crown
+	preload("res://assets/hats/hat-Leaf.png"), #HAT NO. 8 leaf
+	preload("res://assets/hats/hat-Plunger.png"), #HAT NO. 9 plunger
+	preload("res://assets/hats/hat-QueenCrown.png"), #HAT NO. 10 queen crown
+	preload("res://assets/hats/hat-Sombrero.png"), #HAT NO. 11 sombrero
+	preload("res://assets/hats/hat-Tophat.png"), #HAT NO. 12 top hat
+	preload("res://assets/hats/hat-TrafficCone.png"), #HAT NO. 13 traffic
+	preload("res://assets/hats/hat-Cowboy.png"), #HAT NO. 14 cowboy
+	preload("res://assets/hats/hat-Beard.png"), #HAT NO. 15 beard
+	preload("res://assets/hats/hat-Christmas.png"), #HAT NO. 16 christmas tree
+	preload("res://assets/hats/hat-MagicChristmas.png"), #HAT NO. 17 CHRISTMAS TREE
+	preload("res://assets/hats/hat-SandBucket.png"), #HAT NO. 18 sand bucket
+	preload("res://assets/hats/hat-JackOlantern.png"), #HAT NO. 19 jack o lantern
+	preload("res://assets/hats/hat-Halo.png"), #HAT NO. 20 halo
+	preload("res://assets/hats/hat-Dino.png"), #HAT NO. 21 dino
+	preload("res://assets/hats/hat-IceCream.png"), #HAT NO. 22 iceCream
+	preload("res://assets/hats/hat-Beanie.png"), #HAT NO. 23 beanie
+	preload("res://assets/hats/hat-Banana.png"), #HAT NO. 24 banana
+	preload("res://assets/hats/hat-Batman.png"), #HAT NO. 25 batman
+	preload("res://assets/hats/hat-Drinks.png"), #HAT NO. 26 drinks hat with straw
+	preload("res://assets/hats/hat-Skull.png"), #HAT NO. 27 skull
+	preload("res://assets/hats/hat-Steampunk.png"), #HAT NO. 28 steampunk
+	preload("res://assets/hats/hat-MagicSteampunk.png"), #HAT NO. 29 STEAMPUNK
+	preload("res://assets/hats/hat-joystick.png"), #HAT NO. 30 joystick
+	preload("res://assets/hats/hat-pixel.png"), #HAT NO. 31 pixel
+	preload("res://assets/hats/hat-VR.png"), #HAT NO. 32 VR
+	preload("res://assets/hats/hat-cherry.png"), #HAT NO. 33 cherry
+	preload("res://assets/hats/hat-sprinkleCone.png"), #HAT NO. 34 sprinkle cone
+	preload("res://assets/hats/hat-bigFlower.png"), #HAT NO. 35 big flower
+	preload("res://assets/hats/hat-bigFlowerSpecial.png"), #HAT NO. 36 BIG FLOWER
+	preload("res://assets/hats/hat-flowerPot.png"), #HAT NO. 37 flower pot
+	preload("res://assets/hats/hat-bumbleBee.png"), #HAT NO. 38 bee 
 	]
-	
-signal hats_changed
 
-var turtle_coins: float = 100000.0
-var hat_coins: int = 0
-var owned_hats: Array[int] = []
-## How many special (magic) hats you've ever got. Goes up in addHat().
-var special_hats: int = 0
-## Hat numbers that count as special: 17 = Magic Christmas, 29 = Magic Steampunk.
-const SPECIAL_HAT_IDS: Array[int] = [17, 29]
-
-func coinCount(amount: float) -> String:
-	var num = ""
-	var multi = ""
-	if (amount > 1000000000):
-		return "%.2fb" % (amount / 1000000000.0)
-	elif (amount > 1000000):
-		return "%.2fm" % (amount / 1000000.0)
-	elif(amount > 1000):
-		return "%.2fk" % (amount / 1000.0)
-	elif is_equal_approx(amount, round(amount)):
-		return str(int(round(amount)))
-	else:
-		return "%.2f" % amount
-
-
-	
 @export var hatsCentered: Array[Texture2D] = [
 	preload("res://assets/hats/hatCentered-Chef.png"),
 	preload("res://assets/hats/hatCentered-Dunce.png"),
@@ -93,14 +76,48 @@ func coinCount(amount: float) -> String:
 	preload("res://assets/hats/hatCentered-MagicSteampunk.png"), 
 	preload("res://assets/hats/hatCentered-joystick.png"), 
 	preload("res://assets/hats/hatCentered-pixel.png"), 
-	preload("res://assets/hats/hatCentered-VR.png")]
+	preload("res://assets/hats/hatCentered-VR.png"),
+	preload("res://assets/hats/hatCentered-cherry.png"),
+	preload("res://assets/hats/hatCentered-sprinkleCone.png"),
+	preload("res://assets/hats/hatCentered-bigFlower.png"),
+	preload("res://assets/hats/hatCentered-bigFlowerSpecial.png"),
+	preload("res://assets/hats/hatCentered-flowerPot.png"),
+	preload("res://assets/hats/hatCentered-bumbleBee.png"),
+	]
 	
 @export var hatNames: Array[String] = [
 	"Chef Hat","Dunce Hat","Nest Hat","Fishbowl Hat","Fishing Rod Hat","Joyful Hat","Eyes Hat","King Crown","Leaf Hat","Plunger Hat",
 	"Queen Crown","Sombrero Hat","Top Hat","Traffic Cone Hat","Cowboy Hat","Beard Hat","Christmas Tree Hat","Special Christmas Hat",
 	"Sand Bucket Hat","Jack O Lantern","Halo","Dino Hat", "Ice Cream Hat", "Beanie", "Banana Hat", "Bat Hat", "Drink Hat", "Skull", 
-	"Steampunk Hat", "Special Steampunk Hat", "Joystick hat", "Pixel hat", "VR headset" 
+	"Steampunk Hat", "Special Steampunk Hat", "Joystick hat", "Pixel hat", "VR headset", "Cherry Hat", "Sprinkle Cone", "Big Flower Hat", 
+	"Special Big Flower Hat", "Flower Pot Hat", "Bee Hat"
 	]
+		
+signal hats_changed
+
+var turtle_coins: float = 1000000000.0
+var hat_coins: int = 0
+var owned_hats: Array[int] = []
+## How many special (magic) hats you've ever got. Goes up in addHat().
+var special_hats: int = 0
+## Hat numbers that count as special: 17 = Magic Christmas, 29 = Magic Steampunk, 36 = Special Big Flower.
+const SPECIAL_HAT_IDS: Array[int] = [17, 29, 36]
+
+func coinCount(amount: float) -> String:
+	var num = ""
+	var multi = ""
+	if (amount > 1000000000000):
+		return "%.2ft" % (amount / 1000000000000.0)
+	elif (amount > 1000000000):
+		return "%.2fb" % (amount / 1000000000.0)
+	elif (amount > 1000000):
+		return "%.2fm" % (amount / 1000000.0)
+	elif(amount > 1000):
+		return "%.2fk" % (amount / 1000.0)
+	elif is_equal_approx(amount, round(amount)):
+		return str(int(round(amount)))
+	else:
+		return "%.2f" % amount
 		
 @export var numHats = hats.size()
 signal coins_changed(new_amount: float)
@@ -143,7 +160,8 @@ func setOwnedHats(list: Array) -> void:
 func isSpecialHat(hat_id: int) -> bool:
 	if hat_id < 0 or hat_id >= hats.size():
 		return false
-	return "Magic" in hats[hat_id].resource_path
+	var path: String = hats[hat_id].resource_path
+	return "Magic" in path or "Special" in path
 
 ## Counts every magic hat: the ones in your hat inventory
 ## plus the ones turtles are wearing in every pen.

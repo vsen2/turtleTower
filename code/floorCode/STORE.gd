@@ -29,7 +29,7 @@ var upgrade5Cost = 100
 @export var upgrade1Multiplier: float = 1.0 # customer walking speed
 @export var upgrade2Multiplier: float = 1.0 # how fast customers eat
 @export var upgrade3Multiplier: float = 1.0 # coins per apple
-@export var upgrade4Multiplier: float = 1.0 # timer
+@export var upgrade4Multiplier: float = 10.0 # timer (seconds)
 @export var upgrade5Multiplier: int = 1     # apples per customer
 
 func _ready() -> void:
@@ -47,7 +47,7 @@ func updateLabels() -> void:
 	upgrade1ValueLabel.text = "current multiplier: %.2fx" % upgrade1Multiplier
 	upgrade2ValueLabel.text = "current multiplier: %.2fx" % upgrade2Multiplier
 	upgrade3ValueLabel.text = "current multiplier: %.2fx" % upgrade3Multiplier
-	upgrade4ValueLabel.text = "current multiplier: %.2fx" % upgrade4Multiplier
+	upgrade4ValueLabel.text = "time (seconds): %.2f" % upgrade4Multiplier
 	upgrade5ValueLabel.text = "current multiplier: %dx" % upgrade5Multiplier
 
 func onUpgradesStorePressed() -> void:
@@ -75,9 +75,12 @@ func onUpgrade3Pressed() -> void:
 		requestSave()
 
 func onUpgrade4Pressed() -> void:
+	if upgrade4Multiplier <= 0.5:
+		GameManager.spawnNopeLabel("Timer is already at max speed (0.5s)!")
+		return
 	if GameManager.spendCoins(scaledCost(upgrade4Cost)):
 		upgrade4Cost = upgrade4Cost * 2
-		upgrade4Multiplier += 0.25
+		upgrade4Multiplier = maxf(0.5, upgrade4Multiplier - 0.5)
 		updateLabels()
 		requestSave()
 
@@ -102,19 +105,15 @@ func getUpgradesData() -> Dictionary:
 		"upgrade5Multiplier": upgrade5Multiplier,
 	}
 
-## Reads the new key, or the old name from saves made before the rename.
-func _read(data: Dictionary, key: String, oldKey: String, fallback):
-	return data.get(key, data.get(oldKey, fallback))
-
 func loadUpgradesData(data: Dictionary) -> void:
-	upgrade1Cost = int(_read(data, "upgrade1Cost", "customerSpeedCost", upgrade1Cost))
-	upgrade2Cost = int(_read(data, "upgrade2Cost", "feedWorkersCost", upgrade2Cost))
-	upgrade3Cost = int(_read(data, "upgrade3Cost", "betterFruitCost", upgrade3Cost))
-	upgrade4Cost = int(_read(data, "upgrade4Cost", "timerCost", upgrade4Cost))
-	upgrade5Cost = int(_read(data, "upgrade5Cost", "extraAppleCost", upgrade5Cost))
-	upgrade1Multiplier = float(_read(data, "upgrade1Multiplier", "customerSpeedMultiplier", upgrade1Multiplier))
-	upgrade2Multiplier = float(_read(data, "upgrade2Multiplier", "feedWorkersMultiplier", upgrade2Multiplier))
-	upgrade3Multiplier = float(_read(data, "upgrade3Multiplier", "betterFruitMultiplier", upgrade3Multiplier))
-	upgrade4Multiplier = float(_read(data, "upgrade4Multiplier", "timerMultiplier", upgrade4Multiplier))
-	upgrade5Multiplier = int(_read(data, "upgrade5Multiplier", "appleMultiplier", upgrade5Multiplier))
+	upgrade1Cost = int(data.get("upgrade1Cost", upgrade1Cost))
+	upgrade2Cost = int(data.get("upgrade2Cost", upgrade2Cost))
+	upgrade3Cost = int(data.get("upgrade3Cost", upgrade3Cost))
+	upgrade4Cost = int(data.get("upgrade4Cost", upgrade4Cost))
+	upgrade5Cost = int(data.get("upgrade5Cost", upgrade5Cost))
+	upgrade1Multiplier = float(data.get("upgrade1Multiplier", upgrade1Multiplier))
+	upgrade2Multiplier = float(data.get("upgrade2Multiplier", upgrade2Multiplier))
+	upgrade3Multiplier = float(data.get("upgrade3Multiplier", upgrade3Multiplier))
+	upgrade4Multiplier = maxf(0.5, float(data.get("upgrade4Multiplier", upgrade4Multiplier)))
+	upgrade5Multiplier = int(data.get("upgrade5Multiplier", upgrade5Multiplier))
 	updateLabels()

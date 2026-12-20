@@ -18,9 +18,9 @@ var level: int = 1
 @onready var seed: Sprite2D = get_node_or_null("Seed")
 
 var flowerNumber: int
-var growingTime: float = 5.0 
+var timerLength: float = 120.0
+var timeLeft: float = 120.0
 
-var plantTimer: Timer
 @onready var timerLabel: Label = $growthTimer
 
 var grow_tween: Tween
@@ -37,18 +37,23 @@ var workerInRange: bool = false
 var rareSeed: bool = true
 
 func _ready() -> void:
-	base_scales = [plant1.scale, plant2.scale, plant3.scale, plant4.scale, plant5.scale]
+	# Normalize every pot's plant scales to pot1's normal size so duplicated pots
+	# can never start oversized or compound across growth cycles.
+	base_scales = [Vector2.ONE, Vector2.ONE, Vector2.ONE, Vector2(1.074, 1.172), Vector2.ONE]
+	plant1.scale = base_scales[0]
+	plant2.scale = base_scales[1]
+	plant3.scale = base_scales[2]
+	plant4.scale = base_scales[3]
+	plant5.scale = base_scales[4]
 	base_positions = [plant1.position, plant2.position, plant3.position, plant4.position, plant5.position]
 	flowerNumber = randi_range(1,3)
-		
-	plantTimer = Timer.new()
-	plantTimer.wait_time = growingTime/(get_parent().sunlampMulti*get_parent().fertilizerSpeed)
-	plantTimer.one_shot = true
-	plantTimer.autostart = false
-	plantTimer.timeout.connect(_onGrowthFinished)
-	add_child(plantTimer)
 	if growing:
-		plantTimer.start(growingTime * randf_range(0.3, 1.0))
+		timeLeft = timerLength * randf_range(0.3, 1.0)
+
+func getGrowthSpeed() -> float:
+	var lamp: float = maxf(float(get_parent().sunlampMulti), 0.1)
+	var fert: float = (1.0 + float(get_parent().fertilizerSpeed) / 100.0) if fertilized else 1.0
+	return lamp + fert - 1
 
 func _onGrowthFinished() -> void:
 	if grow_tween and grow_tween.is_valid():
@@ -78,18 +83,23 @@ func _process(delta: float) -> void:
 	workerInRange = touching
 
 	if growing:
+		var speed_mult: float = getGrowthSpeed()
+		timeLeft = maxf(timeLeft - delta * speed_mult, 0.0)
 		timerLabel.visible = true
-		var timer_mult: float = 1.0
-		timerLabel.text = "%.1fs" % plantTimer.time_left
+		timerLabel.text = "%.1fs" % (timeLeft / speed_mult)
+
+		if timeLeft <= 0.0:
+			_onGrowthFinished()
+			return
 
 		# growing plants
-		if plantTimer.time_left <= growingTime * 0.2:
+		if timeLeft <= timerLength * 0.2:
 			level = 4
-		elif plantTimer.time_left <= growingTime * 0.4:
+		elif timeLeft <= timerLength * 0.4:
 			level = 3
-		elif plantTimer.time_left <= growingTime * 0.6:
+		elif timeLeft <= timerLength * 0.6:
 			level = 2
-		elif plantTimer.time_left <= growingTime * 0.8:
+		elif timeLeft <= timerLength * 0.8:
 			level = 1
 		else:
 			level = 0
@@ -97,11 +107,10 @@ func _process(delta: float) -> void:
 		if level != last_level:
 			last_level = level
 			if level >= 1 and level <= 4:
-				var stage_time: float = growingTime * 0.2  # time per stage
+				var stage_time: float = (timerLength * 0.2) / speed_mult  # time per stage at current speed
 				var sprites: Array[Sprite2D] = [plant1, plant2, plant3, plant4, plant5]
 				animateStageGrow(sprites[level - 1], base_scales[level - 1], base_positions[level - 1], stage_time)
 	else:
-		plantTimer.wait_time = growingTime/(get_parent().sunlampMulti*get_parent().fertilizerSpeed)
 		timerLabel.visible = false
 		
 func animateStageGrow(plant_sprite: Sprite2D, normal_scale: Vector2, normal_pos: Vector2, stage_duration: float) -> void:
@@ -132,10 +141,10 @@ func onWorkerHit() -> void:
 	elif not growing and not selling:
 		selling = true
 		var floor_node = get_parent().get_parent() if get_parent() else null
-		var floor_mult: float = floor_node.getFloorMultiplier() if floor_node and floor_node.has_method("getFloorMultiplier") else 1.0
+		var floor_mult: float = floor_node.getEarningsMultiplier() if floor_node and floor_node.has_method("getEarningsMultiplier") else 1.0
 		var earned: float = baseEarnings * floor_mult
 		if rareSeed:
-			earned *= 100
+			earned *= 40
 		GameManager.addCoins(earned)
 		GameManager.spawnFloatingLabel(self, "+SOLD $%s" % GameManager.coinCount(earned), global_position + Vector2(0, -150), Color.WEB_GREEN, 25)
 		level = 0
@@ -157,7 +166,7 @@ func onWorkerHit() -> void:
 		selling = false
 		planting = false
 		rareSeed = false
-		plantTimer.start(growingTime) 
+		timeLeft = timerLength
 	
 
 func refreshVis() -> void:

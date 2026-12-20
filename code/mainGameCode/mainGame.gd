@@ -61,6 +61,7 @@ func _ready() -> void:
 	floorNavigator.label = $CanvasLayer/floorLabel
 	add_child(floorNavigator)
 	floorNavigator.floor_changed.connect(ui.updateSpecialHats)
+	floorNavigator.floor_changed.connect(closeAllFloorUis)
 	ui.updateSpecialHats(floorNavigator.floorLevel)
 
 	# Loads the save AND builds every spot's unlock/add buttons (via updateUiState).
@@ -90,6 +91,11 @@ func saveGame() -> void:
 
 func onClearDataButtonPressed() -> void:
 	saveSystem.clearData()
+
+func closeAllFloorUis(_new_floor: int) -> void:
+	for f in getFloors():
+		if f.has_method("closeUpgradeUi"):
+			f.closeUpgradeUi()
 
 # ------------------------------------------------------------ finding floors
 

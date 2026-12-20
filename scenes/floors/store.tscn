@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c668llpujhila"]
 
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
 [ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="31_akjxb"]
@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://b0ae226bpkb6l" path="res://assets/store/store-moreApples.png" id="43_gm02q"]
 [ext_resource type="Texture2D" uid="uid://c26tfcuf3xgsb" path="res://assets/store/store-moreApplesGrey.png" id="44_07pt3"]
 [ext_resource type="Script" uid="uid://b2m5mlvdo42qg" path="res://code/floorCode/STORE.gd" id="45_mlv25"]
-[ext_resource type="Texture2D" uid="uid://dc423hqet2bqx" path="res://assets/store/store-text.png" id="46_83607"]
 [ext_resource type="Texture2D" uid="uid://27fb28qknlw2" path="res://assets/store/store-cashRegister.png" id="47_vny5k"]
 [ext_resource type="Script" uid="uid://bgtx877jsf1no" path="res://code/workstationCode/cashRegister.gd" id="48_8lcmr"]
 [ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store/store-timer.png" id="49_ga3rw"]
@@ -22,7 +21,6 @@
 [ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="62_683hg"]
 [ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="63_ow8of"]
 [ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="71_m4o51"]
-
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
 
@@ -36,42 +34,83 @@ floorNumber = -1
 floorSpecialHats = Array[int]([23, 10, 27])
 buttonOffset = Vector2(-300, -60)
 
-[node name="StoreNoBg" type="Sprite2D" parent="." unique_id=1229957735]
-position = Vector2(171.87503, 103.375)
-scale = Vector2(0.1708995, 0.14011475)
-texture = ExtResource("46_83607")
+[node name="name" type="Label" parent="." unique_id=1588869809]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 24.0
+offset_right = 193.0
+offset_bottom = 85.0
+scale = Vector2(1, 1.1336719)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 80
+text = "STORE"
 
 [node name="CashRegister1" type="Sprite2D" parent="." unique_id=599831646]
-modulate = Color(0.52906674, 0.5290667, 0.5290667, 1)
 position = Vector2(355.40628, 326.37512)
 scale = Vector2(0.44199967, 0.25138354)
 texture = ExtResource("47_vny5k")
 script = ExtResource("48_8lcmr")
-baseCost = 20
+
+[node name="timer_label" type="Label" parent="CashRegister1" unique_id=1131805556]
+offset_left = 614.4659
+offset_top = -649.90375
+offset_right = 710.4659
+offset_bottom = -588.90375
+scale = Vector2(1.0342114, 1.6185521)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "00s"
 
 [node name="CashRegister2" type="Sprite2D" parent="." unique_id=167163349]
-modulate = Color(0.5294118, 0.5294118, 0.5294118, 1)
 position = Vector2(356.9063, 585.3751)
 scale = Vector2(0.4439812, 0.25138354)
 texture = ExtResource("47_vny5k")
 script = ExtResource("48_8lcmr")
-baseCost = 40
+baseCost = 25
+
+[node name="timer_label" type="Label" parent="CashRegister2" unique_id=1231600727]
+offset_left = 614.4659
+offset_top = -649.90375
+offset_right = 710.4659
+offset_bottom = -588.90375
+scale = Vector2(1.0342114, 1.6185521)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "00s"
 
 [node name="CashRegister3" type="Sprite2D" parent="." unique_id=174330305]
-modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
 position = Vector2(363.90628, 852.375)
 scale = Vector2(0.4426602, 0.25138354)
 texture = ExtResource("47_vny5k")
 script = ExtResource("48_8lcmr")
-baseCost = 80
+baseCost = 625
+
+[node name="timer_label" type="Label" parent="CashRegister3" unique_id=278194130]
+offset_left = 614.4659
+offset_top = -649.90375
+offset_right = 710.4659
+offset_bottom = -588.90375
+scale = Vector2(1.0342114, 1.6185521)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "00s"
 
 [node name="CashRegister4" type="Sprite2D" parent="." unique_id=1601957721]
-modulate = Color(0.581033, 0.58103293, 0.5810329, 1)
 position = Vector2(360.90628, 1126.375)
 scale = Vector2(0.44662318, 0.25138354)
 texture = ExtResource("47_vny5k")
 script = ExtResource("48_8lcmr")
 baseCost = 160
+
+[node name="timer_label" type="Label" parent="CashRegister4" unique_id=129812785]
+offset_left = 614.4659
+offset_top = -649.90375
+offset_right = 710.4659
+offset_bottom = -588.90375
+scale = Vector2(1.0342114, 1.6185521)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "00s"
 
 [node name="LineNoBg" type="Sprite2D" parent="." unique_id=2120682538]
 position = Vector2(369.87503, 937.3756)
@@ -110,7 +149,7 @@ texture_hover = ExtResource("32_vrx01")
 
 [node name="StoreUI" type="Control" parent="." unique_id=227781087]
 visible = false
-z_index = 22
+z_index = 200
 anchors_preset = 0
 offset_left = 27.0
 offset_top = 197.0

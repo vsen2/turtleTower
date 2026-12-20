@@ -51,9 +51,9 @@ func _ready() -> void:
 	super()
 	add_to_group("job_spots")
 	z_index = 10
-	# Wheat plants draw at 9 (10 - 1) and the scythe at 16 (10 + 6),
-	# so the worker goes in between: in front of the wheat, behind the scythe.
-	workerZIndex = z_index + 3
+	# Wheat plants draw at 8 (10 - 2), the chute at 10, and the scythe at 16 (10 + 6),
+	# so the worker at 9 is behind the chute and scythe, in front of the wheat.
+	workerZIndex = z_index - 1
 	for wheat in wheatPlants:
 		_baseScales.append(wheat.scale)
 	_update_visible_plants()
@@ -116,7 +116,7 @@ func _update_visible_plants() -> void:
 		return  # setter can run before the nodes exist
 	for i in wheatPlants.size():
 		wheatPlants[i].visible = i < (get_parent().upgrade5Multiplier+1) * 2
-		wheatPlants[i].z_index = -1
+		wheatPlants[i].z_index = -2
 
 
 func _shrink_wheat() -> void:

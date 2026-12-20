@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cno5tismasru"
-path="res://.godot/imported/mailDelivery-titleText.png-9a2fc091a5642888a6fff0e9186dbd61.ctex"
+uid="uid://dqs27pfcxaddj"
+path="res://.godot/imported/hatCentered-bigFlowerSpecial.png-cdb7cf39ce114e03c6b134901afbdaf4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mailDelivery/mailDelivery-titleText.png"
-dest_files=["res://.godot/imported/mailDelivery-titleText.png-9a2fc091a5642888a6fff0e9186dbd61.ctex"]
+source_file="res://assets/hats/hatCentered-bigFlowerSpecial.png"
+dest_files=["res://.godot/imported/hatCentered-bigFlowerSpecial.png-cdb7cf39ce114e03c6b134901afbdaf4.ctex"]
 
 [params]
 

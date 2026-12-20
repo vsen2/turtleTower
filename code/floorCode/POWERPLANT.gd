@@ -19,9 +19,13 @@ func _ready() -> void:
 	turtleType = "basic"
 	workerScale = 0.4
 	
-func _process(delta: float) -> void:
-	totalPower.text = ("Output: " + GameManager.coinCount(generator1.powerOutput + generator2.powerOutput + generator3.powerOutput + 
-	generator4.powerOutput + generator5.powerOutput + generator6.powerOutput + generator7.powerOutput + generator8.powerOutput) + "w")
+func _process(_delta: float) -> void:
+	var total_watts: float = 0.0
+	for generator in [generator1, generator2, generator3, generator4,
+			generator5, generator6, generator7, generator8]:
+		if generator.unlocked and generator.on and generator.visible:
+			total_watts += generator.powerOutput
+	totalPower.text = "Output: " + GameManager.coinCount(total_watts) + "w"
 	
 func getUpgradesData() -> Dictionary:
 	return {

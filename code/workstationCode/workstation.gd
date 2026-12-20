@@ -16,6 +16,8 @@ extends Sprite2D
 		if is_node_ready():
 			refresh()
 			updateUiState()  # show/hide the + button whenever a worker comes or goes
+			if get_parent() and get_parent().has_method("updateHatMultiplierLabel"):
+				get_parent().updateHatMultiplierLabel()
 	
 ## The turtle working here right now (null if nobody).
 ## Move it around from a station script, e.g. worker.global_position.x -= 2
@@ -47,14 +49,16 @@ func createUnlockButton() -> void:
 	unlockButton.size = Vector2(100, 100) 
 	add_child(unlockButton)
 	unlockButton.global_position = (global_position + buttonOffset)
-	#print("globalpos" + str(global_position) + " " + str(buttonOffset))
+	#print("globalpos" + str(global_position) + " " + str(buttonOffset)) 
 	
 	unlockButton.pressed.connect(onSpotPlusPressed)
+	if get_parent() and get_parent().has_method("isUpgradeUiOpen") and get_parent().isUpgradeUiOpen():
+		setButtonsBlocked(true)
 	
 func createAddButton() -> void:
 	addButton = TextureButton.new()
 	addButton.texture_normal = BUTTON_NORMAL_TEXTURE
-	addButton.texture_hover = BUTTON_HOVER_TEXTURE
+	addButton.texture_hover = BUTTON_HOVER_TEXTURE 
 	addButton.z_index = 19
 	addButton.top_level = true
 	addButton.ignore_texture_size = true
@@ -65,6 +69,17 @@ func createAddButton() -> void:
 	addButton.global_position = (global_position + buttonOffset + Vector2(30,30))
 	
 	addButton.pressed.connect(onSpotPlusPressed)
+	if get_parent() and get_parent().has_method("isUpgradeUiOpen") and get_parent().isUpgradeUiOpen():
+		setButtonsBlocked(true)
+
+func setButtonsBlocked(blocked: bool) -> void:
+	var filter: Control.MouseFilter = Control.MOUSE_FILTER_IGNORE if blocked else Control.MOUSE_FILTER_STOP
+	if is_instance_valid(unlockButton):
+		unlockButton.mouse_filter = filter
+		unlockButton.disabled = blocked
+	if is_instance_valid(addButton):
+		addButton.mouse_filter = filter
+		addButton.disabled = blocked
 	
 func onSpotPlusPressed() -> void:
 	var main: Node = get_tree().current_scene

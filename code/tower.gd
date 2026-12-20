@@ -22,6 +22,8 @@ const MAX_PER_TYPE: int = 5
 ##   node  = node name it gets in the tower (this also makes its save id, so don't change it)
 ##   grid  = (pens / hat machine) the UI container this floor fills
 const FLOOR_TYPES: Dictionary = {
+	"turtlePen":      {"name": "Turtle Pen",       "scene": "res://scenes/floors/turtlePen.tscn",       "node": "TURTLE PEN",
+		"grid": "CanvasLayer/TurtleUI/File1/scrollTurtles/turtleGrid"},
 	"store":        {"name": "Store",         "scene": "res://scenes/floors/store.tscn",        "node": "STORE"},
 	"mine":         {"name": "Mine",          "scene": "res://scenes/floors/mine.tscn",         "node": "MINE"},
 	"hatMachine":   {"name": "Hat Machine",   "scene": "res://scenes/floors/hatMachine.tscn",   "node": "THE HAT MACHINE",
@@ -31,11 +33,11 @@ const FLOOR_TYPES: Dictionary = {
 	"office":       {"name": "Office",        "scene": "res://scenes/floors/office.tscn",       "node": "OFFICE"},
 	"beach":        {"name": "Beach",         "scene": "res://scenes/floors/beach.tscn",        "node": "BEACH"},
 	"wheatfields":  {"name": "Wheat Fields",  "scene": "res://scenes/floors/wheatfields.tscn",  "node": "WHEATFIELDS"},
-	"powerplant":   {"name": "Power Plant",   "scene": "res://scenes/floors/powerplant.tscn",   "node": "POWERPLANT"},
-	"mailDelivery": {"name": "Mail Delivery", "scene": "res://scenes/floors/mailDelivery.tscn", "node": "MAILDELIVERY"},
-	"pizzaStore":   {"name": "Pizza Store",   "scene": "res://scenes/floors/pizzaStore.tscn",   "node": "PIZZASTORE"},
+	"powerplant":     {"name": "Power Plant",      "scene": "res://scenes/floors/powerplant.tscn",      "node": "POWERPLANT"},
+	"pizzaStore":     {"name": "Pizza Store",      "scene": "res://scenes/floors/pizzaStore.tscn",      "node": "PIZZASTORE"},
 	"arcade":       {"name": "Arcade",        "scene": "res://scenes/floors/arcade.tscn",       "node": "ARCADE"},
-	"greenhouse":   {"name": "Greenhouse",    "scene": "res://scenes/floors/greenhouse.tscn",   "node": "GREENHOUSE"},
+	"greenhouse":     {"name": "Greenhouse",       "scene": "res://scenes/floors/greenhouse.tscn",      "node": "GREENHOUSE"},
+	"iceCreamParlor": {"name": "Ice Cream Parlor", "scene": "res://scenes/floors/iceCreamParlour.tscn", "node": "PARLOR"},
 }
 
 ## The preset loadout: the tower as it used to be, level -> floor type.
@@ -44,22 +46,23 @@ const PRESET_LAYOUT: Dictionary = {
 	-3: "arcade",
 	-2: "mine",
 	-1: "store",
+	0: "turtlePen",
 	1: "hatMachine",
 	2: "pool",
 	3: "office",
 	4: "beach",
 	5: "wheatfields",
 	6: "powerplant",
-	7: "mailDelivery",
-	8: "pizzaStore",
-	9: "greenhouse",
+	7: "pizzaStore",
+	8: "greenhouse",
+	9: "iceCreamParlor",
 }
 
 ## Order the floors sit in the scene tree, which decides what draws on top.
 ## Same order they had back when they all lived in main.tscn.
 const DRAW_ORDER: Array[String] = [
-	"pool", "hatMachine", "mine", "wheatfields", "powerplant",
-	"store", "pizzaStore", "office", "beach", "mailDelivery", "arcade", "greenhouse",
+	"turtlePen", "pool", "hatMachine", "mine", "wheatfields", "powerplant",
+	"store", "pizzaStore", "office", "beach", "arcade", "greenhouse", "iceCreamParlor",
 ]
 
 const PLUS_NORMAL_TEXTURE = preload("res://assets/UI/UI-plusButtonWhite.png")
@@ -83,13 +86,17 @@ var buildMenuLevel: int = 0
 ## Always leaves one extra empty unlock floor above the highest built floor
 ## and one below the lowest built floor (up to MIN_LEVEL / MAX_LEVEL).
 func buildTower(layout: Dictionary) -> void:
-	var levels: Array = layout.keys()
+	# Old saves didn't store level 0 because TURTLE PEN used to live in main.tscn.
+	var build_layout: Dictionary = layout.duplicate()
+	if not build_layout.has(FIXED_LEVEL):
+		build_layout[FIXED_LEVEL] = "turtlePen"
+	var levels: Array = build_layout.keys()
 	levels.sort()
 	for raw_level in levels:
 		var level: int = int(raw_level)
-		if level == FIXED_LEVEL or level < MIN_LEVEL or level > MAX_LEVEL:
+		if level < MIN_LEVEL or level > MAX_LEVEL:
 			continue
-		var entry = layout[raw_level]
+		var entry = build_layout[raw_level]
 		var type_id: String = ""
 		var saved_id: String = ""
 		if entry is Dictionary:
@@ -103,7 +110,7 @@ func buildTower(layout: Dictionary) -> void:
 
 ## The layout to start with when there's no saved tower.
 func getStartingLayout(use_preset: bool) -> Dictionary:
-	return PRESET_LAYOUT.duplicate() if use_preset else {}
+	return PRESET_LAYOUT.duplicate() if use_preset else {FIXED_LEVEL: "turtlePen"}
 
 ## One level below the lowest unlockable floor (holds the planning document).
 func getPlanningLevel() -> int:
@@ -177,9 +184,9 @@ func pickFloorId(base_node_name: String, saved_id: String = "") -> String:
 func isFloorIdUsed(id: String) -> bool:
 	return floorIdAt.values().has(id)
 
-## Keeps the floors in DRAW_ORDER, right after the turtle pen.
+## Keeps the floors in DRAW_ORDER, right after Background.
 func sortFloors() -> void:
-	var index: int = main.get_node("TURTLE PEN").get_index() + 1
+	var index: int = main.get_node("Background").get_index() + 1
 	for type_id in DRAW_ORDER:
 		for level in floorTypeAt:
 			if floorTypeAt[level] == type_id:
@@ -206,9 +213,9 @@ func getAvailableTypes() -> Array[String]:
 
 # ------------------------------------------------------------ empty levels
 
-## Cost to buy the next floor: 10 * (2 ^ floors_owned), starting at 1 (the Turtle Pen).
+## Cost to buy the next floor: 10 * (2 ^ floors_owned), starting at 1 (level 0's Turtle Pen).
 func getNextFloorCost() -> float:
-	var floors_owned: int = 1 + placedFloors.size()
+	var floors_owned: int = maxi(1, placedFloors.size())
 	return 10.0 * pow(2.0, float(floors_owned))
 
 func updateEmptyLevelCosts() -> void:

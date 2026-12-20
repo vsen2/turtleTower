@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bioqylr5ytgjk"]
 
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
 [ext_resource type="Script" uid="uid://caurox4j6e8t1" path="res://code/floorCode/POWERPLANT.gd" id="82_wxrqn"]
@@ -33,12 +33,10 @@
 [ext_resource type="Texture2D" uid="uid://dm73qhec1i623" path="res://assets/numbers/numbers-6.png" id="113_og54j"]
 [ext_resource type="Texture2D" uid="uid://b14k77b1vvev1" path="res://assets/numbers/numbers-7.png" id="114_404go"]
 [ext_resource type="Texture2D" uid="uid://dmbpymuaalol" path="res://assets/numbers/numbers-8.png" id="115_54fa5"]
-[ext_resource type="Texture2D" uid="uid://br1axyp3147uc" path="res://assets/powerPlant/powerplant-text.png" id="143_n756u"]
 [ext_resource type="Texture2D" uid="uid://mcrwty5hr0tm" path="res://assets/numbers/numbers-1.png" id="145_redio"]
 [ext_resource type="Texture2D" uid="uid://bd1i0mgyg6i5i" path="res://assets/numbers/numbers-2.png" id="148_aiee3"]
 [ext_resource type="Texture2D" uid="uid://pj02vouba3x1" path="res://assets/numbers/numbers-3.png" id="149_8ojta"]
 [ext_resource type="Texture2D" uid="uid://dd8ytefb1a05p" path="res://assets/numbers/numbers-4.png" id="150_kmcm6"]
-
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3ibdx"]
 animations = [{
@@ -103,10 +101,16 @@ script = ExtResource("82_wxrqn")
 worker_offset = Vector2(220, 200)
 buttonOffset = Vector2(50, 72)
 
-[node name="PowerplantText" type="Sprite2D" parent="." unique_id=323615169]
-position = Vector2(172.68748, 61.4375)
-scale = Vector2(0.21161145, 0.18260098)
-texture = ExtResource("143_n756u")
+[node name="name" type="Label" parent="." unique_id=763775967]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 24.0
+offset_right = 351.0
+offset_bottom = 85.0
+scale = Vector2(1, 1.1336719)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "POWER PLANT"
 
 [node name="variousLines" type="Control" parent="." unique_id=2119229382]
 anchors_preset = 0
@@ -1933,13 +1937,13 @@ texture_hover = ExtResource("87_m2f0f")
 
 [node name="totalPowerLabel" type="Label" parent="." unique_id=1113539170]
 layout_mode = 0
-offset_left = 323.0
-offset_top = 77.0
-offset_right = 527.0
-offset_bottom = 112.0
+offset_left = 351.00003
+offset_top = 67.0
+offset_right = 550.0
+offset_bottom = 103.0
 scale = Vector2(0.54911184, 0.5646613)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 35
 text = "Output: XXXw"
 
 [connection signal="pressed" from="generator1/onOffButton" to="generator1" method="_on_on_off_button_pressed"]

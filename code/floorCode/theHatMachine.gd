@@ -41,7 +41,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame. wh
 func _process(delta: float) -> void:
-	hatCoinLabel.text = "Hat Coins: %d" % GameManager.hat_coins
+	hatCoinLabel.text = "HAT COINS: %d" % GameManager.hat_coins
 	if prize and isHolding: 
 		return
 		
@@ -107,7 +107,7 @@ func getCellWidth() -> float:
 	return floor((available - sep * (grid.columns - 1)) / grid.columns)
 	
 func spawnNotEnoughCoinsLabel() -> void:
-	GameManager.spawnFloatingLabel(self, "Not Enough Hat Coins", Vector2(450, -450), Color.BLACK, 25, "NotEnoughCoinsLabel")
+	GameManager.spawnFloatingLabel(self, "Not enough hat coins!", Vector2(450, -450), Color.BLACK, 25, "NotEnoughCoinsLabel")
 
 func getHatName(hat_id: int) -> String:
 	if hat_id < GameManager.hatNames.size():

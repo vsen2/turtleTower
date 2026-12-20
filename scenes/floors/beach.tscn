@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://t8kwj2nh7uit"]
 
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
 [ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="31_akjxb"]
@@ -12,7 +12,6 @@
 [ext_resource type="Script" uid="uid://ddg3j7fub7k7w" path="res://code/floorCode/BEACH.gd" id="79_roort"]
 [ext_resource type="Texture2D" uid="uid://cr1sgwmdpdy51" path="res://assets/beach/beach-tree.png" id="80_roort"]
 [ext_resource type="Script" uid="uid://cqb118cgmirgp" path="res://code/workstationCode/beachTree.gd" id="81_gm02q"]
-[ext_resource type="Texture2D" uid="uid://bmt5w23vxshtg" path="res://assets/beach/beach-text.png" id="111_07pt3"]
 [ext_resource type="Texture2D" uid="uid://goehu7kc3tev" path="res://assets/beach/beach-coin.png" id="144_0n3pv"]
 [ext_resource type="Texture2D" uid="uid://btfav44vgt2lj" path="res://assets/beach/beach-newGarbage.png" id="144_jexbj"]
 [ext_resource type="Texture2D" uid="uid://dlt4uosxwtv8r" path="res://assets/beach/beach-cleanupText.png" id="144_m4lup"]
@@ -31,7 +30,6 @@
 [ext_resource type="Texture2D" uid="uid://d3ttw0uuxd0yy" path="res://assets/beach/beach-buttonMoreGarbage.png" id="163_34ffc"]
 [ext_resource type="Texture2D" uid="uid://bkc5yrp33xws1" path="res://assets/beach/beach-buttonMoreGarbageHover.png" id="164_5eoch"]
 
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
 
 [node name="BEACH" type="Control" unique_id=1520530814]
@@ -42,6 +40,17 @@ offset_bottom = 1280.0
 script = ExtResource("79_roort")
 worker_offset = Vector2(250, 60)
 buttonOffset = Vector2(-300, 0)
+
+[node name="name" type="Label" parent="." unique_id=265534166]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 22.0
+offset_right = 272.0
+offset_bottom = 103.0
+scale = Vector2(1, 1.1336719)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 80
+text = "BEACH"
 
 [node name="BeachTree" type="Sprite2D" parent="." unique_id=281744597]
 position = Vector2(598.75, 290.625)
@@ -1195,11 +1204,6 @@ scale = Vector2(0.1531572, 0.1365385)
 texture_normal = ExtResource("62_683hg")
 texture_hover = ExtResource("63_ow8of")
 script = ExtResource("71_m4o51")
-
-[node name="BeachText" type="Sprite2D" parent="." unique_id=1650496662]
-position = Vector2(151.68752, 84.75)
-scale = Vector2(0.29340884, 0.28240722)
-texture = ExtResource("111_07pt3")
 
 [connection signal="pressed" from="upgradesBeach" to="." method="onUpgradesOfficePressed"]
 [connection signal="pressed" from="BeachUI/upgrade1" to="." method="onUpgrade1Pressed"]

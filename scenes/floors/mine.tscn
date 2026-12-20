@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
 [ext_resource type="Script" uid="uid://c7dfifirs85k7" path="res://code/floorCode/MINE.gd" id="19_y57op"]
-[ext_resource type="Texture2D" uid="uid://b8t0t5p5iev1r" path="res://assets/mine/mine-text.png" id="20_63lxy"]
 [ext_resource type="Texture2D" uid="uid://vyqe1wm4urll" path="res://assets/mine/mine-trainTracks.png" id="22_bfu41"]
 [ext_resource type="Script" uid="uid://cx6bc568n7brl" path="res://code/workstationCode/trainTracks.gd" id="23_y57op"]
 [ext_resource type="Texture2D" uid="uid://dryjp60s56dq" path="res://assets/mine/mine-rock1.png" id="24_v0wtd"]
@@ -92,10 +91,15 @@ worker_offset = Vector2(-135, -45)
 worker_flip = true
 buttonOffset = Vector2(-250, -99)
 
-[node name="TheMine" type="Sprite2D" parent="." unique_id=1775904572]
-position = Vector2(169, 60)
-scale = Vector2(0.18038498, 0.15711285)
-texture = ExtResource("20_63lxy")
+[node name="Label" type="Label" parent="." unique_id=1086666374]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 27.0
+offset_right = 353.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 75
+text = "THE MINE"
 
 [node name="Rocks" type="Sprite2D" parent="." unique_id=42756874]
 visible = false
@@ -128,32 +132,32 @@ scale = Vector2(0.37261903, 0.15412623)
 texture = SubResource("CompressedTexture2D_gm02q")
 
 [node name="LineNoBg" type="Sprite2D" parent="." unique_id=966892866]
-position = Vector2(346.84503, 378.10107)
+position = Vector2(362.84503, 376.10107)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
 [node name="LineNoBg5" type="Sprite2D" parent="." unique_id=1174345645]
-position = Vector2(368, 131)
+position = Vector2(368, 134)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
 [node name="LineNoBg2" type="Sprite2D" parent="." unique_id=1960956491]
-position = Vector2(360.84503, 671.1011)
+position = Vector2(364.84503, 654.1011)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
 [node name="LineNoBg3" type="Sprite2D" parent="." unique_id=620346352]
-position = Vector2(357.84503, 971.1008)
+position = Vector2(362.84503, 952.1009)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
 [node name="LineNoBg4" type="Sprite2D" parent="." unique_id=924993338]
-position = Vector2(356.84503, 1251.4543)
+position = Vector2(365.84503, 1233.4545)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
 [node name="TrainTracks1" type="Sprite2D" parent="." unique_id=1824153287]
-position = Vector2(339.84503, 283.10034)
+position = Vector2(339.84503, 277.1003)
 scale = Vector2(0.47093242, 0.21574041)
 texture = ExtResource("22_bfu41")
 script = ExtResource("23_y57op")
@@ -176,7 +180,7 @@ animation = &"DEFAULT"
 frame_progress = 0.35203403
 
 [node name="TrainTracks2" type="Sprite2D" parent="." unique_id=1131071358]
-position = Vector2(337.84503, 573.10034)
+position = Vector2(337.84503, 554.1003)
 scale = Vector2(0.47093242, 0.21574041)
 texture = ExtResource("22_bfu41")
 script = ExtResource("23_y57op")
@@ -184,7 +188,7 @@ baseCost = 40
 
 [node name="rock" type="AnimatedSprite2D" parent="TrainTracks2" unique_id=1270267395]
 z_index = 15
-position = Vector2(27.604797, -69.52637)
+position = Vector2(27.604736, -64.89111)
 scale = Vector2(0.23111151, 0.5368016)
 sprite_frames = SubResource("SpriteFrames_6snss")
 animation = &"mining"
@@ -200,7 +204,7 @@ animation = &"DEFAULT"
 frame_progress = 0.9038054
 
 [node name="TrainTracks3" type="Sprite2D" parent="." unique_id=869645848]
-position = Vector2(348.84503, 878.10034)
+position = Vector2(348.84503, 850.1004)
 scale = Vector2(0.47093242, 0.21574041)
 texture = ExtResource("22_bfu41")
 script = ExtResource("23_y57op")
@@ -224,7 +228,7 @@ animation = &"DEFAULT"
 frame_progress = 0.9038054
 
 [node name="TrainTracks4" type="Sprite2D" parent="." unique_id=969698093]
-position = Vector2(342.84503, 1157.4536)
+position = Vector2(342.84503, 1134.4536)
 scale = Vector2(0.47093242, 0.21574041)
 texture = ExtResource("22_bfu41")
 script = ExtResource("23_y57op")
@@ -249,17 +253,17 @@ frame_progress = 0.9038054
 
 [node name="upgradesMine" type="TextureButton" parent="." unique_id=1498263359]
 layout_mode = 0
-offset_left = 339.0
-offset_top = 28.0
-offset_right = 1469.0
-offset_bottom = 542.33105
+offset_left = 346.0
+offset_top = 40.0
+offset_right = 1476.0
+offset_bottom = 554.33105
 scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("31_akjxb")
 texture_hover = ExtResource("32_vrx01")
 
 [node name="mineUI" type="Control" parent="." unique_id=1603693312]
 visible = false
-z_index = 50
+z_index = 200
 anchors_preset = 0
 offset_left = -3.0
 offset_top = 233.0

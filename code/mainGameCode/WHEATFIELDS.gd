@@ -109,7 +109,7 @@ func spawnProcessedWheat() -> void:
 	await dropOut.finished
 	
 	# pay the player
-	var earned: float = amountEarned * getFloorMultiplier()
+	var earned: float = amountEarned * getEarningsMultiplier()
 	GameManager.addCoins(earned)
 	GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), global_position + Vector2(200, 1100), Color.BLACK, 25)
 	

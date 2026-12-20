@@ -1,7 +1,7 @@
 extends "res://code/workstationCode/workstation.gd"
 
 @export var pizza: PackedScene = preload("res://scenes/floorItems/pizza.tscn")
-@export var waitTime: float = 5
+@export var timerLength: float = 5
 
 var pizza_timer: Timer
 var timer_label: Label
@@ -16,7 +16,7 @@ func _ready() -> void:
 	add_to_group("job_spots")
 	z_index = 10
 	pizza_timer = Timer.new()
-	pizza_timer.wait_time = waitTime
+	pizza_timer.wait_time = timerLength
 	pizza_timer.one_shot = false
 	pizza_timer.autostart = false 
 	pizza_timer.timeout.connect(spawnPizza)
@@ -37,11 +37,13 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if not (unlocked and hasWorker):
-		pizza_timer.wait_time = waitTime
+		if not pizza_timer.is_stopped():
+			pizza_timer.stop()
+		pizza_timer.wait_time = timerLength
+		timer_label.visible = false
 		return
-	var timer_mult: float = 1.0 
-	# creates timer 
-	pizza_timer.wait_time = waitTime ## / (get_parent().upgrade4Multiplier + 1)
+	var target_wait: float = maxf(0.5, timerLength / maxf(get_parent().upgrade1Multiplier, 0.1))
+	pizza_timer.wait_time = target_wait
 	# makes the timer on top of everything else but below the 
 	timer_label.z_index = 15
 	# makes the label ignore effects from parent like stretch and whatnot
@@ -55,6 +57,8 @@ func _process(_delta: float) -> void:
 	if pizza_timer.is_stopped() and hasWorker:
 		# First wait is random so registers don't all send pizzas at once.
 		pizza_timer.start(pizza_timer.wait_time * randf_range(0.3, 1.0))
+	elif pizza_timer.time_left > target_wait:
+		pizza_timer.start(target_wait)
 		
 func spawnSmoke(delta: float) -> void:
 	var smoke: Sprite2D = Sprite2D.new()
@@ -82,7 +86,8 @@ func spawnPizza() -> void:
 	is_spawning = true
 
 	var count: int = maxi(1, int(get_parent().upgrade5Multiplier))
-	var drop_duration: float = maxf(0.15, (waitTime - 0.1) / float(count))
+	var current_wait: float = maxf(0.5, timerLength / maxf(get_parent().upgrade1Multiplier, 0.1))
+	var drop_duration: float = maxf(0.15, (current_wait - 0.1) / float(count))
 	var base_fps: float = chute.sprite_frames.get_animation_speed("default")
 	var frame_count: int = chute.sprite_frames.get_frame_count("default")
 	var base_duration: float = float(frame_count) / maxf(base_fps, 0.01)

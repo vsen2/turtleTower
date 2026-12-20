@@ -22,7 +22,8 @@ hats: VR headset, pixel hat, arcade joystick hat
 
 need to draw: main text, energy drink, arcade machine,
 -----------------------------------------------------
-normal turtle floor - GREENHOUSE
+normal turtle floor - GREENHOUSE - added
+
 turtles plant flowers and pot them to sell for money
 plants will sell for a lot and grow slowly but have a chance to be a magic flower 
 
@@ -33,7 +34,7 @@ upgrades
 4. fancier pots - maybe add a design on them? 1.25x money multipler per level
 5. extra plants for potting - levelMultiplier   
 
-hats: flower pot hat (has magic version), bee hat, leaf hat
+hats: flower pot hat (has magic version), bee hat, leaf hat 
 
 need to draw: main text, hats, plants (different stages of growth), flower pots, sun lamp, upgrade buttons, 
 ----------------------------------------------------

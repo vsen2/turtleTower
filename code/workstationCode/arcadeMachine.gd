@@ -1,6 +1,6 @@
 extends "res://code/workstationCode/workstation.gd"
 
-@export var wait_time: float = 10.0
+@export var timerLength: float = 10.0
 
 var gameTimer: Timer
 var timer_label: Label
@@ -30,7 +30,7 @@ var energyDrinksAmount: int = 0
 var gameLibrary: int = 1
 
 var baseSpeed = 0.5
-var baseGameEarnings: int = 3
+var baseGameEarnings: int = 3 
 var stickDirection: bool = false
 
 func _ready() -> void:
@@ -39,7 +39,7 @@ func _ready() -> void:
 	z_index = 2  # behind turtles (z_index = 5), in front of background (0)
 
 	gameTimer = Timer.new()
-	gameTimer.wait_time = wait_time/turtleSkill
+	gameTimer.wait_time = timerLength/turtleSkill
 	gameTimer.one_shot = false
 	gameTimer.autostart = false
 	gameTimer.timeout.connect(gameCycle)
@@ -91,8 +91,10 @@ func refresh() -> void:
 		gameAnimation.play("default")
 		showEnergyDrinks()
 		if gameTimer.is_stopped():
-			gameTimer.wait_time = wait_time
+			gameTimer.wait_time = maxf(0.5, timerLength / maxf(turtleSkill, 0.1))
 			gameTimer.start(gameTimer.wait_time * randf_range(0.3, 1.0))
+		else:
+			gameTimer.wait_time = maxf(0.5, timerLength / maxf(turtleSkill, 0.1))
 	else:
 		energyDrinksAll.visible = false
 		highScoreLabel.visible = false
@@ -104,7 +106,7 @@ func refresh() -> void:
 	turboButtons.visible = turboButtonsValue > 1.0
 
 func gameCycle() -> void:
-	var earned = baseGameEarnings*gameLibrary*(1 + (energyDrinksAmount*0.5))*(1 + ((highStreakScore-1)/4))
+	var earned: float = baseGameEarnings * gameLibrary * (1 + (energyDrinksAmount * 0.5)) * (1 + ((highStreakScore - 1) / 4.0)) * get_parent().getEarningsMultiplier()
 	gameTitle.text = gameName()
 	GameManager.addCoins(earned)
 	GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), global_position + Vector2(100,-100), Color.WEB_GREEN, 25)
@@ -114,9 +116,12 @@ func _process(_delta: float) -> void:
 		timer_label.visible = false
 		return
 
+	var target_wait: float = maxf(0.5, timerLength / maxf(turtleSkill, 0.1))
+	gameTimer.wait_time = target_wait
 	if gameTimer.is_stopped():
-		gameTimer.wait_time = wait_time/turtleSkill
 		gameTimer.start(gameTimer.wait_time * randf_range(0.3, 1.0))
+	elif gameTimer.time_left > target_wait:
+		gameTimer.start(target_wait)
 
 	timer_label.visible = true
 	timer_label.text = "%.1fs" % gameTimer.time_left
@@ -145,6 +150,6 @@ func gameName() -> String:
 
 ## Pays out the arcade's earnings and shows a floating label for it.
 func spawnCodeLabel(text: String, color: Color, offsetY: float) -> void:
-	var amount: float = get_parent().amountEarned * get_parent().getFloorMultiplier()
+	var amount: float = get_parent().amountEarned * get_parent().getEarningsMultiplier()
 	GameManager.addCoins(amount)
 	GameManager.spawnFloatingLabel(self, text + GameManager.coinCount(amount), global_position + Vector2(-130, offsetY), color, 15, "code")

@@ -1,0 +1,376 @@
+[gd_scene format=3 uid="uid://jnitue4vnadw"]
+
+[ext_resource type="Script" uid="uid://cg6jen0pwcnys" path="res://code/floorCode/ICECREAMCODE.gd" id="1_1383x"]
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="4_6red0"]
+[ext_resource type="Texture2D" uid="uid://babklodeh6npq" path="res://assets/iceCreamParlor/button-fasterScooping.png" id="7_1383x"]
+[ext_resource type="Texture2D" uid="uid://bydarylxtrc68" path="res://assets/iceCreamParlor/button-fasterScoopingHold.png" id="8_dpybe"]
+[ext_resource type="Texture2D" uid="uid://d4a07son86dqf" path="res://assets/store/store-speedyTurtle.png" id="9_jn3kr"]
+[ext_resource type="Texture2D" uid="uid://bnjwv8r8p11qm" path="res://assets/store/store-speedyTurtleHover.png" id="10_n6wo5"]
+[ext_resource type="Texture2D" uid="uid://bvuodpb8qx5xm" path="res://assets/iceCreamParlor/button-moreFlavors.png" id="11_oesyb"]
+[ext_resource type="Texture2D" uid="uid://dhfvb5bkoa76m" path="res://assets/iceCreamParlor/button-moreFlavorsHold.png" id="12_yj3g8"]
+[ext_resource type="Texture2D" uid="uid://cnohkpn2fndk" path="res://assets/iceCreamParlor/button-timer.png" id="13_auwng"]
+[ext_resource type="Texture2D" uid="uid://b5m8l2n5yriwd" path="res://assets/iceCreamParlor/button-timerHold.png" id="14_l51nj"]
+[ext_resource type="Texture2D" uid="uid://b0orobayhf4ms" path="res://assets/iceCreamParlor/button-moreScoops.png" id="15_7wmcr"]
+[ext_resource type="Texture2D" uid="uid://dpg4fbd6nd6ni" path="res://assets/iceCreamParlor/button-moreScoopsHold.png" id="16_hecia"]
+[ext_resource type="Script" uid="uid://bm7ewpnkighdk" path="res://code/workstationCode/IceCreamCase.gd" id="21_1383x"]
+[ext_resource type="Texture2D" uid="uid://32pnaps2gwtp" path="res://assets/iceCreamParlor/iceCreamCase.png" id="22_dpybe"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="23_040qp"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="24_x0u4a"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="25_afdcx"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="26_cvjmy"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="37_shvmh"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="38_7g742"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="39_qyk5v"]
+
+[node name="PARLOR" type="Control" unique_id=779344606]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 1.0
+offset_right = 720.0
+offset_bottom = 1281.0
+scale = Vector2(1.0014305, 1)
+script = ExtResource("1_1383x")
+worker_offset = Vector2(0, -50)
+floorSpecialHats = Array[int]([33, 34, 22])
+buttonOffset = Vector2(0, -85)
+
+[node name="ICECREAM" type="Label" parent="." unique_id=1595732832]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 262.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0, 0.003921569, 0, 1)
+theme_override_font_sizes/font_size = 55
+text = "ICE CREAM"
+
+[node name="PARLOR" type="Label" parent="." unique_id=613476040]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 73.0
+offset_right = 317.0
+offset_bottom = 134.0
+theme_override_colors/font_color = Color(0, 0.003921569, 0, 1)
+theme_override_font_sizes/font_size = 55
+text = "PARLOR"
+
+[node name="lines" type="Control" parent="." unique_id=1426006552]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LineNoBg" type="Sprite2D" parent="lines" unique_id=1380881888]
+position = Vector2(363.8836, 937.3757)
+scale = Vector2(0.38928586, 0.26820475)
+texture = ExtResource("4_6red0")
+
+[node name="LineNoBg2" type="Sprite2D" parent="lines" unique_id=1149792847]
+position = Vector2(362, 1212.0001)
+scale = Vector2(0.38928586, 0.26820475)
+texture = ExtResource("4_6red0")
+
+[node name="LineNoBg3" type="Sprite2D" parent="lines" unique_id=39981806]
+position = Vector2(367.8836, 672.3755)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("4_6red0")
+
+[node name="LineNoBg4" type="Sprite2D" parent="lines" unique_id=1775373742]
+position = Vector2(362.8836, 411.37537)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("4_6red0")
+
+[node name="LineNoBg5" type="Sprite2D" parent="lines" unique_id=1861678546]
+position = Vector2(367.8836, 147.37512)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("4_6red0")
+
+[node name="upgradesIceCream" type="TextureButton" parent="." unique_id=1534130102]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 37.0
+offset_right = 1464.0
+offset_bottom = 551.33105
+scale = Vector2(0.14273988, 0.16455439)
+texture_normal = ExtResource("23_040qp")
+texture_hover = ExtResource("24_x0u4a")
+
+[node name="IceCreamUI" type="Control" parent="." unique_id=1841313357]
+visible = false
+z_index = 200
+anchors_preset = 0
+offset_left = 27.0
+offset_top = 197.0
+offset_right = 723.0
+offset_bottom = 1180.0
+
+[node name="UiUpgradesBg4" type="Sprite2D" parent="IceCreamUI" unique_id=1347527746]
+position = Vector2(343, 482)
+scale = Vector2(1.564655, 1.6847825)
+texture = ExtResource("25_afdcx")
+
+[node name="Upgrades" type="Sprite2D" parent="IceCreamUI" unique_id=1786824402]
+z_index = 21
+position = Vector2(181.94205, 94.72266)
+scale = Vector2(0.2630435, 0.28794006)
+texture = ExtResource("26_cvjmy")
+
+[node name="upgrade1" type="TextureButton" parent="IceCreamUI" unique_id=99061680]
+z_index = 21
+layout_mode = 0
+offset_left = 36.48004
+offset_top = 174.34644
+offset_right = 1342.48
+offset_bottom = 1343.3464
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("7_1383x")
+texture_hover = ExtResource("8_dpybe")
+
+[node name="upgrade2" type="TextureButton" parent="IceCreamUI" unique_id=1916751476]
+z_index = 21
+layout_mode = 0
+offset_left = 36.94203
+offset_top = 315.72266
+offset_right = 1342.942
+offset_bottom = 1484.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("9_jn3kr")
+texture_hover = ExtResource("10_n6wo5")
+
+[node name="upgrade3" type="TextureButton" parent="IceCreamUI" unique_id=794012866]
+z_index = 21
+layout_mode = 0
+offset_left = 37.94203
+offset_top = 462.72266
+offset_right = 1343.942
+offset_bottom = 1631.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("11_oesyb")
+texture_hover = ExtResource("12_yj3g8")
+
+[node name="upgrade4" type="TextureButton" parent="IceCreamUI" unique_id=1302140032]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 607.72266
+offset_right = 1344.942
+offset_bottom = 1776.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("13_auwng")
+texture_hover = ExtResource("14_l51nj")
+
+[node name="upgrade5" type="TextureButton" parent="IceCreamUI" unique_id=442418658]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 764.72266
+offset_right = 1344.942
+offset_bottom = 1933.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("15_7wmcr")
+texture_hover = ExtResource("16_hecia")
+
+[node name="upgrade1Cost" type="Label" parent="IceCreamUI" unique_id=599060491]
+z_index = 22
+layout_mode = 0
+offset_left = 195.94202
+offset_top = 185.72266
+offset_right = 322.94202
+offset_bottom = 266.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade1Desc" type="Label" parent="IceCreamUI" unique_id=320129421]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 220.72266
+offset_right = 549.942
+offset_bottom = 259.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Faster worker speed"
+
+[node name="upgrade1Value" type="Label" parent="IceCreamUI" unique_id=1452024814]
+z_index = 22
+layout_mode = 0
+offset_left = 196.94202
+offset_top = 254.72266
+offset_right = 548.942
+offset_bottom = 293.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Current speed: XXX"
+
+[node name="upgrade2Cost" type="Label" parent="IceCreamUI" unique_id=2027856229]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 319.72266
+offset_right = 324.94202
+offset_bottom = 400.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade2Desc" type="Label" parent="IceCreamUI" unique_id=352318940]
+z_index = 22
+layout_mode = 0
+offset_left = 197.942
+offset_top = 361.72266
+offset_right = 549.942
+offset_bottom = 400.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Faster customer speed"
+
+[node name="upgrade2Value" type="Label" parent="IceCreamUI" unique_id=1185618866]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 394.72266
+offset_right = 551.942
+offset_bottom = 433.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Current bonus: XXX"
+
+[node name="upgrade3Cost" type="Label" parent="IceCreamUI" unique_id=1552373343]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 471.72266
+offset_right = 325.94202
+offset_bottom = 552.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade3Desc" type="Label" parent="IceCreamUI" unique_id=915043297]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 510.72266
+offset_right = 550.942
+offset_bottom = 549.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "More flavors"
+
+[node name="upgrade3Value" type="Label" parent="IceCreamUI" unique_id=893807905]
+z_index = 22
+layout_mode = 0
+offset_left = 200.94202
+offset_top = 546.72266
+offset_right = 552.942
+offset_bottom = 585.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Current multiplier: XXX"
+
+[node name="upgrade4Cost" type="Label" parent="IceCreamUI" unique_id=1861047498]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 614.72266
+offset_right = 326.94202
+offset_bottom = 695.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX"
+
+[node name="upgrade4Desc" type="Label" parent="IceCreamUI" unique_id=180403145]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 653.72266
+offset_right = 554.942
+offset_bottom = 692.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cooldown
+"
+
+[node name="upgrade4Value" type="Label" parent="IceCreamUI" unique_id=1788260690]
+z_index = 22
+layout_mode = 0
+offset_left = 201.94202
+offset_top = 689.72266
+offset_right = 553.942
+offset_bottom = 728.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Caffeine Level: XXX"
+
+[node name="upgrade5Cost" type="Label" parent="IceCreamUI" unique_id=687797663]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 774.72266
+offset_right = 330.94202
+offset_bottom = 855.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade5Desc" type="Label" parent="IceCreamUI" unique_id=1753967194]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 813.72266
+offset_right = 558.942
+offset_bottom = 852.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Scoops
+"
+
+[node name="upgrade5Value" type="Label" parent="IceCreamUI" unique_id=34571347]
+z_index = 22
+layout_mode = 0
+offset_left = 205.94202
+offset_top = 849.72266
+offset_right = 557.942
+offset_bottom = 888.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Current Library: XXX"
+
+[node name="xButton" type="TextureButton" parent="IceCreamUI" unique_id=103568624]
+layout_mode = 0
+offset_left = 630.0
+offset_top = -14.0
+offset_right = 985.0
+offset_bottom = 327.0
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("37_shvmh")
+texture_hover = ExtResource("38_7g742")
+script = ExtResource("39_qyk5v")
+
+[node name="IceCreamCase1" type="Sprite2D" parent="." unique_id=705924959]
+position = Vector2(194, 290)
+scale = Vector2(0.2855884, 0.25825924)
+texture = ExtResource("22_dpybe")
+script = ExtResource("21_1383x")
+
+[node name="timer" type="Label" parent="IceCreamCase1" unique_id=1088370576]
+anchors_preset = -1
+offset_left = 1652.8934
+offset_top = -503.37018
+offset_right = 1762.8934
+offset_bottom = -430.37018
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "XXs"
+
+[connection signal="pressed" from="upgradesIceCream" to="." method="onUpgradesIceCreamPressed"]
+[connection signal="pressed" from="IceCreamUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="IceCreamUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="IceCreamUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="IceCreamUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="IceCreamUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="IceCreamUI/xButton" to="IceCreamUI/xButton" method="_onPressed"]
