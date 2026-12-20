@@ -181,3 +181,10 @@ func populateAllHatsGrid() -> void:
 		item_container.add_child(icon)
 		item_container.add_child(name_label)
 		allHatsGrid.add_child(item_container)
+
+func onShowHatGridPressed() -> void:
+	$CanvasLayer/menu/showAllHats/hatBox.visible = true
+	
+func onAddAllHatsPressed() -> void:
+	for i in GameManager.hats.size():
+		GameManager.addHat(i)

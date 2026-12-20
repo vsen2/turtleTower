@@ -120,6 +120,4 @@ func getFloorOf(node: Node) -> Node:
 		n = n.get_parent()
 	return null
 
-
-func onShowHatGridPressed() -> void:
-	$CanvasLayer/menu/showAllHats/hatBox.visible = true
+	

@@ -46,7 +46,14 @@ extends Node
 	preload("res://assets/hats/hat-minerLight.png"), #HAT NO. 41 miner light
 	preload("res://assets/hats/hat-strawHat.png"), #HAT NO. 42 straw hat
 	preload("res://assets/hats/hat-tie.png"), #HAT NO. 43 tie
-	preload("res://assets/hats/hat-wheatCone.png"), #HAT NO. 44 cone hat 
+	preload("res://assets/hats/hat-wheatCone.png"), #HAT NO. 44 wheat cone hat 
+	preload("res://assets/hats/hat-sunHat.png"), #HAT NO. 45 sunhat
+	preload("res://assets/hats/hat-pizza.png"), #HAT NO. 46 pizza hat
+	preload("res://assets/hats/hat-tomatoSauce.png"), #HAT NO. 47 tomato sauce light
+	preload("res://assets/hats/hat-beachBall.png"), #HAT NO. 48 beach ball hat
+	preload("res://assets/hats/hat-umbrella.png"), #HAT NO. 49 umbrella hat
+	preload("res://assets/hats/hat-gasMask.png"), #HAT NO. 50 gas mask
+	
 	]
 
 @export var hatsCentered: Array[Texture2D] = [
@@ -95,6 +102,12 @@ extends Node
 	preload("res://assets/hats/hatCentered-strawHat.png"),
 	preload("res://assets/hats/hatCentered-tie.png"),
 	preload("res://assets/hats/hatCentered-wheatCone.png"),
+	preload("res://assets/hats/hatCentered-sunHat.png"),
+	preload("res://assets/hats/hatCentered-pizza.png"),
+	preload("res://assets/hats/hatCentered-tomatoSauce.png"),
+	preload("res://assets/hats/hatCentered-beachBall.png"),
+	preload("res://assets/hats/hatCentered-umbrella.png"),
+	preload("res://assets/hats/hatCentered-gasMask.png"),
 	]
 	
 @export var hatNames: Array[String] = [
@@ -102,7 +115,8 @@ extends Node
 	"Queen Crown","Sombrero Hat","Top Hat","Traffic Cone Hat","Cowboy Hat","Beard Hat","Christmas Tree Hat","Special Christmas Hat",
 	"Sand Bucket Hat","Jack O Lantern","Halo","Dino Hat", "Ice Cream Hat", "Beanie", "Banana Hat", "Bat Hat", "Drink Hat", "Skull", 
 	"Steampunk Hat", "Special Steampunk Hat", "Joystick hat", "Pixel hat", "VR headset", "Cherry Hat", "Sprinkle Cone", "Big Flower Hat", 
-	"Special Big Flower Hat", "Flower Pot Hat", "Bee Hat", "Safety Goggles", "Hard Hat", "Mining Hat", "Straw Hat", "Tie", "Cone Straw Hat"
+	"Special Big Flower Hat", "Flower Pot Hat", "Bee Hat", "Safety Goggles", "Hard Hat", "Mining Hat", "Straw Hat", "Tie", "Cone Straw Hat",
+	"Sun Hat", "Pizza Hat", "Tomato Sauce Hat", "Beach Ball Hat", "Umbrella Hat", "Gas Mask"
 	]
 		
 signal hats_changed

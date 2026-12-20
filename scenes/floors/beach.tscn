@@ -48,7 +48,7 @@ theme_override_font_sizes/font_size = 80
 text = "BEACH"
 
 [node name="BeachTree" type="Sprite2D" parent="." unique_id=281744597]
-position = Vector2(598.75, 290.625)
+position = Vector2(599.75, 291.625)
 scale = Vector2(0.24943693, 0.25653198)
 texture = ExtResource("80_roort")
 script = ExtResource("81_gm02q")
@@ -58,6 +58,7 @@ baseCost = 5
 position = Vector2(-959.1605, 344.25586)
 scale = Vector2(1.5367217, 0.6655021)
 texture = ExtResource("79_raiwf")
+flip_h = true
 
 [node name="garbagePile" type="Control" parent="BeachTree" unique_id=940935434]
 z_index = 3
@@ -480,6 +481,7 @@ baseCost = 625
 position = Vector2(-959.16064, 344.25586)
 scale = Vector2(1.5367217, 0.665502)
 texture = ExtResource("79_raiwf")
+flip_h = true
 
 [node name="garbagePile" type="Control" parent="BeachTree3" unique_id=1551640834]
 z_index = 3

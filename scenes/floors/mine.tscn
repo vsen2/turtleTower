@@ -133,7 +133,7 @@ scale = Vector2(0.37261903, 0.15412623)
 texture = SubResource("CompressedTexture2D_gm02q")
 
 [node name="LineNoBg" type="Sprite2D" parent="." unique_id=966892866]
-position = Vector2(362.84503, 376.10107)
+position = Vector2(362.84503, 387.10107)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
@@ -158,7 +158,7 @@ scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
 [node name="TrainTracks1" type="Sprite2D" parent="." unique_id=1824153287]
-position = Vector2(339.84503, 277.1003)
+position = Vector2(339.84503, 292.1003)
 scale = Vector2(0.47093242, 0.21574041)
 texture = ExtResource("22_bfu41")
 script = ExtResource("23_y57op")

@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://c485tyocvel8h" path="res://assets/UI/UI-Background.webp" id="2_y57op"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
 [ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="10_fuf3a"]
+[ext_resource type="Texture2D" uid="uid://dgj38phedpnuv" path="res://assets/UI/mediumButtonLongNohover.png" id="14_c6pm6"]
+[ext_resource type="Texture2D" uid="uid://bq8bvvuvk2mqh" path="res://assets/UI/mediumButtonLong.png" id="15_5he1u"]
 [ext_resource type="Texture2D" uid="uid://dy21keibxdklc" path="res://assets/UI/mediumButtonBase.png" id="16_2cjbq"]
 [ext_resource type="Texture2D" uid="uid://cglh08bbrjnjs" path="res://assets/UI/mediumButtonBaseHover.png" id="17_chjal"]
 [ext_resource type="Texture2D" uid="uid://dqu5ah2ptofyg" path="res://assets/UI/hatIcon.png" id="18_cjqg0"]
@@ -230,6 +232,32 @@ offset_bottom = 1510.172
 
 [node name="GridContainer" type="GridContainer" parent="CanvasLayer/menu/showAllHats/hatBox/ScrollContainer" unique_id=849826544]
 layout_mode = 2
+
+[node name="addAllHats" type="TextureButton" parent="CanvasLayer/menu" unique_id=2125788552]
+offset_left = -133.08778
+offset_top = 50.997345
+offset_right = 582.91223
+offset_bottom = 395.99734
+scale = Vector2(0.21405238, 0.17154768)
+texture_normal = ExtResource("14_c6pm6")
+texture_hover = ExtResource("15_5he1u")
+
+[node name="hatIcon" type="Sprite2D" parent="CanvasLayer/menu/addAllHats" unique_id=762502100]
+position = Vector2(180.38538, 178.3667)
+scale = Vector2(0.9999998, 0.9999998)
+texture = ExtResource("18_cjqg0")
+
+[node name="soundEffects" type="Label" parent="CanvasLayer/menu/addAllHats" unique_id=873883900]
+layout_mode = 0
+offset_left = 268.65887
+offset_top = 87.20143
+offset_right = 708.65894
+offset_bottom = 220.20143
+scale = Vector2(0.87579745, 1.0304987)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "ADD ALL HATS
+TESTING BUTTON"
 
 [node name="xButton" type="TextureButton" parent="CanvasLayer/menu" unique_id=1670047611]
 offset_left = 216.88385
@@ -571,8 +599,9 @@ texture_normal = ExtResource("92_6nfnn")
 texture_hover = ExtResource("93_4ue30")
 
 [connection signal="pressed" from="CanvasLayer/menubutton" to="CanvasLayer" method="_onPressedMenu"]
-[connection signal="pressed" from="CanvasLayer/menu/showAllHats" to="." method="onShowHatGridPressed"]
+[connection signal="pressed" from="CanvasLayer/menu/showAllHats" to="CanvasLayer" method="onShowHatGridPressed"]
 [connection signal="pressed" from="CanvasLayer/menu/showAllHats/hatBox/xButton" to="CanvasLayer/menu/showAllHats/hatBox/xButton" method="_onPressed"]
+[connection signal="pressed" from="CanvasLayer/menu/addAllHats" to="CanvasLayer" method="onAddAllHatsPressed"]
 [connection signal="pressed" from="CanvasLayer/menu/xButton" to="CanvasLayer/menu/xButton" method="_onPressed"]
 [connection signal="pressed" from="CanvasLayer/ChangeTurtles" to="CanvasLayer" method="onChangeTurtlesPressed"]
 [connection signal="pressed" from="CanvasLayer/shop" to="CanvasLayer" method="onShopPressed"]
