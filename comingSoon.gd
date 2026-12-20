@@ -22,7 +22,7 @@ hats: VR headset, pixel hat, arcade joystick hat
 
 need to draw: main text, energy drink, arcade machine,
 -----------------------------------------------------
-normal turtle floor - GREENHOUSE - added
+normal turtle floor - GREENHOUSE - COMPLETED
 
 turtles plant flowers and pot them to sell for money
 plants will sell for a lot and grow slowly but have a chance to be a magic flower 
@@ -38,7 +38,7 @@ hats: flower pot hat (has magic version), bee hat, leaf hat
 
 need to draw: main text, hats, plants (different stages of growth), flower pots, sun lamp, upgrade buttons, 
 ----------------------------------------------------
-normal turtle  floor - ice cream store
+normal turtle  floor - ice cream store - COMPLETED
 turtles customers come and then get ice cream and walk away and make money
 
 ice cream needs 2 layers base white then black outline
@@ -56,7 +56,7 @@ hats: ice cream hat, cherry hat, waffle cone with sprinkles hat
 
 need to drwa: ice cream cones, ice cream, ice cream booth, hats, 
 ----------------------------------------------------
-sea turtle floor - sushi bar
+sea turtle floor - sushi bar - IN PROGRESS
 sea turtles make sushi that goes on the conveyor belt to make money
 sea turtles will continuously chop and it will turn into sushi then go on the belt
 
@@ -67,7 +67,7 @@ upgrades:
 4. wasabi upgrade
 5. more sushi at once makes a 2*3 rectangle of sushi eventually starts with one roll levelMultiplioer
 
-hats: sushi hat (salmon type), chef hat, chopstick hat
+hats: sushi hat (salmon type), chef hat, chopstick hat, and secret oni mask
 -----------------------------------------------------
 sea turtle floor - boat unloading dock
 big cargo ships come up to the harbour and the turtle supervises as it unloads and then maeks moeny for each package as a delivery fee

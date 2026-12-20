@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jnitue4vnadw"]
 
 [ext_resource type="Script" uid="uid://cg6jen0pwcnys" path="res://code/floorCode/ICECREAMCODE.gd" id="1_1383x"]
+[ext_resource type="Texture2D" uid="uid://bxdfyqyh3xr4p" path="res://assets/iceCreamParlor/floor.png" id="2_dpybe"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="4_6red0"]
 [ext_resource type="Texture2D" uid="uid://babklodeh6npq" path="res://assets/iceCreamParlor/button-fasterScooping.png" id="7_1383x"]
 [ext_resource type="Texture2D" uid="uid://bydarylxtrc68" path="res://assets/iceCreamParlor/button-fasterScoopingHold.png" id="8_dpybe"]
@@ -25,8 +26,9 @@
 [node name="PARLOR" type="Control" unique_id=779344606]
 layout_mode = 3
 anchors_preset = 0
+offset_left = -2.0
 offset_top = 1.0
-offset_right = 720.0
+offset_right = 718.0
 offset_bottom = 1281.0
 scale = Vector2(1.0014305, 1)
 script = ExtResource("1_1383x")
@@ -53,6 +55,26 @@ offset_bottom = 134.0
 theme_override_colors/font_color = Color(0, 0.003921569, 0, 1)
 theme_override_font_sizes/font_size = 55
 text = "PARLOR"
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=496208029]
+position = Vector2(362.35202, 304.18335)
+scale = Vector2(0.3954317, 0.2654354)
+texture = ExtResource("2_dpybe")
+
+[node name="Floor2" type="Sprite2D" parent="." unique_id=958587214]
+position = Vector2(358.48718, 571)
+scale = Vector2(0.3954317, 0.2654354)
+texture = ExtResource("2_dpybe")
+
+[node name="Floor3" type="Sprite2D" parent="." unique_id=1454618688]
+position = Vector2(360.48434, 832)
+scale = Vector2(0.3954317, 0.2654354)
+texture = ExtResource("2_dpybe")
+
+[node name="Floor4" type="Sprite2D" parent="." unique_id=532313165]
+position = Vector2(358.48718, 1106)
+scale = Vector2(0.3954317, 0.2654354)
+texture = ExtResource("2_dpybe")
 
 [node name="lines" type="Control" parent="." unique_id=1426006552]
 anchors_preset = 0
@@ -360,10 +382,10 @@ baseCost = 25
 
 [node name="timer" type="Label" parent="IceCreamCase1" unique_id=1088370576]
 anchors_preset = -1
-offset_left = 1652.8934
-offset_top = -503.37018
-offset_right = 1762.8934
-offset_bottom = -430.37018
+offset_left = 1607.4385
+offset_top = -503.36975
+offset_right = 1717.4385
+offset_bottom = -430.36975
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 72
 text = "XXs"
@@ -377,10 +399,10 @@ baseCost = 625
 
 [node name="timer" type="Label" parent="IceCreamCase2" unique_id=473041685]
 anchors_preset = -1
-offset_left = 1652.8934
-offset_top = -503.37018
-offset_right = 1762.8934
-offset_bottom = -430.37018
+offset_left = 1561.9834
+offset_top = -503.37012
+offset_right = 1671.9834
+offset_bottom = -430.37012
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 72
 text = "XXs"
@@ -394,10 +416,10 @@ baseCost = 15625
 
 [node name="timer" type="Label" parent="IceCreamCase3" unique_id=1660581485]
 anchors_preset = -1
-offset_left = 1652.8934
-offset_top = -503.37018
-offset_right = 1762.8934
-offset_bottom = -430.37018
+offset_left = 1544.501
+offset_top = -503.37012
+offset_right = 1654.501
+offset_bottom = -430.37012
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 72
 text = "XXs"
@@ -411,10 +433,10 @@ baseCost = 390625
 
 [node name="timer" type="Label" parent="IceCreamCase4" unique_id=1443788366]
 anchors_preset = -1
-offset_left = 1652.8934
-offset_top = -503.37018
-offset_right = 1762.8934
-offset_bottom = -430.37018
+offset_left = 1527.0181
+offset_top = -503.37012
+offset_right = 1637.0181
+offset_bottom = -430.37012
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 72
 text = "XXs"

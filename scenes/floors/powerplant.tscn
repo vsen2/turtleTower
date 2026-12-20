@@ -99,6 +99,7 @@ offset_right = 720.0
 offset_bottom = 1280.0
 script = ExtResource("82_wxrqn")
 worker_offset = Vector2(220, 200)
+floorSpecialHats = Array[int]([50, 40, 41])
 buttonOffset = Vector2(50, 72)
 
 [node name="name" type="Label" parent="." unique_id=763775967]

@@ -77,6 +77,7 @@ offset_bottom = 1280.0
 scale = Vector2(0.99876344, 1)
 script = ExtResource("123_jjh0s")
 worker_offset = Vector2(260, 0)
+floorSpecialHats = Array[int]([46, 47, 0])
 
 [node name="name" type="Label" parent="." unique_id=1765488633]
 layout_mode = 0

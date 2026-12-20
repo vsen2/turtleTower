@@ -178,15 +178,15 @@ func onHatChosen(hat_id: int) -> void:
 	var turtle: Node = menu_turtle
 	if not is_instance_valid(turtle):
 		return
-	if hat_id == turtle.random_hat and turtle.hat_from_inventory:
-		return  # already wearing that exact hat
 	var old_hat: int = turtle.random_hat
-	var old_was_owned: bool = turtle.hat_from_inventory
+	var had_hat: bool = old_hat >= 0 and old_hat < GameManager.hats.size() and turtle.turtleHat != null and turtle.turtleHat.visible and turtle.turtleHat.texture != null
+	if had_hat and hat_id == old_hat:
+		return  # already wearing that exact hat
 	if not GameManager.removeHat(hat_id):
 		return
 	turtle.setHat(hat_id, true)
-	if old_was_owned:
-		GameManager.addHat(old_hat)  # give the old one back
+	if had_hat:
+		GameManager.addHat(old_hat)  # return the old hat to the hat pile
 	main.saveGame()
 
 func popupAtMouse(menu: PopupMenu) -> void:

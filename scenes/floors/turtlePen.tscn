@@ -1,13 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b6h8inngeyml"]
 
 [ext_resource type="Script" uid="uid://byrve8gr2y7pj" path="res://code/floorCode/turtlePenFloor.gd" id="3_11yus"]
 [ext_resource type="Texture2D" uid="uid://cjs8q137dnn3f" path="res://assets/turtlePen/turtlePen-border.png" id="3_mlv25"]
 [ext_resource type="Texture2D" uid="uid://ci4t6q8l0p7ej" path="res://assets/turtles/turtle-icon.png" id="4_155or"]
+[ext_resource type="Texture2D" uid="uid://dgj38phedpnuv" path="res://assets/UI/mediumButtonLongNohover.png" id="5_fshrt"]
 [ext_resource type="PackedScene" uid="uid://dcb22h11blrgx" path="res://scenes/turtle.tscn" id="5_vtx2l"]
-[ext_resource type="Texture2D" uid="uid://b61llc7bk4nq1" path="res://assets/button/button-buyTurtle.png" id="15_ih3m7"]
-[ext_resource type="Texture2D" uid="uid://br5womqpf3516" path="res://assets/button/button-buyTurtleHover.png" id="16_11yus"]
-[ext_resource type="Texture2D" uid="uid://dfq7apr3l6yrb" path="res://assets/UI/UI-upgradePen.png" id="17_b6ruc"]
-[ext_resource type="Texture2D" uid="uid://c6vfe8gx6gj5l" path="res://assets/UI/UI-upgradePenHover.png" id="18_155or"]
+[ext_resource type="Texture2D" uid="uid://bq8bvvuvk2mqh" path="res://assets/UI/mediumButtonLong.png" id="6_je5bk"]
 
 [node name="TURTLE PEN" type="Control" unique_id=1170629106]
 layout_mode = 3
@@ -26,45 +24,68 @@ texture = ExtResource("3_mlv25")
 
 [node name="addTurtle" type="TextureButton" parent="." unique_id=1403598825]
 layout_mode = 0
-offset_left = 186.0
-offset_top = 36.0
-offset_right = 1746.0
-offset_bottom = 912.0
-scale = Vector2(0.20036061, 0.18369158)
-texture_normal = ExtResource("15_ih3m7")
-texture_hover = ExtResource("16_11yus")
+offset_left = 136.0
+offset_top = 31.000002
+offset_right = 852.0
+offset_bottom = 367.0
+scale = Vector2(0.52344316, 0.54438764)
+texture_normal = ExtResource("5_fshrt")
+texture_hover = ExtResource("6_je5bk")
 
 [node name="turtleCost" type="Label" parent="addTurtle" unique_id=1541145669]
 layout_mode = 0
-offset_left = 499.1001
-offset_top = 495.39575
-offset_right = 1880.1001
-offset_bottom = 773.03503
+offset_left = 278.92236
+offset_top = 249.82195
+offset_right = 1479.9224
+offset_bottom = 550.82196
+scale = Vector2(0.14062792, 0.12007158)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 300
+text = "Cost: XXX"
+
+[node name="turtleCost2" type="Label" parent="addTurtle" unique_id=1959600665]
+layout_mode = 0
+offset_left = 72.59622
+offset_top = 67.96626
+offset_right = 843.5962
+offset_bottom = 228.96626
+scale = Vector2(0.74987096, 1.0293777)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 160
-text = "Cost: XXX"
+text = "BUY TURTLE"
 
 [node name="addPenSpace" type="TextureButton" parent="." unique_id=611735595]
 z_index = 50
 layout_mode = 0
-offset_left = 19.0
-offset_top = 1132.0
-offset_right = 1589.6143
-offset_bottom = 1779.0
-scale = Vector2(0.23073152, 0.19869651)
-texture_normal = ExtResource("17_b6ruc")
-texture_hover = ExtResource("18_155or")
+offset_left = 8.999996
+offset_top = 1136.0
+offset_right = 725.0
+offset_bottom = 1472.0
+scale = Vector2(0.42670095, 0.3906157)
+texture_normal = ExtResource("5_fshrt")
+texture_hover = ExtResource("6_je5bk")
 
 [node name="penSpaceLabel" type="Label" parent="addPenSpace" unique_id=712537936]
 layout_mode = 0
-offset_left = 589.4296
-offset_top = 412.68958
-offset_right = 2424.1711
-offset_bottom = 1424.3116
-scale = Vector2(0.5066718, 0.6269463)
+offset_left = 269.50958
+offset_top = 235.5256
+offset_right = 1070.5095
+offset_bottom = 436.52563
+scale = Vector2(0.22712852, 0.22963199)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 200
 text = "Cost: XXX"
+
+[node name="penSpaceLabel2" type="Label" parent="addPenSpace" unique_id=1569272345]
+layout_mode = 0
+offset_left = 63.276173
+offset_top = 61.441483
+offset_right = 1176.2761
+offset_bottom = 262.44147
+scale = Vector2(0.5339023, 0.83590287)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "UPGRADE PEN"
 
 [node name="turtleCount" type="Label" parent="." unique_id=1950608965]
 layout_mode = 0

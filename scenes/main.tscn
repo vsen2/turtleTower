@@ -176,6 +176,32 @@ scale = Vector2(0.096442506, 0.08465231)
 position = Vector2(-7.807266, 9.002102)
 scale = Vector2(0.096442506, 0.08465231)
 
+[node name="addAllHats" type="TextureButton" parent="CanvasLayer/menu" unique_id=2125788552]
+offset_left = -133.08777
+offset_top = 50.997345
+offset_right = 582.91223
+offset_bottom = 395.99734
+scale = Vector2(0.21405238, 0.17154768)
+texture_normal = ExtResource("14_c6pm6")
+texture_hover = ExtResource("15_5he1u")
+
+[node name="hatIcon" type="Sprite2D" parent="CanvasLayer/menu/addAllHats" unique_id=762502100]
+position = Vector2(180.38538, 178.3667)
+scale = Vector2(0.9999998, 0.9999998)
+texture = ExtResource("18_cjqg0")
+
+[node name="soundEffects" type="Label" parent="CanvasLayer/menu/addAllHats" unique_id=873883900]
+layout_mode = 0
+offset_left = 268.65887
+offset_top = 87.20143
+offset_right = 708.65894
+offset_bottom = 220.20143
+scale = Vector2(0.87579745, 1.0304987)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "ADD ALL HATS
+TESTING BUTTON"
+
 [node name="showAllHats" type="TextureButton" parent="CanvasLayer/menu" unique_id=972639521]
 offset_left = -218.52689
 offset_top = 50.31738
@@ -212,7 +238,7 @@ texture_normal = ExtResource("62_683hg")
 texture_hover = ExtResource("63_ow8of")
 script = ExtResource("71_m4o51")
 
-[node name="soundEffects" type="Label" parent="CanvasLayer/menu/showAllHats/hatBox" unique_id=500317801]
+[node name="allAvailableHats" type="Label" parent="CanvasLayer/menu/showAllHats/hatBox" unique_id=500317801]
 layout_mode = 0
 offset_left = 30.703888
 offset_top = -1644.9376
@@ -232,32 +258,6 @@ offset_bottom = 1510.172
 
 [node name="GridContainer" type="GridContainer" parent="CanvasLayer/menu/showAllHats/hatBox/ScrollContainer" unique_id=849826544]
 layout_mode = 2
-
-[node name="addAllHats" type="TextureButton" parent="CanvasLayer/menu" unique_id=2125788552]
-offset_left = -133.08778
-offset_top = 50.997345
-offset_right = 582.91223
-offset_bottom = 395.99734
-scale = Vector2(0.21405238, 0.17154768)
-texture_normal = ExtResource("14_c6pm6")
-texture_hover = ExtResource("15_5he1u")
-
-[node name="hatIcon" type="Sprite2D" parent="CanvasLayer/menu/addAllHats" unique_id=762502100]
-position = Vector2(180.38538, 178.3667)
-scale = Vector2(0.9999998, 0.9999998)
-texture = ExtResource("18_cjqg0")
-
-[node name="soundEffects" type="Label" parent="CanvasLayer/menu/addAllHats" unique_id=873883900]
-layout_mode = 0
-offset_left = 268.65887
-offset_top = 87.20143
-offset_right = 708.65894
-offset_bottom = 220.20143
-scale = Vector2(0.87579745, 1.0304987)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 64
-text = "ADD ALL HATS
-TESTING BUTTON"
 
 [node name="xButton" type="TextureButton" parent="CanvasLayer/menu" unique_id=1670047611]
 offset_left = 216.88385
@@ -599,9 +599,9 @@ texture_normal = ExtResource("92_6nfnn")
 texture_hover = ExtResource("93_4ue30")
 
 [connection signal="pressed" from="CanvasLayer/menubutton" to="CanvasLayer" method="_onPressedMenu"]
+[connection signal="pressed" from="CanvasLayer/menu/addAllHats" to="CanvasLayer" method="onAddAllHatsPressed"]
 [connection signal="pressed" from="CanvasLayer/menu/showAllHats" to="CanvasLayer" method="onShowHatGridPressed"]
 [connection signal="pressed" from="CanvasLayer/menu/showAllHats/hatBox/xButton" to="CanvasLayer/menu/showAllHats/hatBox/xButton" method="_onPressed"]
-[connection signal="pressed" from="CanvasLayer/menu/addAllHats" to="CanvasLayer" method="onAddAllHatsPressed"]
 [connection signal="pressed" from="CanvasLayer/menu/xButton" to="CanvasLayer/menu/xButton" method="_onPressed"]
 [connection signal="pressed" from="CanvasLayer/ChangeTurtles" to="CanvasLayer" method="onChangeTurtlesPressed"]
 [connection signal="pressed" from="CanvasLayer/shop" to="CanvasLayer" method="onShopPressed"]

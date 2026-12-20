@@ -53,6 +53,11 @@ extends Node
 	preload("res://assets/hats/hat-beachBall.png"), #HAT NO. 48 beach ball hat
 	preload("res://assets/hats/hat-umbrella.png"), #HAT NO. 49 umbrella hat
 	preload("res://assets/hats/hat-gasMask.png"), #HAT NO. 50 gas mask
+	preload("res://assets/hats/hat-oni.png"), #HAT NO. 51 oni mask
+	preload("res://assets/hats/hat-specialOni.png"), #HAT NO. 52 special oni mask
+	preload("res://assets/hats/hat-salmonNigiri.png"), #HAT NO. 53 salmon nigiri hat
+	preload("res://assets/hats/hat-chopstick.png"), #HAT NO. 54 chopstick hat
+	preload("res://assets/hats/hat-fish.png"), #HAT NO. 55 fish hat
 	
 	]
 
@@ -108,6 +113,11 @@ extends Node
 	preload("res://assets/hats/hatCentered-beachBall.png"),
 	preload("res://assets/hats/hatCentered-umbrella.png"),
 	preload("res://assets/hats/hatCentered-gasMask.png"),
+	preload("res://assets/hats/hatCentered-oni.png"),
+	preload("res://assets/hats/hatCentered-specialOni.png"),
+	preload("res://assets/hats/hatCentered-salmonNigiri.png"),
+	preload("res://assets/hats/hatCentered-chopstick.png"),
+	preload("res://assets/hats/hatCentered-fish.png"),
 	]
 	
 @export var hatNames: Array[String] = [
@@ -116,7 +126,8 @@ extends Node
 	"Sand Bucket Hat","Jack O Lantern","Halo","Dino Hat", "Ice Cream Hat", "Beanie", "Banana Hat", "Bat Hat", "Drink Hat", "Skull", 
 	"Steampunk Hat", "Special Steampunk Hat", "Joystick hat", "Pixel hat", "VR headset", "Cherry Hat", "Sprinkle Cone", "Big Flower Hat", 
 	"Special Big Flower Hat", "Flower Pot Hat", "Bee Hat", "Safety Goggles", "Hard Hat", "Mining Hat", "Straw Hat", "Tie", "Cone Straw Hat",
-	"Sun Hat", "Pizza Hat", "Tomato Sauce Hat", "Beach Ball Hat", "Umbrella Hat", "Gas Mask"
+	"Sun Hat", "Pizza Hat", "Tomato Sauce Hat", "Beach Ball Hat", "Umbrella Hat", "Gas Mask", "Oni Mask", "Special Oni Mask", "Salmon Nigiri Hat",
+	"Chopstick Hat", "Fish Hat"
 	]
 		
 signal hats_changed

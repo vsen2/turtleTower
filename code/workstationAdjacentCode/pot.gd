@@ -65,7 +65,7 @@ func _onGrowthFinished() -> void:
 	growing = false
 	timerLabel.visible = false
 	if get_parent().rareSeedChance > (randi_range(0,100)):
-		print(get_parent().rareSeedChance)
+		#print(get_parent().rareSeedChance)
 		rareSeed = true
 	refreshVis()
  
