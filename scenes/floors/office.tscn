@@ -99,9 +99,9 @@ buttonOffset = Vector2(-70, -50)
 [node name="name" type="Label" parent="." unique_id=527156310]
 layout_mode = 0
 offset_left = 30.0
-offset_top = 29.0
-offset_right = 205.0
-offset_bottom = 90.0
+offset_top = 25.999998
+offset_right = 264.0
+offset_bottom = 107.0
 scale = Vector2(1, 1.1336719)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 80
@@ -550,10 +550,10 @@ text = "00s"
 
 [node name="upgradesOffice" type="TextureButton" parent="." unique_id=1534130102]
 layout_mode = 0
-offset_left = 350.99997
-offset_top = 54.0
-offset_right = 1481.0
-offset_bottom = 568.33105
+offset_left = 343.99997
+offset_top = 41.000004
+offset_right = 1474.0
+offset_bottom = 555.33105
 scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("31_akjxb")
 texture_hover = ExtResource("32_vrx01")

@@ -138,19 +138,19 @@ texture = ExtResource("3_r5q4g")
 [node name="upgradesArcade" type="TextureButton" parent="." unique_id=1534130102]
 layout_mode = 0
 offset_left = 342.0
-offset_top = 37.0
+offset_top = 41.0
 offset_right = 1472.0
-offset_bottom = 551.33105
+offset_bottom = 555.33105
 scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("19_tsb53")
 texture_hover = ExtResource("20_d16vd")
 
 [node name="name" type="Label" parent="." unique_id=1024280474]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 17.0
-offset_right = 271.0
-offset_bottom = 98.0
+offset_left = 28.0
+offset_top = 23.0
+offset_right = 277.0
+offset_bottom = 104.0
 scale = Vector2(1, 1.1336719)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 80

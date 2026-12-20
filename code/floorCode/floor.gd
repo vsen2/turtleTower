@@ -105,9 +105,9 @@ func getFloorHatMultiplier() -> float:
 				mult *= 1.5
 	return mult
 
-## Total earnings multiplier for this floor (distance scaling * floor hat bonus).
+## Total earnings multiplier for this floor (distance scaling * floor hat bonus * global multiplier).
 func getEarningsMultiplier() -> float:
-	return getFloorMultiplier() * getFloorHatMultiplier()
+	return getFloorMultiplier() * getFloorHatMultiplier() * GameManager.getGlobalMultiplier()
 
 func scaledCost(base_cost: float) -> float:
 	return base_cost * getFloorMultiplier()

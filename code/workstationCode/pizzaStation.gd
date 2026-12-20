@@ -33,7 +33,7 @@ func _ready() -> void:
 	timer_label.visible = false
 	add_child(timer_label)
 	
-	belt.play("default")
+	
 
 func _process(_delta: float) -> void:
 	if not (unlocked and hasWorker):
@@ -42,6 +42,7 @@ func _process(_delta: float) -> void:
 		pizza_timer.wait_time = timerLength
 		timer_label.visible = false
 		return
+	belt.play("default")
 	var target_wait: float = maxf(0.5, timerLength / maxf(get_parent().upgrade1Multiplier, 0.1))
 	pizza_timer.wait_time = target_wait
 	# makes the timer on top of everything else but below the 

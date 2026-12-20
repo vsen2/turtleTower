@@ -3,7 +3,15 @@ extends Node2D
 @onready var dough: Sprite2D = $PizzaStoreDough
 @onready var cheese: Sprite2D = $PizzaStoreCheese
 @onready var pizzaBase: Sprite2D = $PizzaStoreFlatPizza
-@onready var toppings: Array[Sprite2D] = [$toppings/pizzaPepper1, $toppings/pizzaPepper1, $toppings/pizzaPepper1, $toppings/pizzaPepper1]
+@onready var toppingsContainer: Control = $toppings
+@onready var toppings: Array[Sprite2D] = [
+	$toppings/pizzaPepper1,
+	$toppings/pizzaPepper2,
+	$toppings/pizzaPepper3,
+	$toppings/pizzaPepper4,
+	$toppings/carrotPizza,
+	$toppings/carrotPizza2,
+]
 @onready var sauce: Sprite2D = $PizzaStoreSauce
 
 var dollars: int = 12
@@ -20,9 +28,14 @@ var phase = 1
 var beltY: float = 317.0
 var amountEarned: int
 var madeMoney: bool = false
+var toppingsShown: bool = false
 
 func _ready() -> void:
 	amountEarned = dollars*ingredientQuality*(1 + toppingsAmount/4.0)
+	toppings.shuffle()
+	toppingsContainer.visible = false
+	for topping in toppings:
+		topping.visible = false
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame. 
@@ -76,7 +89,11 @@ func _process(delta: float) -> void:
 		
 
 func showToppings() -> void:
+	if toppingsShown:
+		return
+	toppingsShown = true
+	toppingsContainer.visible = true
 	for i in toppingsAmount:
-		if toppings.size() >= i:
+		if i < toppings.size():
 			toppings[i].visible = true
 			

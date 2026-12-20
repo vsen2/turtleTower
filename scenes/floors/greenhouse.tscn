@@ -43,7 +43,6 @@
 size = Vector2(502.91504, 493.17578)
 
 [node name="GREENHOUSE" type="Control" unique_id=779344606]
-modulate = Color(0.92156863, 0.92156863, 0.92156863, 0.99607843)
 layout_mode = 3
 anchors_preset = 0
 offset_top = 4.0
@@ -4338,7 +4337,7 @@ theme_override_font_sizes/font_size = 80
 text = "ON/OFF"
 
 [node name="WateringCan4" type="Sprite2D" parent="." unique_id=1093679324]
-position = Vector2(639.00006, 1160)
+position = Vector2(650.00006, 1160.0001)
 scale = Vector2(0.13106073, 0.12851015)
 texture = ExtResource("5_pibvj")
 offset = Vector2(-0.28, 0)
@@ -5751,10 +5750,10 @@ text = "ON/OFF"
 
 [node name="upgradesGreenhouse" type="TextureButton" parent="." unique_id=1534130102]
 layout_mode = 0
-offset_left = 353.0
-offset_top = 36.0
-offset_right = 1483.0
-offset_bottom = 509.0
+offset_left = 349.0
+offset_top = 38.0
+offset_right = 1479.0
+offset_bottom = 511.0
 scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("4_i1koc")
 texture_hover = ExtResource("5_yux3a")

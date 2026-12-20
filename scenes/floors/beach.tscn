@@ -14,11 +14,6 @@
 [ext_resource type="Script" uid="uid://cqb118cgmirgp" path="res://code/workstationCode/beachTree.gd" id="81_gm02q"]
 [ext_resource type="Texture2D" uid="uid://goehu7kc3tev" path="res://assets/beach/beach-coin.png" id="144_0n3pv"]
 [ext_resource type="Texture2D" uid="uid://btfav44vgt2lj" path="res://assets/beach/beach-newGarbage.png" id="144_jexbj"]
-[ext_resource type="Texture2D" uid="uid://dlt4uosxwtv8r" path="res://assets/beach/beach-cleanupText.png" id="144_m4lup"]
-[ext_resource type="Texture2D" uid="uid://mcrwty5hr0tm" path="res://assets/numbers/numbers-1.png" id="145_redio"]
-[ext_resource type="Texture2D" uid="uid://bd1i0mgyg6i5i" path="res://assets/numbers/numbers-2.png" id="148_aiee3"]
-[ext_resource type="Texture2D" uid="uid://pj02vouba3x1" path="res://assets/numbers/numbers-3.png" id="149_8ojta"]
-[ext_resource type="Texture2D" uid="uid://dd8ytefb1a05p" path="res://assets/numbers/numbers-4.png" id="150_kmcm6"]
 [ext_resource type="Texture2D" uid="uid://5d2xsrp8vkbd" path="res://assets/beach/beach-buttonSpeed.png" id="155_lwxg6"]
 [ext_resource type="Texture2D" uid="uid://dho1nuym76mm0" path="res://assets/beach/beach-buttonSpeedHover.png" id="156_2b86i"]
 [ext_resource type="Texture2D" uid="uid://6aeq5b3q04aj" path="res://assets/beach/beach-buttonCola.png" id="157_hkub5"]
@@ -63,16 +58,6 @@ baseCost = 5
 position = Vector2(-959.1605, 344.25586)
 scale = Vector2(1.5367217, 0.6655021)
 texture = ExtResource("79_raiwf")
-
-[node name="BeachCleanupText" type="Sprite2D" parent="BeachTree" unique_id=2025149576]
-position = Vector2(-1939.368, -466.3164)
-scale = Vector2(0.57963467, 0.5438179)
-texture = ExtResource("144_m4lup")
-
-[node name="Numbers1" type="Sprite2D" parent="BeachTree" unique_id=14390878]
-position = Vector2(-1518.42, -478.01144)
-scale = Vector2(0.2540934, 0.23182738)
-texture = ExtResource("145_redio")
 
 [node name="garbagePile" type="Control" parent="BeachTree" unique_id=940935434]
 z_index = 3
@@ -264,6 +249,15 @@ rotation = 2.8797932
 scale = Vector2(0.036545433, 0.042604916)
 texture = ExtResource("144_0n3pv")
 
+[node name="BeachCleanupText" type="Label" parent="BeachTree" unique_id=786611480]
+offset_left = -2332.253
+offset_top = -509.19574
+offset_right = -1754.2529
+offset_bottom = -438.19574
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "GARBAGE CLEANUP 1"
+
 [node name="BeachTree2" type="Sprite2D" parent="." unique_id=654200539]
 position = Vector2(604.99994, 559)
 scale = Vector2(0.24943693, 0.25653198)
@@ -275,16 +269,6 @@ baseCost = 125
 position = Vector2(-959.16064, 344.25586)
 scale = Vector2(1.5367217, 0.665502)
 texture = ExtResource("79_raiwf")
-
-[node name="BeachCleanupText" type="Sprite2D" parent="BeachTree2" unique_id=1282390195]
-position = Vector2(-1939.368, -466.3164)
-scale = Vector2(0.57963467, 0.5438179)
-texture = ExtResource("144_m4lup")
-
-[node name="Numbers2" type="Sprite2D" parent="BeachTree2" unique_id=1016001844]
-position = Vector2(-1518.8501, -474.51367)
-scale = Vector2(0.25795445, 0.25450942)
-texture = ExtResource("148_aiee3")
 
 [node name="garbagePile" type="Control" parent="BeachTree2" unique_id=27562424]
 z_index = 3
@@ -476,6 +460,15 @@ rotation = 2.8797932
 scale = Vector2(0.036545433, 0.042604916)
 texture = ExtResource("144_0n3pv")
 
+[node name="BeachCleanupText" type="Label" parent="BeachTree2" unique_id=906931081]
+offset_left = -2332.253
+offset_top = -509.19574
+offset_right = -1754.2529
+offset_bottom = -438.19574
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "GARBAGE CLEANUP 2"
+
 [node name="BeachTree3" type="Sprite2D" parent="." unique_id=1691717973]
 position = Vector2(596, 838)
 scale = Vector2(0.24943693, 0.25653198)
@@ -487,16 +480,6 @@ baseCost = 625
 position = Vector2(-959.16064, 344.25586)
 scale = Vector2(1.5367217, 0.665502)
 texture = ExtResource("79_raiwf")
-
-[node name="BeachCleanupText" type="Sprite2D" parent="BeachTree3" unique_id=533939292]
-position = Vector2(-1939.368, -466.3164)
-scale = Vector2(0.57963467, 0.5438179)
-texture = ExtResource("144_m4lup")
-
-[node name="Numbers3" type="Sprite2D" parent="BeachTree3" unique_id=1926502419]
-position = Vector2(-1518.4199, -474.11215)
-scale = Vector2(0.3017176, 0.2804089)
-texture = ExtResource("149_8ojta")
 
 [node name="garbagePile" type="Control" parent="BeachTree3" unique_id=1551640834]
 z_index = 3
@@ -688,6 +671,15 @@ rotation = 2.8797932
 scale = Vector2(0.036545433, 0.042604916)
 texture = ExtResource("144_0n3pv")
 
+[node name="BeachCleanupText" type="Label" parent="BeachTree3" unique_id=900559533]
+offset_left = -2332.253
+offset_top = -509.19574
+offset_right = -1754.2529
+offset_bottom = -438.19574
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "GARBAGE CLEANUP 3"
+
 [node name="BeachTree4" type="Sprite2D" parent="." unique_id=1569911105]
 position = Vector2(594, 1117)
 scale = Vector2(0.24943693, 0.25653198)
@@ -699,16 +691,6 @@ baseCost = 15625
 position = Vector2(-959.16064, 344.25586)
 scale = Vector2(1.5367217, 0.665502)
 texture = ExtResource("79_raiwf")
-
-[node name="BeachCleanupText" type="Sprite2D" parent="BeachTree4" unique_id=1114728364]
-position = Vector2(-1939.368, -466.3164)
-scale = Vector2(0.57963467, 0.5438179)
-texture = ExtResource("144_m4lup")
-
-[node name="Numbers4" type="Sprite2D" parent="BeachTree4" unique_id=1034019147]
-position = Vector2(-1511.404, -471.67676)
-scale = Vector2(0.26072252, 0.23027566)
-texture = ExtResource("150_kmcm6")
 
 [node name="garbagePile" type="Control" parent="BeachTree4" unique_id=501943221]
 z_index = 3
@@ -900,6 +882,15 @@ rotation = 2.8797932
 scale = Vector2(0.036545433, 0.042604916)
 texture = ExtResource("144_0n3pv")
 
+[node name="BeachCleanupText" type="Label" parent="BeachTree4" unique_id=649012132]
+offset_left = -2332.253
+offset_top = -509.19574
+offset_right = -1754.2529
+offset_bottom = -438.19574
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "GARBAGE CLEANUP 4"
+
 [node name="LineNoBg" type="Sprite2D" parent="." unique_id=1911869545]
 z_index = 8
 z_as_relative = false
@@ -937,10 +928,10 @@ texture = ExtResource("8_xljpf")
 
 [node name="upgradesBeach" type="TextureButton" parent="." unique_id=1928441287]
 layout_mode = 0
-offset_left = 350.99997
-offset_top = 54.0
-offset_right = 1481.0
-offset_bottom = 568.33105
+offset_left = 343.99997
+offset_top = 42.000004
+offset_right = 1474.0
+offset_bottom = 556.33105
 scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("31_akjxb")
 texture_hover = ExtResource("32_vrx01")

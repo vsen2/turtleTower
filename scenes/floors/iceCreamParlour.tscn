@@ -367,6 +367,54 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 72
 text = "XXs"
 
+[node name="IceCreamCase2" type="Sprite2D" parent="." unique_id=1921619128]
+position = Vector2(190.72714, 556)
+scale = Vector2(0.2855884, 0.25825924)
+texture = ExtResource("22_dpybe")
+script = ExtResource("21_1383x")
+
+[node name="timer" type="Label" parent="IceCreamCase2" unique_id=473041685]
+anchors_preset = -1
+offset_left = 1652.8934
+offset_top = -503.37018
+offset_right = 1762.8934
+offset_bottom = -430.37018
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "XXs"
+
+[node name="IceCreamCase3" type="Sprite2D" parent="." unique_id=698907521]
+position = Vector2(194.72142, 820)
+scale = Vector2(0.2855884, 0.25825924)
+texture = ExtResource("22_dpybe")
+script = ExtResource("21_1383x")
+
+[node name="timer" type="Label" parent="IceCreamCase3" unique_id=1660581485]
+anchors_preset = -1
+offset_left = 1652.8934
+offset_top = -503.37018
+offset_right = 1762.8934
+offset_bottom = -430.37018
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "XXs"
+
+[node name="IceCreamCase4" type="Sprite2D" parent="." unique_id=775629020]
+position = Vector2(196.7186, 1090)
+scale = Vector2(0.2855884, 0.25825924)
+texture = ExtResource("22_dpybe")
+script = ExtResource("21_1383x")
+
+[node name="timer" type="Label" parent="IceCreamCase4" unique_id=1443788366]
+anchors_preset = -1
+offset_left = 1652.8934
+offset_top = -503.37018
+offset_right = 1762.8934
+offset_bottom = -430.37018
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "XXs"
+
 [connection signal="pressed" from="upgradesIceCream" to="." method="onUpgradesIceCreamPressed"]
 [connection signal="pressed" from="IceCreamUI/upgrade1" to="." method="onUpgrade1Pressed"]
 [connection signal="pressed" from="IceCreamUI/upgrade2" to="." method="onUpgrade2Pressed"]

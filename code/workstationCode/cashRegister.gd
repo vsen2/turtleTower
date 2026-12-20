@@ -20,7 +20,7 @@ func _ready() -> void:
 	customer_timer.timeout.connect(spawnCustomerTurtle)
 	add_child(customer_timer)
 
-	timer_label.visible = false
+	timer_label.visible = false 
 
 func _process(_delta: float) -> void:
 	if not (unlocked and hasWorker):
