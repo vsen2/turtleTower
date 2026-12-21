@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r7df5pdrelrn"
-path="res://.godot/imported/2026_12_20_0p1_Kleki.png-46a67b3ea6e6429528e589bba1c774fa.ctex"
+uid="uid://bphbipnm1ctno"
+path="res://.godot/imported/fish3.png-87fa01c835f26f1e900d3d6d588c40f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sushiStore/2026_12_20_0p1_Kleki.png"
-dest_files=["res://.godot/imported/2026_12_20_0p1_Kleki.png-46a67b3ea6e6429528e589bba1c774fa.ctex"]
+source_file="res://assets/sushiStore/fish3.png"
+dest_files=["res://.godot/imported/fish3.png-87fa01c835f26f1e900d3d6d588c40f2.ctex"]
 
 [params]
 
