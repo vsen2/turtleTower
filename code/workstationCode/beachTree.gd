@@ -25,10 +25,10 @@ $garbagePile/BeachGarbage9, $garbagePile/BeachGarbage10, $garbagePile/BeachGarba
 $garbagePile/Coins/Coin5, $garbagePile/Coins/Coin6, $garbagePile/Coins/Coin7, $garbagePile/Coins/Coin8, $garbagePile/Coins/Coin9, $garbagePile/Coins/Coin10, $garbagePile/Coins/Coin11, $garbagePile/Coins/Coin12]
 
 @export var garbageTextures: Array[Texture2D] = [
-	preload("res://assets/beach/beach-trash2.png"),
-	preload("res://assets/beach/beach-trash3.png"),
-	preload("res://assets/beach/beach-trash4.png"),
-	preload("res://assets/beach/beach-trash5.png")]
+	preload("res://assets/beach/trash2.png"),
+	preload("res://assets/beach/trash3.png"),
+	preload("res://assets/beach/trash4.png"),
+	preload("res://assets/beach/trash5.png")]
 
 @onready var centerGarbage: Control = $garbagePile
 

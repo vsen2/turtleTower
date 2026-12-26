@@ -13,16 +13,37 @@
 [ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="14_ym7tl"]
 [ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="15_mg1fi"]
 [ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="16_v1wui"]
+[ext_resource type="Texture2D" uid="uid://clp3dftx0mc10" path="res://assets/sushiStore/bamboo.png" id="17_caag1"]
+[ext_resource type="Texture2D" uid="uid://dmkyqmbq031wq" path="res://assets/sushiStore/poster.png" id="17_x1c8g"]
+[ext_resource type="Texture2D" uid="uid://bkybj4d0tmf7r" path="res://assets/sushiStore/lantern.png" id="18_x1c8g"]
 [ext_resource type="Texture2D" uid="uid://r7df5pdrelrn" path="res://assets/sushiStore/table.png" id="20_dv72g"]
 [ext_resource type="Texture2D" uid="uid://basdv5xf2d7cf" path="res://assets/sushiStore/salmonSushi.png" id="21_7h5fk"]
+[ext_resource type="Texture2D" uid="uid://bcotlm24rig5x" path="res://assets/pizzaStore/pizzaStore-betterMovingTable.png" id="21_35iue"]
 [ext_resource type="Script" uid="uid://djuc21mwdlvcs" path="res://code/workstationCode/sushiTable.gd" id="21_88dlb"]
+[ext_resource type="Texture2D" uid="uid://dtt0kj0we2yo5" path="res://assets/pizzaStore/pizzaStore-smallCircl.png" id="22_3nnkv"]
 [ext_resource type="Texture2D" uid="uid://c7x3ohxmo5o6b" path="res://assets/sushiStore/choppingKnife.png" id="22_4wyuf"]
 [ext_resource type="Texture2D" uid="uid://fdwer6i7fhcg" path="res://assets/sushiStore/fish1.png" id="23_88dlb"]
+[ext_resource type="Texture2D" uid="uid://cgnv7562qnu0a" path="res://assets/pizzaStore/betterBelt1.png" id="24_hs4ms"]
+[ext_resource type="Texture2D" uid="uid://br6hxwptt4ns" path="res://assets/pizzaStore/betterBelt2.png" id="25_p3xmt"]
 [ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="27_0it6s"]
 [ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="28_knf0q"]
 [ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="29_6ln3q"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7vxlm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_hs4ms")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_p3xmt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="SUSHISTORE" type="Control" unique_id=1272905067]
 layout_mode = 3
@@ -32,18 +53,20 @@ offset_bottom = 1280.0
 scale = Vector2(0.99876344, 1)
 script = ExtResource("1_2p5sk")
 worker_offset = Vector2(70, -50)
+floorSpecialHats = Array[int]([53, 54, 55])
 buttonOffset = Vector2(-70, -100)
 
 [node name="name" type="Label" parent="." unique_id=1765488633]
 layout_mode = 0
-offset_left = 24.029715
-offset_top = 39.999996
-offset_right = 318.02972
-offset_bottom = 101.0
-scale = Vector2(1, 1.1336719)
+offset_left = 41.05076
+offset_top = 20.0
+offset_right = 335.05075
+offset_bottom = 155.0
+scale = Vector2(1.0032973, 0.8086679)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 65
-text = "SUSHI SHOP"
+text = "SUSHI
+KITCHEN"
 
 [node name="variousLines" type="Control" parent="." unique_id=1233713521]
 anchors_preset = 0
@@ -372,18 +395,201 @@ texture_normal = ExtResource("27_0it6s")
 texture_hover = ExtResource("28_knf0q")
 script = ExtResource("29_6ln3q")
 
+[node name="variousDecor" type="Control" parent="." unique_id=1616937153]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Poster" type="Sprite2D" parent="variousDecor" unique_id=471866024]
+position = Vector2(351.43457, 240)
+scale = Vector2(0.19012527, 0.2012672)
+texture = ExtResource("17_x1c8g")
+
+[node name="Poster2" type="Sprite2D" parent="variousDecor" unique_id=1427105713]
+position = Vector2(292.3615, 492)
+scale = Vector2(0.19012527, 0.2012672)
+texture = ExtResource("17_x1c8g")
+
+[node name="Poster3" type="Sprite2D" parent="variousDecor" unique_id=1413168213]
+position = Vector2(582.7206, 751)
+scale = Vector2(0.19012527, 0.2012672)
+texture = ExtResource("17_x1c8g")
+
+[node name="Poster5" type="Sprite2D" parent="variousDecor" unique_id=844781246]
+position = Vector2(232.28725, 743.00006)
+scale = Vector2(0.19012527, 0.2012672)
+texture = ExtResource("17_x1c8g")
+
+[node name="Poster6" type="Sprite2D" parent="variousDecor" unique_id=1252513858]
+position = Vector2(622.7701, 1023)
+scale = Vector2(0.19012527, 0.2012672)
+texture = ExtResource("17_x1c8g")
+
+[node name="Poster4" type="Sprite2D" parent="variousDecor" unique_id=1193751786]
+position = Vector2(243.30087, 1014.00006)
+scale = Vector2(0.19012527, 0.2012672)
+texture = ExtResource("17_x1c8g")
+
+[node name="Bamboo" type="Sprite2D" parent="variousDecor" unique_id=880029480]
+position = Vector2(47.05819, 255.1875)
+scale = Vector2(0.3147351, 0.21827982)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo2" type="Sprite2D" parent="variousDecor" unique_id=1655884149]
+position = Vector2(276.34177, 252.00002)
+scale = Vector2(0.3147351, 0.20925276)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo5" type="Sprite2D" parent="variousDecor" unique_id=2061482505]
+position = Vector2(124.38587, 519.8125)
+scale = Vector2(0.3147351, 0.21827982)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo6" type="Sprite2D" parent="variousDecor" unique_id=1952079225]
+position = Vector2(353.66943, 516.625)
+scale = Vector2(0.3147351, 0.20925276)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo7" type="Sprite2D" parent="variousDecor" unique_id=2026744898]
+position = Vector2(429.7635, 520.8125)
+scale = Vector2(0.3147351, 0.21827982)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo8" type="Sprite2D" parent="variousDecor" unique_id=58785124]
+position = Vector2(659.047, 541.15625)
+scale = Vector2(0.3147351, 0.25645688)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo3" type="Sprite2D" parent="variousDecor" unique_id=526823814]
+position = Vector2(436.53983, 276.00003)
+scale = Vector2(0.3147351, 0.26911983)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo4" type="Sprite2D" parent="variousDecor" unique_id=2143321084]
+position = Vector2(685.8481, 278.00003)
+scale = Vector2(0.3147351, 0.26911983)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo9" type="Sprite2D" parent="variousDecor" unique_id=803638573]
+position = Vector2(300.83612, 1043.7811)
+scale = Vector2(0.3147351, 0.20925276)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo15" type="Sprite2D" parent="variousDecor" unique_id=679301392]
+position = Vector2(381.4717, 1042)
+scale = Vector2(0.3147351, 0.20925276)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo16" type="Sprite2D" parent="variousDecor" unique_id=1152368136]
+position = Vector2(39.04831, 1048.8438)
+scale = Vector2(0.3147351, 0.22298129)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo12" type="Sprite2D" parent="variousDecor" unique_id=992936171]
+position = Vector2(562.6958, 1040)
+scale = Vector2(0.3147351, 0.20925276)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo13" type="Sprite2D" parent="variousDecor" unique_id=1766065196]
+position = Vector2(483.598, 781)
+scale = Vector2(0.3147351, 0.20925276)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo14" type="Sprite2D" parent="variousDecor" unique_id=583573729]
+position = Vector2(633.7837, 805)
+scale = Vector2(0.3147351, 0.26009282)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo10" type="Sprite2D" parent="variousDecor" unique_id=992085527]
+position = Vector2(78.32889, 802.1561)
+scale = Vector2(0.3147351, 0.26911983)
+texture = ExtResource("17_caag1")
+
+[node name="Bamboo11" type="Sprite2D" parent="variousDecor" unique_id=965481669]
+position = Vector2(286.3541, 805)
+scale = Vector2(0.3147351, 0.26911983)
+texture = ExtResource("17_caag1")
+
+[node name="Lantern" type="Sprite2D" parent="variousDecor" unique_id=746877429]
+position = Vector2(80.33389, 178)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern2" type="Sprite2D" parent="variousDecor" unique_id=1721809279]
+position = Vector2(305.37762, 180.99998)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern3" type="Sprite2D" parent="variousDecor" unique_id=1524156348]
+position = Vector2(384.47543, 446)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern4" type="Sprite2D" parent="variousDecor" unique_id=838768056]
+position = Vector2(44.054474, 708)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern5" type="Sprite2D" parent="variousDecor" unique_id=1386960104]
+position = Vector2(684.8468, 707)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern6" type="Sprite2D" parent="variousDecor" unique_id=698981186]
+position = Vector2(419.51877, 971.99994)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern7" type="Sprite2D" parent="variousDecor" unique_id=1070993167]
+position = Vector2(70.08667, 967.99994)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern8" type="Sprite2D" parent="variousDecor" unique_id=1862239660]
+position = Vector2(359.4445, 704.99994)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern9" type="Sprite2D" parent="variousDecor" unique_id=735391004]
+position = Vector2(267.33063, 971.99994)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern10" type="Sprite2D" parent="variousDecor" unique_id=1674251037]
+position = Vector2(649.8035, 976.99994)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern11" type="Sprite2D" parent="variousDecor" unique_id=1009124854]
+position = Vector2(75.092834, 441.99994)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern12" type="Sprite2D" parent="variousDecor" unique_id=1887451078]
+position = Vector2(608.75275, 447.99997)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
+[node name="Lantern13" type="Sprite2D" parent="variousDecor" unique_id=1907086850]
+position = Vector2(559.6921, 185.99997)
+scale = Vector2(0.08472038, 0.07450732)
+texture = ExtResource("18_x1c8g")
+
 [node name="sushiTable" type="Sprite2D" parent="." unique_id=1719979725]
-position = Vector2(181.2241, 343)
+position = Vector2(181.22409, 343)
 scale = Vector2(0.27338818, 0.19869216)
 texture = ExtResource("20_dv72g")
 script = ExtResource("21_88dlb")
 
 [node name="fishy" type="Sprite2D" parent="sushiTable" unique_id=594449051]
+visible = false
+z_index = 21
 position = Vector2(-128.18164, -216.41518)
 scale = Vector2(0.40637425, 0.5360936)
 texture = ExtResource("23_88dlb")
 
 [node name="ChoppingKnife" type="Sprite2D" parent="sushiTable" unique_id=1346892076]
+z_index = 21
 position = Vector2(106.20776, -296.94177)
 scale = Vector2(0.49999994, 0.5)
 texture = ExtResource("22_4wyuf")
@@ -391,6 +597,8 @@ centered = false
 offset = Vector2(-470, -400)
 
 [node name="sushi" type="Control" parent="sushiTable" unique_id=587921883]
+z_index = 50
+z_as_relative = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -398,75 +606,850 @@ offset_bottom = 40.0
 
 [node name="sushi1" type="Sprite2D" parent="sushiTable/sushi" unique_id=1277507149]
 visible = false
-position = Vector2(-107.50208, -224.25781)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-128.31165, -275.0325)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi2" type="Sprite2D" parent="sushiTable/sushi" unique_id=1443344962]
+[node name="sushi2" type="Sprite2D" parent="sushiTable/sushi" unique_id=682867196]
 visible = false
-position = Vector2(-89.19043, -214.19199)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-84.36366, -244.83504)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi3" type="Sprite2D" parent="sushiTable/sushi" unique_id=704723964]
+[node name="sushi3" type="Sprite2D" parent="sushiTable/sushi" unique_id=1339241652]
 visible = false
-position = Vector2(-70.87877, -204.12616)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-33.09103, -204.57175)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi4" type="Sprite2D" parent="sushiTable/sushi" unique_id=1920762641]
+[node name="sushi4" type="Sprite2D" parent="sushiTable/sushi" unique_id=1632448742]
 visible = false
-position = Vector2(-52.567112, -194.06033)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(14.519276, -169.34137)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi5" type="Sprite2D" parent="sushiTable/sushi" unique_id=557030536]
+[node name="sushi5" type="Sprite2D" parent="sushiTable/sushi" unique_id=2021227582]
 visible = false
-position = Vector2(-155.11238, -209.15895)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-223.5322, -249.86795)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi6" type="Sprite2D" parent="sushiTable/sushi" unique_id=2143099330]
+[node name="sushi6" type="Sprite2D" parent="sushiTable/sushi" unique_id=1355965063]
 visible = false
-position = Vector2(-144.12508, -199.09254)
-scale = Vector2(0.14483391, 0.21041386)
+position = Vector2(-179.58421, -219.67049)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi7" type="Sprite2D" parent="sushiTable/sushi" unique_id=244736215]
+[node name="sushi7" type="Sprite2D" parent="sushiTable/sushi" unique_id=304941669]
 visible = false
-position = Vector2(-129.47664, -189.02614)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-128.31158, -179.4072)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi8" type="Sprite2D" parent="sushiTable/sushi" unique_id=1033664761]
+[node name="sushi8" type="Sprite2D" parent="sushiTable/sushi" unique_id=1415736561]
 visible = false
-position = Vector2(-111.16413, -178.96169)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-80.70128, -144.17682)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi9" type="Sprite2D" parent="sushiTable/sushi" unique_id=1475104367]
+[node name="sushi9" type="Sprite2D" parent="sushiTable/sushi" unique_id=1325645398]
 visible = false
-position = Vector2(-221.03435, -194.06026)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-322.41513, -229.7363)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi10" type="Sprite2D" parent="sushiTable/sushi" unique_id=1921773777]
+[node name="sushi10" type="Sprite2D" parent="sushiTable/sushi" unique_id=178904677]
 visible = false
-position = Vector2(-206.38503, -183.99443)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-278.46716, -199.53883)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi11" type="Sprite2D" parent="sushiTable/sushi" unique_id=160732494]
+[node name="sushi11" type="Sprite2D" parent="sushiTable/sushi" unique_id=1624306294]
 visible = false
-position = Vector2(-191.7357, -173.9286)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-227.19452, -159.27554)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
 
-[node name="sushi12" type="Sprite2D" parent="sushiTable/sushi" unique_id=1835419922]
+[node name="sushi12" type="Sprite2D" parent="sushiTable/sushi" unique_id=1946877990]
 visible = false
-position = Vector2(-177.08638, -163.86278)
-scale = Vector2(0.1448338, 0.21041386)
+position = Vector2(-179.58423, -124.045166)
+scale = Vector2(0.32288826, 0.5472076)
 texture = ExtResource("21_7h5fk")
+
+[node name="sushiTable2" type="Sprite2D" parent="." unique_id=1712579335]
+position = Vector2(510.63138, 338)
+scale = Vector2(0.27338818, 0.19869216)
+texture = ExtResource("20_dv72g")
+script = ExtResource("21_88dlb")
+
+[node name="fishy" type="Sprite2D" parent="sushiTable2" unique_id=1310050252]
+visible = false
+z_index = 21
+position = Vector2(-128.18164, -216.41518)
+scale = Vector2(0.40637425, 0.5360936)
+texture = ExtResource("23_88dlb")
+
+[node name="ChoppingKnife" type="Sprite2D" parent="sushiTable2" unique_id=156749822]
+z_index = 21
+position = Vector2(106.20776, -296.94177)
+scale = Vector2(0.49999994, 0.5)
+texture = ExtResource("22_4wyuf")
+centered = false
+offset = Vector2(-470, -400)
+
+[node name="sushi" type="Control" parent="sushiTable2" unique_id=2027098543]
+z_index = 50
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="sushi1" type="Sprite2D" parent="sushiTable2/sushi" unique_id=1446216638]
+visible = false
+position = Vector2(-128.31165, -275.0325)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi2" type="Sprite2D" parent="sushiTable2/sushi" unique_id=1673313602]
+visible = false
+position = Vector2(-84.36366, -244.83504)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi3" type="Sprite2D" parent="sushiTable2/sushi" unique_id=1321291608]
+visible = false
+position = Vector2(-33.09103, -204.57175)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi4" type="Sprite2D" parent="sushiTable2/sushi" unique_id=1434507606]
+visible = false
+position = Vector2(14.519276, -169.34137)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi5" type="Sprite2D" parent="sushiTable2/sushi" unique_id=1300296843]
+visible = false
+position = Vector2(-223.5322, -249.86795)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi6" type="Sprite2D" parent="sushiTable2/sushi" unique_id=1223511610]
+visible = false
+position = Vector2(-179.58421, -219.67049)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi7" type="Sprite2D" parent="sushiTable2/sushi" unique_id=1265749120]
+visible = false
+position = Vector2(-128.31158, -179.4072)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi8" type="Sprite2D" parent="sushiTable2/sushi" unique_id=1339344954]
+visible = false
+position = Vector2(-80.70128, -144.17682)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi9" type="Sprite2D" parent="sushiTable2/sushi" unique_id=582364726]
+visible = false
+position = Vector2(-322.41513, -229.7363)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi10" type="Sprite2D" parent="sushiTable2/sushi" unique_id=2123628890]
+visible = false
+position = Vector2(-278.46716, -199.53883)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi11" type="Sprite2D" parent="sushiTable2/sushi" unique_id=442289687]
+visible = false
+position = Vector2(-227.19452, -159.27554)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi12" type="Sprite2D" parent="sushiTable2/sushi" unique_id=1240356226]
+visible = false
+position = Vector2(-179.58423, -124.045166)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushiTable3" type="Sprite2D" parent="." unique_id=326819298]
+position = Vector2(182.96227, 604.375)
+scale = Vector2(0.27338818, 0.19869216)
+texture = ExtResource("20_dv72g")
+script = ExtResource("21_88dlb")
+
+[node name="fishy" type="Sprite2D" parent="sushiTable3" unique_id=1922933761]
+visible = false
+z_index = 21
+position = Vector2(-128.18164, -216.41518)
+scale = Vector2(0.40637425, 0.5360936)
+texture = ExtResource("23_88dlb")
+
+[node name="ChoppingKnife" type="Sprite2D" parent="sushiTable3" unique_id=296887211]
+z_index = 21
+position = Vector2(106.20776, -296.94177)
+scale = Vector2(0.49999994, 0.5)
+texture = ExtResource("22_4wyuf")
+centered = false
+offset = Vector2(-470, -400)
+
+[node name="sushi" type="Control" parent="sushiTable3" unique_id=448626264]
+z_index = 50
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="sushi1" type="Sprite2D" parent="sushiTable3/sushi" unique_id=290864418]
+visible = false
+position = Vector2(-128.31165, -275.0325)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi2" type="Sprite2D" parent="sushiTable3/sushi" unique_id=744758759]
+visible = false
+position = Vector2(-84.36366, -244.83504)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi3" type="Sprite2D" parent="sushiTable3/sushi" unique_id=1700497766]
+visible = false
+position = Vector2(-33.09103, -204.57175)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi4" type="Sprite2D" parent="sushiTable3/sushi" unique_id=1063510136]
+visible = false
+position = Vector2(14.519276, -169.34137)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi5" type="Sprite2D" parent="sushiTable3/sushi" unique_id=143145905]
+visible = false
+position = Vector2(-223.5322, -249.86795)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi6" type="Sprite2D" parent="sushiTable3/sushi" unique_id=1148271940]
+visible = false
+position = Vector2(-179.58421, -219.67049)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi7" type="Sprite2D" parent="sushiTable3/sushi" unique_id=41312311]
+visible = false
+position = Vector2(-128.31158, -179.4072)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi8" type="Sprite2D" parent="sushiTable3/sushi" unique_id=243794679]
+visible = false
+position = Vector2(-80.70128, -144.17682)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi9" type="Sprite2D" parent="sushiTable3/sushi" unique_id=1246476702]
+visible = false
+position = Vector2(-322.41513, -229.7363)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi10" type="Sprite2D" parent="sushiTable3/sushi" unique_id=1824939024]
+visible = false
+position = Vector2(-278.46716, -199.53883)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi11" type="Sprite2D" parent="sushiTable3/sushi" unique_id=1366758628]
+visible = false
+position = Vector2(-227.19452, -159.27554)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi12" type="Sprite2D" parent="sushiTable3/sushi" unique_id=2132455996]
+visible = false
+position = Vector2(-179.58423, -124.045166)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushiTable4" type="Sprite2D" parent="." unique_id=1910104989]
+position = Vector2(512.36957, 599.375)
+scale = Vector2(0.27338818, 0.19869216)
+texture = ExtResource("20_dv72g")
+script = ExtResource("21_88dlb")
+
+[node name="fishy" type="Sprite2D" parent="sushiTable4" unique_id=1470563001]
+visible = false
+z_index = 21
+position = Vector2(-128.18164, -216.41518)
+scale = Vector2(0.40637425, 0.5360936)
+texture = ExtResource("23_88dlb")
+
+[node name="ChoppingKnife" type="Sprite2D" parent="sushiTable4" unique_id=1978040085]
+z_index = 21
+position = Vector2(106.20776, -296.94177)
+scale = Vector2(0.49999994, 0.5)
+texture = ExtResource("22_4wyuf")
+centered = false
+offset = Vector2(-470, -400)
+
+[node name="sushi" type="Control" parent="sushiTable4" unique_id=771924952]
+z_index = 50
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="sushi1" type="Sprite2D" parent="sushiTable4/sushi" unique_id=975371338]
+visible = false
+position = Vector2(-128.31165, -275.0325)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi2" type="Sprite2D" parent="sushiTable4/sushi" unique_id=1632198158]
+visible = false
+position = Vector2(-84.36366, -244.83504)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi3" type="Sprite2D" parent="sushiTable4/sushi" unique_id=461325360]
+visible = false
+position = Vector2(-33.09103, -204.57175)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi4" type="Sprite2D" parent="sushiTable4/sushi" unique_id=1789970507]
+visible = false
+position = Vector2(14.519276, -169.34137)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi5" type="Sprite2D" parent="sushiTable4/sushi" unique_id=723362848]
+visible = false
+position = Vector2(-223.5322, -249.86795)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi6" type="Sprite2D" parent="sushiTable4/sushi" unique_id=11956177]
+visible = false
+position = Vector2(-179.58421, -219.67049)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi7" type="Sprite2D" parent="sushiTable4/sushi" unique_id=1799089500]
+visible = false
+position = Vector2(-128.31158, -179.4072)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi8" type="Sprite2D" parent="sushiTable4/sushi" unique_id=543017505]
+visible = false
+position = Vector2(-80.70128, -144.17682)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi9" type="Sprite2D" parent="sushiTable4/sushi" unique_id=347595895]
+visible = false
+position = Vector2(-322.41513, -229.7363)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi10" type="Sprite2D" parent="sushiTable4/sushi" unique_id=989212602]
+visible = false
+position = Vector2(-278.46716, -199.53883)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi11" type="Sprite2D" parent="sushiTable4/sushi" unique_id=1601999780]
+visible = false
+position = Vector2(-227.19452, -159.27554)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi12" type="Sprite2D" parent="sushiTable4/sushi" unique_id=1167249908]
+visible = false
+position = Vector2(-179.58423, -124.045166)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushiTable5" type="Sprite2D" parent="." unique_id=410256926]
+position = Vector2(182.96228, 871.375)
+scale = Vector2(0.27338818, 0.19869216)
+texture = ExtResource("20_dv72g")
+script = ExtResource("21_88dlb")
+
+[node name="fishy" type="Sprite2D" parent="sushiTable5" unique_id=380277634]
+visible = false
+z_index = 21
+position = Vector2(-128.18164, -216.41518)
+scale = Vector2(0.40637425, 0.5360936)
+texture = ExtResource("23_88dlb")
+
+[node name="ChoppingKnife" type="Sprite2D" parent="sushiTable5" unique_id=139301119]
+z_index = 21
+position = Vector2(106.20776, -296.94177)
+scale = Vector2(0.49999994, 0.5)
+texture = ExtResource("22_4wyuf")
+centered = false
+offset = Vector2(-470, -400)
+
+[node name="sushi" type="Control" parent="sushiTable5" unique_id=1167425624]
+z_index = 50
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="sushi1" type="Sprite2D" parent="sushiTable5/sushi" unique_id=1433008915]
+visible = false
+position = Vector2(-128.31165, -275.0325)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi2" type="Sprite2D" parent="sushiTable5/sushi" unique_id=824866498]
+visible = false
+position = Vector2(-84.36366, -244.83504)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi3" type="Sprite2D" parent="sushiTable5/sushi" unique_id=668160949]
+visible = false
+position = Vector2(-33.09103, -204.57175)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi4" type="Sprite2D" parent="sushiTable5/sushi" unique_id=473839049]
+visible = false
+position = Vector2(14.519276, -169.34137)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi5" type="Sprite2D" parent="sushiTable5/sushi" unique_id=162207094]
+visible = false
+position = Vector2(-223.5322, -249.86795)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi6" type="Sprite2D" parent="sushiTable5/sushi" unique_id=400338938]
+visible = false
+position = Vector2(-179.58421, -219.67049)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi7" type="Sprite2D" parent="sushiTable5/sushi" unique_id=1429458891]
+visible = false
+position = Vector2(-128.31158, -179.4072)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi8" type="Sprite2D" parent="sushiTable5/sushi" unique_id=1041138930]
+visible = false
+position = Vector2(-80.70128, -144.17682)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi9" type="Sprite2D" parent="sushiTable5/sushi" unique_id=1733248170]
+visible = false
+position = Vector2(-322.41513, -229.7363)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi10" type="Sprite2D" parent="sushiTable5/sushi" unique_id=112578700]
+visible = false
+position = Vector2(-278.46716, -199.53883)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi11" type="Sprite2D" parent="sushiTable5/sushi" unique_id=1805816553]
+visible = false
+position = Vector2(-227.19452, -159.27554)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi12" type="Sprite2D" parent="sushiTable5/sushi" unique_id=1329788188]
+visible = false
+position = Vector2(-179.58423, -124.045166)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushiTable6" type="Sprite2D" parent="." unique_id=321448739]
+position = Vector2(512.36957, 866.375)
+scale = Vector2(0.27338818, 0.19869216)
+texture = ExtResource("20_dv72g")
+script = ExtResource("21_88dlb")
+
+[node name="fishy" type="Sprite2D" parent="sushiTable6" unique_id=1046079743]
+visible = false
+z_index = 21
+position = Vector2(-128.18164, -216.41518)
+scale = Vector2(0.40637425, 0.5360936)
+texture = ExtResource("23_88dlb")
+
+[node name="ChoppingKnife" type="Sprite2D" parent="sushiTable6" unique_id=874463516]
+z_index = 21
+position = Vector2(106.20776, -296.94177)
+scale = Vector2(0.49999994, 0.5)
+texture = ExtResource("22_4wyuf")
+centered = false
+offset = Vector2(-470, -400)
+
+[node name="sushi" type="Control" parent="sushiTable6" unique_id=135288802]
+z_index = 50
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="sushi1" type="Sprite2D" parent="sushiTable6/sushi" unique_id=1059818543]
+visible = false
+position = Vector2(-128.31165, -275.0325)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi2" type="Sprite2D" parent="sushiTable6/sushi" unique_id=1296378401]
+visible = false
+position = Vector2(-84.36366, -244.83504)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi3" type="Sprite2D" parent="sushiTable6/sushi" unique_id=1813425962]
+visible = false
+position = Vector2(-33.09103, -204.57175)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi4" type="Sprite2D" parent="sushiTable6/sushi" unique_id=929821327]
+visible = false
+position = Vector2(14.519276, -169.34137)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi5" type="Sprite2D" parent="sushiTable6/sushi" unique_id=1089469915]
+visible = false
+position = Vector2(-223.5322, -249.86795)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi6" type="Sprite2D" parent="sushiTable6/sushi" unique_id=1301895314]
+visible = false
+position = Vector2(-179.58421, -219.67049)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi7" type="Sprite2D" parent="sushiTable6/sushi" unique_id=1726336247]
+visible = false
+position = Vector2(-128.31158, -179.4072)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi8" type="Sprite2D" parent="sushiTable6/sushi" unique_id=904511385]
+visible = false
+position = Vector2(-80.70128, -144.17682)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi9" type="Sprite2D" parent="sushiTable6/sushi" unique_id=2099910592]
+visible = false
+position = Vector2(-322.41513, -229.7363)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi10" type="Sprite2D" parent="sushiTable6/sushi" unique_id=1462174827]
+visible = false
+position = Vector2(-278.46716, -199.53883)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi11" type="Sprite2D" parent="sushiTable6/sushi" unique_id=27711892]
+visible = false
+position = Vector2(-227.19452, -159.27554)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi12" type="Sprite2D" parent="sushiTable6/sushi" unique_id=486421140]
+visible = false
+position = Vector2(-179.58423, -124.045166)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushiTable7" type="Sprite2D" parent="." unique_id=1478446094]
+position = Vector2(188.9697, 1145.375)
+scale = Vector2(0.27338818, 0.19869216)
+texture = ExtResource("20_dv72g")
+script = ExtResource("21_88dlb")
+
+[node name="fishy" type="Sprite2D" parent="sushiTable7" unique_id=28838225]
+visible = false
+z_index = 21
+position = Vector2(-128.18164, -216.41518)
+scale = Vector2(0.40637425, 0.5360936)
+texture = ExtResource("23_88dlb")
+
+[node name="ChoppingKnife" type="Sprite2D" parent="sushiTable7" unique_id=1485183596]
+z_index = 21
+position = Vector2(106.20776, -296.94177)
+scale = Vector2(0.49999994, 0.5)
+texture = ExtResource("22_4wyuf")
+centered = false
+offset = Vector2(-470, -400)
+
+[node name="sushi" type="Control" parent="sushiTable7" unique_id=834779515]
+z_index = 50
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="sushi1" type="Sprite2D" parent="sushiTable7/sushi" unique_id=887957730]
+visible = false
+position = Vector2(-128.31165, -275.0325)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi2" type="Sprite2D" parent="sushiTable7/sushi" unique_id=1704377152]
+visible = false
+position = Vector2(-84.36366, -244.83504)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi3" type="Sprite2D" parent="sushiTable7/sushi" unique_id=1557642594]
+visible = false
+position = Vector2(-33.09103, -204.57175)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi4" type="Sprite2D" parent="sushiTable7/sushi" unique_id=70818384]
+visible = false
+position = Vector2(14.519276, -169.34137)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi5" type="Sprite2D" parent="sushiTable7/sushi" unique_id=412893098]
+visible = false
+position = Vector2(-223.5322, -249.86795)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi6" type="Sprite2D" parent="sushiTable7/sushi" unique_id=714251647]
+visible = false
+position = Vector2(-179.58421, -219.67049)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi7" type="Sprite2D" parent="sushiTable7/sushi" unique_id=1808432134]
+visible = false
+position = Vector2(-128.31158, -179.4072)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi8" type="Sprite2D" parent="sushiTable7/sushi" unique_id=661451237]
+visible = false
+position = Vector2(-80.70128, -144.17682)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi9" type="Sprite2D" parent="sushiTable7/sushi" unique_id=2058240020]
+visible = false
+position = Vector2(-322.41513, -229.7363)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi10" type="Sprite2D" parent="sushiTable7/sushi" unique_id=1782929335]
+visible = false
+position = Vector2(-278.46716, -199.53883)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi11" type="Sprite2D" parent="sushiTable7/sushi" unique_id=1186581889]
+visible = false
+position = Vector2(-227.19452, -159.27554)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi12" type="Sprite2D" parent="sushiTable7/sushi" unique_id=451208595]
+visible = false
+position = Vector2(-179.58423, -124.045166)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushiTable8" type="Sprite2D" parent="." unique_id=1556026948]
+position = Vector2(518.377, 1140.375)
+scale = Vector2(0.27338818, 0.19869216)
+texture = ExtResource("20_dv72g")
+script = ExtResource("21_88dlb")
+
+[node name="fishy" type="Sprite2D" parent="sushiTable8" unique_id=247543861]
+visible = false
+z_index = 21
+position = Vector2(-128.18164, -216.41518)
+scale = Vector2(0.40637425, 0.5360936)
+texture = ExtResource("23_88dlb")
+
+[node name="ChoppingKnife" type="Sprite2D" parent="sushiTable8" unique_id=675108946]
+z_index = 21
+position = Vector2(106.20776, -296.94177)
+scale = Vector2(0.49999994, 0.5)
+texture = ExtResource("22_4wyuf")
+centered = false
+offset = Vector2(-470, -400)
+
+[node name="sushi" type="Control" parent="sushiTable8" unique_id=1902819734]
+z_index = 50
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="sushi1" type="Sprite2D" parent="sushiTable8/sushi" unique_id=1037514582]
+visible = false
+position = Vector2(-128.31165, -275.0325)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi2" type="Sprite2D" parent="sushiTable8/sushi" unique_id=1477341204]
+visible = false
+position = Vector2(-84.36366, -244.83504)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi3" type="Sprite2D" parent="sushiTable8/sushi" unique_id=1934969654]
+visible = false
+position = Vector2(-33.09103, -204.57175)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi4" type="Sprite2D" parent="sushiTable8/sushi" unique_id=329544388]
+visible = false
+position = Vector2(14.519276, -169.34137)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi5" type="Sprite2D" parent="sushiTable8/sushi" unique_id=1209990090]
+visible = false
+position = Vector2(-223.5322, -249.86795)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi6" type="Sprite2D" parent="sushiTable8/sushi" unique_id=1280641372]
+visible = false
+position = Vector2(-179.58421, -219.67049)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi7" type="Sprite2D" parent="sushiTable8/sushi" unique_id=160335514]
+visible = false
+position = Vector2(-128.31158, -179.4072)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi8" type="Sprite2D" parent="sushiTable8/sushi" unique_id=256577592]
+visible = false
+position = Vector2(-80.70128, -144.17682)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi9" type="Sprite2D" parent="sushiTable8/sushi" unique_id=208614023]
+visible = false
+position = Vector2(-322.41513, -229.7363)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi10" type="Sprite2D" parent="sushiTable8/sushi" unique_id=1724057671]
+visible = false
+position = Vector2(-278.46716, -199.53883)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi11" type="Sprite2D" parent="sushiTable8/sushi" unique_id=1746532665]
+visible = false
+position = Vector2(-227.19452, -159.27554)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi12" type="Sprite2D" parent="sushiTable8/sushi" unique_id=693161884]
+visible = false
+position = Vector2(-179.58423, -124.045166)
+scale = Vector2(0.32288826, 0.5472076)
+texture = ExtResource("21_7h5fk")
+
+[node name="beltTable1" type="Sprite2D" parent="." unique_id=640229516]
+z_index = 20
+position = Vector2(271.54538, 324.60605)
+scale = Vector2(0.4806485, 0.14988208)
+texture = ExtResource("21_35iue")
+
+[node name="smallCircle" type="Sprite2D" parent="beltTable1" unique_id=193311913]
+position = Vector2(754.41144, 197.13672)
+scale = Vector2(0.6275352, 1.2998881)
+texture = ExtResource("22_3nnkv")
+
+[node name="conveyorBelt" type="AnimatedSprite2D" parent="beltTable1" unique_id=1445537348]
+z_index = 20
+position = Vector2(59.973267, 202.78577)
+scale = Vector2(1.0000001, 1)
+sprite_frames = SubResource("SpriteFrames_7vxlm")
+
+[node name="beltTable2" type="Sprite2D" parent="." unique_id=1880233873]
+z_index = 20
+position = Vector2(271.33554, 584)
+scale = Vector2(0.4806485, 0.14988208)
+texture = ExtResource("21_35iue")
+
+[node name="smallCircle" type="Sprite2D" parent="beltTable2" unique_id=1251747079]
+position = Vector2(754.41144, 197.13672)
+scale = Vector2(0.6275352, 1.2998881)
+texture = ExtResource("22_3nnkv")
+
+[node name="conveyorBelt" type="AnimatedSprite2D" parent="beltTable2" unique_id=497725830]
+z_index = 20
+position = Vector2(59.973267, 202.78577)
+scale = Vector2(1.0000001, 1)
+sprite_frames = SubResource("SpriteFrames_7vxlm")
+
+[node name="beltTable3" type="Sprite2D" parent="." unique_id=2000355634]
+z_index = 20
+position = Vector2(269.33304, 851)
+scale = Vector2(0.4806485, 0.14988208)
+texture = ExtResource("21_35iue")
+
+[node name="smallCircle" type="Sprite2D" parent="beltTable3" unique_id=607921315]
+position = Vector2(754.41144, 197.13672)
+scale = Vector2(0.6275352, 1.2998881)
+texture = ExtResource("22_3nnkv")
+
+[node name="conveyorBelt" type="AnimatedSprite2D" parent="beltTable3" unique_id=1821301053]
+z_index = 20
+position = Vector2(59.973267, 202.78577)
+scale = Vector2(1.0000001, 1)
+sprite_frames = SubResource("SpriteFrames_7vxlm")
+
+[node name="beltTable4" type="Sprite2D" parent="." unique_id=1545001930]
+z_index = 20
+position = Vector2(281.3479, 1122)
+scale = Vector2(0.4806485, 0.14988208)
+texture = ExtResource("21_35iue")
+
+[node name="smallCircle" type="Sprite2D" parent="beltTable4" unique_id=1213879468]
+position = Vector2(754.41144, 197.13672)
+scale = Vector2(0.6275352, 1.2998881)
+texture = ExtResource("22_3nnkv")
+
+[node name="conveyorBelt" type="AnimatedSprite2D" parent="beltTable4" unique_id=350092686]
+z_index = 20
+position = Vector2(59.973267, 202.78577)
+scale = Vector2(1.0000001, 1)
+sprite_frames = SubResource("SpriteFrames_7vxlm")
 
 [connection signal="pressed" from="upgradesPizzaStore" to="." method="onUpgradesStorePressed"]
 [connection signal="pressed" from="SushiUI/upgrade1" to="." method="onUpgrade1Pressed"]

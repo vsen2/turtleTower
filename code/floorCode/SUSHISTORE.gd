@@ -28,25 +28,26 @@ var upgrade5Cost = 100
 
 @export var upgrade1Multiplier: float = 1.0 # faster chopping speed for the knife and belt
 @export var upgrade2Multiplier: float = 1.0 # bigger fish - better suppling fishing boats 
-@export var upgrade3Multiplier: float = 1.0 # chance for a golden fish 
-@export var upgrade4Multiplier: int = 10    # better quality ingredients
+@export var upgrade3Multiplier: int = 0     # chance for a golden fish 
+@export var upgrade4Multiplier: float = 1.0 # better quality ingredients
 @export var upgrade5Multiplier: int = 1     # more sushi per fish
 
-# need to draw: i?"
-
-
-@onready var conveyorBelts: Array[Sprite2D] = [$beltTable/conveyorBelt]
+@onready var conveyorBelts: Array[AnimatedSprite2D] = [$beltTable1/conveyorBelt]
 
 func _ready() -> void:
 	super()
 	floorType = "workFloor"
 	turtleType = "sea"
 	updateLabels()
+	conveyorBelts[0].play("default")
 
 func _process(delta: float) -> void:
 	pass
-	#for table in conveyorBelts:
-	#	table.play("default")
+	# checks if sushiTable 1 or 2 and so on is on to turn on the conveyor belts needs 4x
+	if $sushiTable.hasWorker or $sushiTable2.hasWorker:
+		conveyorBelts[0].play("default")
+	else:
+		conveyorBelts[0].stop()
 	
 func updateLabels() -> void:
 	# sets all the different costs and multipliers, called after 
@@ -57,8 +58,8 @@ func updateLabels() -> void:
 	upgrade5CostLabel.text = "Cost: $%s" % GameManager.coinCount(scaledCost(upgrade5Cost))
 	upgrade1ValueLabel.text = "current speed: %.2fx" % upgrade1Multiplier
 	upgrade2ValueLabel.text = "current size: %.2fx" % upgrade2Multiplier
-	upgrade3ValueLabel.text = "current chance: %.2fx" % upgrade3Multiplier
-	upgrade4ValueLabel.text = "current multiplier: %d%%" % upgrade4Multiplier
+	upgrade3ValueLabel.text = "current chance: %d%%" % upgrade3Multiplier
+	upgrade4ValueLabel.text = "current multiplier: %.2fx" % upgrade4Multiplier
 	upgrade5ValueLabel.text = "current amount: %dx" % upgrade5Multiplier 
 
 func onUpgradesStorePressed() -> void:
@@ -74,21 +75,21 @@ func onUpgrade1Pressed() -> void:
 func onUpgrade2Pressed() -> void:
 	if GameManager.spendCoins(scaledCost(upgrade2Cost)):
 		upgrade2Cost = upgrade2Cost * 2
-		upgrade2Multiplier += 0.25
+		upgrade2Multiplier += 0.05
 		updateLabels()
 		requestSave()
 
 func onUpgrade3Pressed() -> void:
 	if GameManager.spendCoins(scaledCost(upgrade3Cost)):
 		upgrade3Cost = upgrade3Cost * 2
-		upgrade3Multiplier += 0.25
+		upgrade3Multiplier += 1
 		updateLabels()
 		requestSave()
 
 func onUpgrade4Pressed() -> void:
 	if GameManager.spendCoins(scaledCost(upgrade4Cost)):
 		upgrade4Cost = upgrade4Cost * 2
-		upgrade4Multiplier += 7
+		upgrade4Multiplier += 0.25
 		updateLabels()
 		requestSave()
 
