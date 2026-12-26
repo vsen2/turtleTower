@@ -136,15 +136,14 @@ func updateTurtleUiPages() -> void:
 	var file2OnTop: bool = turtleFile2.z_index == 50
 	$TurtleUI/File2/TextHats.visible = file2OnTop
 	$TurtleUI/File2/hatContainer.visible = file2OnTop
-
-
-
+	
 func _onPressedMenu() -> void:
 	menu.visible = not menu.visible
 	if menu.visible:
 		_updateGlobalMultiLabel()
 
 ## Fills the "All available hats" GridContainer in the exact order of GameManager.hatsCentered.
+# for showing all available hats in the menu
 func populateAllHatsGrid() -> void:
 	if allHatsGrid == null or allHatsScroll == null:
 		return
@@ -158,11 +157,13 @@ func populateAllHatsGrid() -> void:
 	for child in allHatsGrid.get_children():
 		allHatsGrid.remove_child(child)
 		child.queue_free()
-
+	
+	# variables for the hat grid lik seperation distance
 	var sep: int = allHatsGrid.get_theme_constant("h_separation")
 	var available: float = allHatsScroll.size.x - 60.0
 	var cell_w: float = floor((available - sep * (allHatsGrid.columns - 1)) / allHatsGrid.columns)
 
+# for each hat in the game manager make a new box fo rit 
 	for hat_id in GameManager.hatsCentered.size():
 		var item_container: VBoxContainer = VBoxContainer.new()
 		item_container.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -174,7 +175,8 @@ func populateAllHatsGrid() -> void:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.custom_minimum_size = Vector2(cell_w * 0.85, cell_w * 0.85)
 		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-
+		
+		# setting up the label text saying what each hat is under the hat in the show all hats menu
 		var name_label: Label = Label.new()
 		if hat_id < GameManager.hatNames.size():
 			name_label.text = GameManager.hatNames[hat_id]

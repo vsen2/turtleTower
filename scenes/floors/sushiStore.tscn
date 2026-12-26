@@ -476,8 +476,8 @@ scale = Vector2(0.3147351, 0.20925276)
 texture = ExtResource("17_caag1")
 
 [node name="Bamboo15" type="Sprite2D" parent="variousDecor" unique_id=679301392]
-position = Vector2(381.4717, 1042)
-scale = Vector2(0.3147351, 0.20925276)
+position = Vector2(381.4717, 1070.3438)
+scale = Vector2(0.3147351, 0.2661108)
 texture = ExtResource("17_caag1")
 
 [node name="Bamboo16" type="Sprite2D" parent="variousDecor" unique_id=1152368136]

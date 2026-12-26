@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://qe43wwf08o8u"]
 
+[ext_resource type="Texture2D" uid="uid://b621s2s8fkinn" path="res://assets/pizzaStore/wallArt1.png" id="2_taujc"]
+[ext_resource type="Texture2D" uid="uid://dstge1rfufvpx" path="res://assets/pizzaStore/wallArt2.png" id="3_1wskc"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
 [ext_resource type="Texture2D" uid="uid://batiudp76y4om" path="res://assets/pizzaStore/button-beltSpeed.png" id="17_0k1ct"]
 [ext_resource type="Texture2D" uid="uid://c5fv1skv1idlj" path="res://assets/pizzaStore/button-beltSpeedHover.png" id="18_x3rt8"]
@@ -89,6 +91,61 @@ scale = Vector2(1, 1.1336719)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 60
 text = "PIZZA STORE"
+
+[node name="backgroundStuff" type="Control" parent="." unique_id=1956424554]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WallArt1" type="Sprite2D" parent="backgroundStuff" unique_id=669574452]
+position = Vector2(79.097824, 471)
+scale = Vector2(0.21230859, 0.20721924)
+texture = ExtResource("2_taujc")
+
+[node name="WallArt7" type="Sprite2D" parent="backgroundStuff" unique_id=40278228]
+position = Vector2(221.27364, 729)
+scale = Vector2(0.21230859, 0.20721924)
+texture = ExtResource("2_taujc")
+
+[node name="WallArt8" type="Sprite2D" parent="backgroundStuff" unique_id=1166980457]
+position = Vector2(512.6339, 1036)
+scale = Vector2(0.21230859, 0.20721924)
+texture = ExtResource("2_taujc")
+
+[node name="WallArt3" type="Sprite2D" parent="backgroundStuff" unique_id=1456679536]
+position = Vector2(457.5658, 205)
+scale = Vector2(0.21230859, 0.20721924)
+texture = ExtResource("2_taujc")
+
+[node name="WallArt2" type="Sprite2D" parent="backgroundStuff" unique_id=1076429124]
+position = Vector2(495.61285, 475.0001)
+scale = Vector2(0.16563816, 0.15880218)
+texture = ExtResource("3_1wskc")
+
+[node name="WallArt6" type="Sprite2D" parent="backgroundStuff" unique_id=1766648937]
+position = Vector2(444.54974, 732)
+scale = Vector2(0.16563816, 0.15880218)
+texture = ExtResource("3_1wskc")
+
+[node name="WallArt9" type="Sprite2D" parent="backgroundStuff" unique_id=1341132044]
+position = Vector2(225.27861, 989)
+scale = Vector2(0.16563816, 0.15880218)
+texture = ExtResource("3_1wskc")
+
+[node name="WallArt10" type="Sprite2D" parent="backgroundStuff" unique_id=1885057439]
+position = Vector2(88.10895, 1012.00006)
+scale = Vector2(0.16563816, 0.15880218)
+texture = ExtResource("3_1wskc")
+
+[node name="WallArt4" type="Sprite2D" parent="backgroundStuff" unique_id=1166473382]
+position = Vector2(83.10275, 217.00006)
+scale = Vector2(0.16563816, 0.15880218)
+texture = ExtResource("3_1wskc")
+
+[node name="WallArt5" type="Sprite2D" parent="backgroundStuff" unique_id=926950841]
+position = Vector2(178.22037, 203.00002)
+scale = Vector2(0.16563816, 0.15880218)
+texture = ExtResource("3_1wskc")
 
 [node name="pizzaStation" type="Sprite2D" parent="." unique_id=191279708]
 position = Vector2(283.49994, 301.12488)

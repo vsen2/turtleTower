@@ -6,10 +6,16 @@ extends "res://code/workstationCode/workstation.gd"
 var pizza_timer: Timer
 var timer_label: Label
 var is_spawning: bool = false
+var hasSmoke: bool = false
 
 @onready var belt: AnimatedSprite2D = $conveyorBelt
 @onready var chute: AnimatedSprite2D = $chute
 @export var smokeTexture: Texture2D = preload("res://assets/powerPlant/powerPlant-furnaceClouds.png") 
+
+# pizza kitchen
+# makes pizzas based off the timer
+# here doesnt actually effect the pizzas 
+# pizzas move from their own code and slowly add toppings from their own code and self delete once they get too far
 
 func _ready() -> void:
 	super()
@@ -39,12 +45,15 @@ func _ready() -> void:
 	
 
 func _process(_delta: float) -> void:
+	# chekcs if its unlocked and has a worker if not then turns off the timer to spawn in pizzas
 	if not (unlocked and hasWorker):
 		if not pizza_timer.is_stopped():
 			pizza_timer.stop()
 		pizza_timer.wait_time = timerLength
 		timer_label.visible = false
 		return
+		
+	# makes sure not to keep turning the belt animation on
 	if not belt.is_playing():
 		belt.play("default")
 	var target_wait: float = maxf(0.5, timerLength / maxf(get_parent().upgrade1Multiplier, 0.1))
@@ -59,19 +68,28 @@ func _process(_delta: float) -> void:
 		timer_label.text = "%.1fs" % pizza_timer.time_left
 		timer_label.global_position = global_position + Vector2(200, -140)
 		
+	if not hasSmoke:
+		spawnSmoke(_delta)
+		hasSmoke = true
+	
+		
 func spawnSmoke(delta: float) -> void:
+	await get_tree().create_timer(randi_range(0,2)).timeout
 	var smoke: Sprite2D = Sprite2D.new()
 	smoke.texture = smokeTexture
 	smoke.top_level = true
 	smoke.z_index = 30
 	add_child(smoke)
-	smoke.global_position = global_position + Vector2(90,40)
+	smoke.global_position = global_position + Vector2(-150,-100)
+	print(smoke.global_position)
 	smoke.scale = Vector2(0.05, 0.05)
 	
 	var tween: Tween = smoke.create_tween().set_parallel(true)
 	tween.tween_property(smoke, "global_position:y", smoke.global_position.y - 50, 2)
 	tween.tween_property(smoke, "modulate:a", 0.0, 2)
+	hasSmoke = false
 	tween.chain().tween_callback(smoke.queue_free)
+	
 	### 
 
 func getDropperBottomY() -> float:

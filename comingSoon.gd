@@ -7,73 +7,12 @@ const LEVEL_HEIGHT: float = 1280.0
 
 const PLANNING_TEXT: String = """
 COMING SOON
------------------------------------------------------
-normal turtle floor - ARCADE - COMPLETED
-turtles play arcade games to win money
- 
-upgrades
-1. more turtle skill - higher chance of getting a high score for bonus money
-2. turbo buttons - for faster gaming 1.25x multipleir and maybe speed
-3. high streak score - 1.25x multipleir numebr multiplier like a game one that gets larger and larger 
-4. energy drinks to make the turtles not need to sleep and work harder
-5. newer games - more money LevelxMultiplier per (make a list of names for the games and each upgrade levels it up and changes the name)
-
-hats: VR headset, pixel hat, arcade joystick hat
-
-need to draw: main text, energy drink, arcade machine,
------------------------------------------------------
-normal turtle floor - GREENHOUSE - COMPLETED
-
-turtles plant flowers and pot them to sell for money
-plants will sell for a lot and grow slowly but have a chance to be a magic flower 
-
-upgrades
-1. fertilizer - faster growing 1.1x money multiplier 
-2. rare seeds - more money
-3. sun lamp and upgrades 1.25x money affter first purchases helps grow speed
-4. fancier pots - maybe add a design on them? 1.25x money multipler per level
-5. extra plants for potting - levelMultiplier   
-
-hats: flower pot hat (has magic version), bee hat, leaf hat 
-
-need to draw: main text, hats, plants (different stages of growth), flower pots, sun lamp, upgrade buttons, 
-----------------------------------------------------
-normal turtle  floor - ice cream store - COMPLETED
-turtles customers come and then get ice cream and walk away and make money
-
-ice cream needs 2 layers base white then black outline
-white base layer tint will change to make it different flavors
-ice cream will stack to make tall ice cream cones maybe it will get too tall though
-
-upgrades: 
-1. faster scooping speed
-2. faster customer walking speed
-3. move flavors 
-4. topping / cone upgrade 
-5. more ice cream scoops - levelMultiplier
-
-hats: ice cream hat, cherry hat, waffle cone with sprinkles hat
-
-need to drwa: ice cream cones, ice cream, ice cream booth, hats, 
-----------------------------------------------------
-sea turtle floor - sushi bar - IN PROGRESS
-sea turtles make sushi that goes on the conveyor belt to make money
-sea turtles will continuously chop and it will turn into sushi then go on the belt
-
-upgrades: 
-1. sharper knives
-2. rare fish
-3. faster conveyor belt
-4. wasabi upgrade
-5. more sushi at once makes a 2*3 rectangle of sushi eventually starts with one roll levelMultiplioer
-
-hats: sushi hat (salmon type), chef hat, chopstick hat, and secret oni mask
------------------------------------------------------
-sea turtle floor - boat unloading dock
+------------------------------------------------------
+sea turtle floor - boat unloading dock - IN PROGRESS 
 big cargo ships come up to the harbour and the turtle supervises as it unloads and then maeks moeny for each package as a delivery fee
 
-1. conveyorbelt speed faster
-2. bigger packages
+1. conveyorbelt speed faster - make the animation faster also need a new conveyor belt 
+2. bigger packages adjust size and y distance
 3. fancier ships - rush/fragile extra delivery fee chance
 4. gas for faster ships to leave and a new one comes
 5. more packages - level Multuiper

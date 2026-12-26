@@ -4,8 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://cjs8q137dnn3f" path="res://assets/turtlePen/turtlePen-border.png" id="3_mlv25"]
 [ext_resource type="Texture2D" uid="uid://ci4t6q8l0p7ej" path="res://assets/turtles/turtle-icon.png" id="4_155or"]
 [ext_resource type="Texture2D" uid="uid://dgj38phedpnuv" path="res://assets/UI/mediumButtonLongNohover.png" id="5_fshrt"]
+[ext_resource type="Texture2D" uid="uid://dsntc11l6rani" path="res://assets/turtlePen/grass2.png" id="5_mjbe3"]
 [ext_resource type="PackedScene" uid="uid://dcb22h11blrgx" path="res://scenes/turtle.tscn" id="5_vtx2l"]
 [ext_resource type="Texture2D" uid="uid://bq8bvvuvk2mqh" path="res://assets/UI/mediumButtonLong.png" id="6_je5bk"]
+[ext_resource type="Texture2D" uid="uid://dx1sr848s5ywc" path="res://assets/turtlePen/grass.png" id="8_soc64"]
+[ext_resource type="Texture2D" uid="uid://cu1i5gskujdpf" path="res://assets/turtlePen/grass3.png" id="9_soc64"]
 
 [node name="TURTLE PEN" type="Control" unique_id=1170629106]
 layout_mode = 3
@@ -21,6 +24,53 @@ penID = 2
 position = Vector2(364.00003, 718)
 scale = Vector2(0.84944916, 0.85900265)
 texture = ExtResource("3_mlv25")
+
+[node name="backgroundStuff" type="Control" parent="." unique_id=1046124789]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Grass2" type="Sprite2D" parent="." unique_id=154203325]
+position = Vector2(273.65952, 1007.82324)
+scale = Vector2(0.22326003, 0.22250451)
+texture = ExtResource("5_mjbe3")
+flip_h = true
+
+[node name="Grass14" type="Sprite2D" parent="." unique_id=444950018]
+position = Vector2(125.16488, 881)
+scale = Vector2(0.1711996, 0.17336418)
+texture = ExtResource("5_mjbe3")
+
+[node name="Grass9" type="Sprite2D" parent="." unique_id=1043183312]
+position = Vector2(368.17023, 565.4116)
+scale = Vector2(0.1636663, 0.1392026)
+texture = ExtResource("5_mjbe3")
+
+[node name="Grass18" type="Sprite2D" parent="." unique_id=1747743270]
+position = Vector2(295.99997, 673)
+scale = Vector2(0.1636663, 0.1392026)
+texture = ExtResource("5_mjbe3")
+
+[node name="Grass12" type="Sprite2D" parent="." unique_id=2056037109]
+position = Vector2(607.58514, 329.7942)
+scale = Vector2(0.1383942, 0.11307963)
+texture = ExtResource("5_mjbe3")
+
+[node name="Grass13" type="Sprite2D" parent="." unique_id=1219616041]
+position = Vector2(428.20746, 406.1029)
+scale = Vector2(0.2072062, 0.1869746)
+texture = ExtResource("5_mjbe3")
+flip_h = true
+
+[node name="Grass10" type="Sprite2D" parent="." unique_id=1164038718]
+position = Vector2(99.82976, 341.5884)
+scale = Vector2(0.16819115, 0.14541362)
+texture = ExtResource("5_mjbe3")
+
+[node name="Grass8" type="Sprite2D" parent="." unique_id=1736142718]
+position = Vector2(575, 1103)
+scale = Vector2(0.20063567, 0.17902632)
+texture = ExtResource("5_mjbe3")
 
 [node name="addTurtle" type="TextureButton" parent="." unique_id=1403598825]
 layout_mode = 0
@@ -96,3 +146,55 @@ offset_bottom = 1276.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "XX/XX"
+
+[node name="Grass" type="Sprite2D" parent="." unique_id=595021322]
+position = Vector2(487.74997, 985)
+scale = Vector2(0.1488439, 0.14473668)
+texture = ExtResource("8_soc64")
+
+[node name="Grass3" type="Sprite2D" parent="." unique_id=1275403651]
+position = Vector2(134.75002, 727.5)
+scale = Vector2(0.15173401, 0.14144734)
+texture = ExtResource("8_soc64")
+
+[node name="Grass4" type="Sprite2D" parent="." unique_id=1384027747]
+position = Vector2(611.25, 540.5)
+scale = Vector2(0.16329473, 0.15460539)
+texture = ExtResource("8_soc64")
+flip_h = true
+
+[node name="Grass5" type="Sprite2D" parent="." unique_id=970836754]
+position = Vector2(257.75, 402)
+scale = Vector2(0.18641615, 0.19078934)
+texture = ExtResource("8_soc64")
+
+[node name="Grass6" type="Sprite2D" parent="." unique_id=1233028812]
+position = Vector2(528.25, 725.5)
+scale = Vector2(0.20086704, 0.24013133)
+texture = ExtResource("8_soc64")
+
+[node name="Grass17" type="Sprite2D" parent="." unique_id=1051159244]
+position = Vector2(412, 792)
+scale = Vector2(0.094653346, 0.11019705)
+texture = ExtResource("8_soc64")
+
+[node name="Grass7" type="Sprite2D" parent="." unique_id=1705401565]
+position = Vector2(121.250046, 1099)
+scale = Vector2(0.19508642, 0.2105262)
+texture = ExtResource("8_soc64")
+
+[node name="Grass11" type="Sprite2D" parent="." unique_id=1868100993]
+position = Vector2(272, 843)
+scale = Vector2(0.13222528, 0.13815781)
+texture = ExtResource("8_soc64")
+flip_h = true
+
+[node name="Grass15" type="Sprite2D" parent="." unique_id=19528603]
+position = Vector2(120.25, 518.25)
+scale = Vector2(0.14452054, 0.12073868)
+texture = ExtResource("9_soc64")
+
+[node name="Grass16" type="Sprite2D" parent="." unique_id=106752254]
+position = Vector2(578, 909)
+scale = Vector2(0.18321921, 0.1512784)
+texture = ExtResource("9_soc64")

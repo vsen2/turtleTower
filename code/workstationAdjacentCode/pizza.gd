@@ -31,6 +31,7 @@ var madeMoney: bool = false
 var toppingsShown: bool = false
 var baking: bool = false
 
+
 func _ready() -> void:
 	amountEarned = dollars*ingredientQuality*(1 + toppingsAmount/4.0)
 	toppings.shuffle()
@@ -68,7 +69,7 @@ func _process(delta: float) -> void:
 			if tips > 0:
 				var tip_earned: float = earned * (tips / 100.0)
 				GameManager.addCoins(tip_earned)
-				GameManager.spawnFloatingLabel(self, "+$%s tips" % GameManager.coinCount(tip_earned), get_parent().global_position + Vector2(-100,-50), Color.LIGHT_GREEN, 25)
+				GameManager.spawnFloatingLabel(self, "+$%s tips" % GameManager.coinCount(tip_earned), get_parent().global_position + Vector2(-100,-50), Color.GREEN, 25)
 			madeMoney = true
 		elif global_position.x < 180:
 			if not baking:
@@ -82,11 +83,6 @@ func _process(delta: float) -> void:
 			cheese.visible = true # this makes sauce visibile 
 		elif global_position.x < 450:
 			sauce.visible = true # this makes the sauce visible
-		
-		
-		
-		
-		
 		global_position.x -= speed 
 		
 

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bwnufatallnuk"]
 
+[ext_resource type="Texture2D" uid="uid://dww7jyvlnlmuh" path="res://assets/mine/rockBackgroundWhite.png" id="3_f71i8"]
+[ext_resource type="Texture2D" uid="uid://d0imlsswmvtba" path="res://assets/mine/lamp.png" id="3_wd06f"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="8_xljpf"]
 [ext_resource type="Script" uid="uid://c7dfifirs85k7" path="res://code/floorCode/MINE.gd" id="19_y57op"]
 [ext_resource type="Texture2D" uid="uid://vyqe1wm4urll" path="res://assets/mine/mine-trainTracks.png" id="22_bfu41"]
@@ -10,8 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://bd4bkjlglpm3r" path="res://assets/mine/mine-rock3.png" id="27_4ue30"]
 [ext_resource type="Texture2D" uid="uid://cfluikwes0fpe" path="res://assets/mine/mine-pickaxe1.png" id="28_k42av"]
 [ext_resource type="Texture2D" uid="uid://dop4uaie1qgbp" path="res://assets/mine/mine-pickaxe2.png" id="29_gr8w0"]
+[ext_resource type="Texture2D" uid="uid://dwymdbsj2lcir" path="res://assets/mine/rockBackgroundColor.png" id="29_xlxtw"]
 [ext_resource type="Texture2D" uid="uid://dq742xpeqyiwr" path="res://assets/mine/mine-pickaxe3.png" id="30_673bd"]
 [ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="31_akjxb"]
+[ext_resource type="Texture2D" uid="uid://ih617532st68" path="res://assets/mine/lampCeiling.png" id="31_f71i8"]
 [ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="32_vrx01"]
 [ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="34_tc087"]
 [ext_resource type="Texture2D" uid="uid://d4a07son86dqf" path="res://assets/store/store-speedyTurtle.png" id="35_73205"]
@@ -28,8 +32,6 @@
 [ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="62_683hg"]
 [ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="63_ow8of"]
 [ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="71_m4o51"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gm02q"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6snss"]
 animations = [{
@@ -87,7 +89,7 @@ anchors_preset = 0
 offset_right = 720.0
 offset_bottom = 1280.0
 script = ExtResource("19_y57op")
-worker_offset = Vector2(-135, -45)
+worker_offset = Vector2(-135, -20)
 worker_flip = true
 floorSpecialHats = Array[int]([39, 40, 41])
 buttonOffset = Vector2(-250, -99)
@@ -102,57 +104,122 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 75
 text = "THE MINE"
 
-[node name="Rocks" type="Sprite2D" parent="." unique_id=42756874]
-visible = false
-position = Vector2(354.125, 2986.3127)
-scale = Vector2(0.37261903, 0.15412623)
-texture = SubResource("CompressedTexture2D_gm02q")
+[node name="backgroundStuff" type="Control" parent="." unique_id=1096188092]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Rocks3" type="Sprite2D" parent="." unique_id=1812265107]
-visible = false
-position = Vector2(354.125, 3476.3127)
-scale = Vector2(0.37261903, 0.15412623)
-texture = SubResource("CompressedTexture2D_gm02q")
+[node name="rockBackground" type="Sprite2D" parent="backgroundStuff" unique_id=1553454103]
+position = Vector2(381.875, 228.00002)
+scale = Vector2(0.49712124, 0.3443709)
+texture = ExtResource("29_xlxtw")
 
-[node name="Rocks2" type="Sprite2D" parent="." unique_id=327818512]
-visible = false
-position = Vector2(353.12497, 3705.3127)
-scale = Vector2(0.37261903, 0.15412623)
-texture = SubResource("CompressedTexture2D_gm02q")
+[node name="rockBackground2" type="Sprite2D" parent="backgroundStuff" unique_id=761961992]
+position = Vector2(372, 481.00003)
+scale = Vector2(0.50007576, 0.37582782)
+texture = ExtResource("29_xlxtw")
+flip_v = true
 
-[node name="Rocks4" type="Sprite2D" parent="." unique_id=580728311]
-visible = false
-position = Vector2(352.125, 3229.3125)
-scale = Vector2(0.37261903, 0.15412623)
-texture = SubResource("CompressedTexture2D_gm02q")
+[node name="rockBackground3" type="Sprite2D" parent="backgroundStuff" unique_id=1254233450]
+position = Vector2(377, 762)
+scale = Vector2(0.50397724, 0.40480128)
+texture = ExtResource("29_xlxtw")
+flip_h = true
 
-[node name="Rocks5" type="Sprite2D" parent="." unique_id=1475961898]
-visible = false
-position = Vector2(355.12497, 2745.3125)
-scale = Vector2(0.37261903, 0.15412623)
-texture = SubResource("CompressedTexture2D_gm02q")
+[node name="rockBackground4" type="Sprite2D" parent="backgroundStuff" unique_id=2066895819]
+position = Vector2(335, 1056)
+scale = Vector2(0.50397724, 0.40480128)
+texture = ExtResource("29_xlxtw")
+flip_h = true
+flip_v = true
 
-[node name="LineNoBg" type="Sprite2D" parent="." unique_id=966892866]
+[node name="RockBackgroundWhite" type="Sprite2D" parent="backgroundStuff" unique_id=317843966]
+visible = false
+position = Vector2(386.00003, 757)
+scale = Vector2(0.51450825, 0.39601767)
+texture = ExtResource("3_f71i8")
+
+[node name="mineLantern" type="Sprite2D" parent="backgroundStuff" unique_id=1182388988]
+position = Vector2(586.00006, 711)
+scale = Vector2(0.1800948, 0.15110247)
+texture = ExtResource("31_f71i8")
+
+[node name="mineLantern2" type="Sprite2D" parent="backgroundStuff" unique_id=1429080211]
+position = Vector2(166.99998, 442.99997)
+scale = Vector2(0.1800948, 0.15110247)
+texture = ExtResource("31_f71i8")
+
+[node name="mineLantern4" type="Sprite2D" parent="backgroundStuff" unique_id=1392094766]
+position = Vector2(516, 435.99997)
+scale = Vector2(0.1800948, 0.15110247)
+texture = ExtResource("31_f71i8")
+
+[node name="mineLantern5" type="Sprite2D" parent="backgroundStuff" unique_id=1696670761]
+position = Vector2(487, 181.99994)
+scale = Vector2(0.1800948, 0.15110247)
+texture = ExtResource("31_f71i8")
+
+[node name="mineLantern6" type="Sprite2D" parent="backgroundStuff" unique_id=13778064]
+position = Vector2(692, 181.00002)
+scale = Vector2(0.1800948, 0.15110247)
+texture = ExtResource("31_f71i8")
+
+[node name="mineLantern7" type="Sprite2D" parent="backgroundStuff" unique_id=1932147060]
+position = Vector2(85.99994, 186)
+scale = Vector2(0.1800948, 0.15110247)
+texture = ExtResource("31_f71i8")
+
+[node name="mineLantern8" type="Sprite2D" parent="backgroundStuff" unique_id=419514234]
+position = Vector2(194.00002, 998.0001)
+scale = Vector2(0.1800948, 0.15110247)
+texture = ExtResource("31_f71i8")
+
+[node name="mineLantern3" type="Sprite2D" parent="backgroundStuff" unique_id=821713507]
+position = Vector2(102.000046, 840)
+scale = Vector2(0.16241685, 0.14510487)
+texture = ExtResource("3_wd06f")
+
+[node name="mineLantern9" type="Sprite2D" parent="backgroundStuff" unique_id=1944650465]
+position = Vector2(678, 543.0001)
+scale = Vector2(0.16241685, 0.14510487)
+texture = ExtResource("3_wd06f")
+
+[node name="mineLantern10" type="Sprite2D" parent="backgroundStuff" unique_id=383544518]
+position = Vector2(220, 281.0001)
+scale = Vector2(0.16241685, 0.14510487)
+texture = ExtResource("3_wd06f")
+
+[node name="mineLantern11" type="Sprite2D" parent="backgroundStuff" unique_id=281013104]
+position = Vector2(662, 1133)
+scale = Vector2(0.16241685, 0.14510487)
+texture = ExtResource("3_wd06f")
+
+[node name="mineLantern12" type="Sprite2D" parent="backgroundStuff" unique_id=599344502]
+position = Vector2(63, 1130.0001)
+scale = Vector2(0.16241685, 0.14510487)
+texture = ExtResource("3_wd06f")
+
+[node name="LineNoBg" type="Sprite2D" parent="backgroundStuff" unique_id=966892866]
 position = Vector2(362.84503, 387.10107)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
-[node name="LineNoBg5" type="Sprite2D" parent="." unique_id=1174345645]
+[node name="LineNoBg5" type="Sprite2D" parent="backgroundStuff" unique_id=1174345645]
 position = Vector2(368, 134)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
-[node name="LineNoBg2" type="Sprite2D" parent="." unique_id=1960956491]
+[node name="LineNoBg2" type="Sprite2D" parent="backgroundStuff" unique_id=1960956491]
 position = Vector2(364.84503, 654.1011)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
-[node name="LineNoBg3" type="Sprite2D" parent="." unique_id=620346352]
+[node name="LineNoBg3" type="Sprite2D" parent="backgroundStuff" unique_id=620346352]
 position = Vector2(362.84503, 952.1009)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
 
-[node name="LineNoBg4" type="Sprite2D" parent="." unique_id=924993338]
+[node name="LineNoBg4" type="Sprite2D" parent="backgroundStuff" unique_id=924993338]
 position = Vector2(365.84503, 1233.4545)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("8_xljpf")
