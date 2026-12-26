@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wfae40nve73u"
-path="res://.godot/imported/2026_12_26_0fl_Kleki.png-d49a071cdaf75f577aa1c57a2a2f0bc1.ctex"
+uid="uid://ccm6o7lc5s0g2"
+path="res://.godot/imported/hat-MagicChristmasOld.png-25013528a1b2726e05b9b7291545cbc4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/floors/2026_12_26_0fl_Kleki.png"
-dest_files=["res://.godot/imported/2026_12_26_0fl_Kleki.png-d49a071cdaf75f577aa1c57a2a2f0bc1.ctex"]
+source_file="res://assets/hats/hat-MagicChristmasOld.png"
+dest_files=["res://.godot/imported/hat-MagicChristmasOld.png-25013528a1b2726e05b9b7291545cbc4.ctex"]
 
 [params]
 

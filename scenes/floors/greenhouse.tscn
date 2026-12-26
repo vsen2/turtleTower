@@ -5968,17 +5968,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Caffeine Level: XXX"
 
-[node name="upgrade4Value2" type="Label" parent="GreenhouseUI" unique_id=1483677126]
-z_index = 22
-layout_mode = 0
-offset_left = 202.0
-offset_top = 724.0
-offset_right = 554.0
-offset_bottom = 763.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 12
-text = "Earnings + (CaffeineMultiplier/200)%"
-
 [node name="upgrade5Cost" type="Label" parent="GreenhouseUI" unique_id=687797663]
 z_index = 22
 layout_mode = 0

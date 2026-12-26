@@ -16,7 +16,10 @@ extends Area2D
 @export var gems: Array[Sprite2D] = []
 
 var target_x: float = 0.0
+var trainOffset: float = 0.0
+var isLeadCart: bool = true
 var earned_money: bool = false
+var leaving: bool = false
 var baseSpeed: float = 200.0
 var fallingOreSpeed: float = 0
 var jackpotMulti = 1
@@ -27,10 +30,10 @@ var jackpot = false
 func _ready() -> void:
 	speed = baseSpeed * speedMultiplier
 	sprite.play("empty")
-	target_x = get_viewport_rect().size.x * 0.5
+	target_x = get_viewport_rect().size.x * 0.5 + trainOffset
 	
 	parent = get_parent()
-	parent.hasCart = true
+	parent.activeCarts += 1
 	
 func _physics_process(delta: float) -> void:
 	# Walk left toward the first quarter of the screen.
@@ -41,9 +44,11 @@ func _physics_process(delta: float) -> void:
 		global_position.x = target_x
 		onTargetReached()
 
-	if global_position.x < -200:
+	if global_position.x < -200 and not leaving:
+		leaving = true
 		await get_tree().create_timer(1.0).timeout
-		parent.hasCart = false
+		if is_instance_valid(parent):
+			parent.activeCarts = maxi(0, parent.activeCarts - 1)
 		queue_free()
 
 func onTargetReached() -> void:
@@ -53,13 +58,14 @@ func onTargetReached() -> void:
 		fallingOre.visible = false
 		sprite.play("full")
 		earned_money = true
-		var jackpotRandom = randi_range(1, 100)
-		if jackpotRandom <= jackpotMultiplier:
-			jackpotMulti = 100
-			jackpot = true
-		var floor_node = parent.get_parent() if parent else null
-		var floor_mult: float = floor_node.getEarningsMultiplier() if floor_node and floor_node.has_method("getEarningsMultiplier") else 1.0
-		spawnCoinLabel(coins_reward * gemMultiplier * cartMultiplier * jackpotMulti * floor_mult)
+		if isLeadCart:
+			var jackpotRandom = randi_range(1, 100)
+			if jackpotRandom <= jackpotMultiplier:
+				jackpotMulti = 100
+				jackpot = true
+			var floor_node = parent.get_parent() if parent else null
+			var floor_mult: float = floor_node.getEarningsMultiplier() if floor_node and floor_node.has_method("getEarningsMultiplier") else 1.0
+			spawnCoinLabel(coins_reward * gemMultiplier * cartMultiplier * jackpotMulti * floor_mult)
 		target_x = -1000
 
 func spawnCoinLabel(amount: float) -> void:
@@ -67,4 +73,4 @@ func spawnCoinLabel(amount: float) -> void:
 	var text: String = ("+%s JACKPOT" if jackpot else "+%s coins") % GameManager.coinCount(amount)
 	# Added to the parent so the label stays put when the cart moves away.
 	GameManager.spawnFloatingLabel(get_parent(), text, global_position + Vector2(40, -80),
-		Color.BLACK, 25, "", true, 25.0, 0.8, 0.8)
+		Color.WEB_GREEN, 25, "", true, 25.0, 0.8, 0.8)

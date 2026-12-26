@@ -136,7 +136,7 @@ func spawnCoinLabel(amount: float) -> void:
 	GameManager.addCoins(amount)
 	# Added to the parent so the label stays put when the turtle walks away. 
 	GameManager.spawnFloatingLabel(get_parent(), "+%s coins" % GameManager.coinCount(amount), global_position + Vector2(50, -75),
-		Color.BLACK, 25, "", true, 25.0, 0.8, 0.8)
+		Color.WEB_GREEN, 25, "", true, 25.0, 0.8, 0.8)
 					
 					
 					

@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://t8ujxuk1yjhe" path="res://code/floorCode/ARCADE.gd" id="1_sstj2"]
 [ext_resource type="Texture2D" uid="uid://bxi7bcb67hk0m" path="res://assets/arcade/floor.png" id="2_o81w1"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="3_r5q4g"]
+[ext_resource type="Texture2D" uid="uid://cw1gxpjccp2jh" path="res://assets/arcade/pizzaSign.png" id="4_mox2d"]
+[ext_resource type="Texture2D" uid="uid://c8n5yealns6vl" path="res://assets/arcade/poster1.png" id="5_57306"]
+[ext_resource type="Texture2D" uid="uid://b2lylv6g3d8xe" path="res://assets/arcade/poster3.png" id="6_4h4b5"]
+[ext_resource type="Texture2D" uid="uid://c66hiri8uxb1c" path="res://assets/arcade/poster4.png" id="7_47cf7"]
+[ext_resource type="Texture2D" uid="uid://mgvqlpmpqrbo" path="res://assets/arcade/poster2.png" id="8_kcm4r"]
 [ext_resource type="Texture2D" uid="uid://jukjwqvegq50" path="res://assets/arcade/turboButtons.png" id="16_g1rcq"]
 [ext_resource type="Texture2D" uid="uid://catjaql6y2ghy" path="res://assets/arcade/buttons.png" id="17_o81w1"]
 [ext_resource type="Texture2D" uid="uid://cmw4ewfachwvi" path="res://assets/arcade/gameStick.png" id="18_8wbeb"]
@@ -135,6 +140,100 @@ position = Vector2(366.87503, 147.37512)
 scale = Vector2(0.38928574, 0.26820475)
 texture = ExtResource("3_r5q4g")
 
+[node name="backgroundStuff" type="Control" parent="." unique_id=1753802700]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PizzaSign" type="Sprite2D" parent="backgroundStuff" unique_id=1688251397]
+position = Vector2(661, 462)
+scale = Vector2(0.12177123, 0.13021778)
+texture = ExtResource("4_mox2d")
+
+[node name="PizzaSign4" type="Sprite2D" parent="backgroundStuff" unique_id=1203936152]
+position = Vector2(57.99994, 198)
+scale = Vector2(0.12177123, 0.13021778)
+texture = ExtResource("4_mox2d")
+
+[node name="PizzaSign2" type="Sprite2D" parent="backgroundStuff" unique_id=42117320]
+position = Vector2(56.99994, 727)
+scale = Vector2(0.12177123, 0.13021778)
+texture = ExtResource("4_mox2d")
+
+[node name="PizzaSign3" type="Sprite2D" parent="backgroundStuff" unique_id=1826668974]
+position = Vector2(672.00006, 993)
+scale = Vector2(0.12177123, 0.13021778)
+texture = ExtResource("4_mox2d")
+
+[node name="Poster1" type="Sprite2D" parent="backgroundStuff" unique_id=1909361766]
+position = Vector2(245.99997, 475.00006)
+scale = Vector2(0.115279675, 0.12106538)
+skew = -0.04886922
+texture = ExtResource("5_57306")
+
+[node name="Poster9" type="Sprite2D" parent="backgroundStuff" unique_id=99619209]
+position = Vector2(160.00002, 741)
+scale = Vector2(0.115279675, 0.12106538)
+skew = -0.04886922
+texture = ExtResource("5_57306")
+
+[node name="Poster8" type="Sprite2D" parent="backgroundStuff" unique_id=505633110]
+position = Vector2(588, 1012)
+scale = Vector2(0.115279675, 0.12106538)
+skew = -0.04886922
+texture = ExtResource("5_57306")
+
+[node name="Poster11" type="Sprite2D" parent="backgroundStuff" unique_id=1289145550]
+position = Vector2(291.00003, 216.00003)
+scale = Vector2(0.115279675, 0.12106538)
+skew = -0.04886922
+texture = ExtResource("5_57306")
+
+[node name="Poster3" type="Sprite2D" parent="backgroundStuff" unique_id=1898708940]
+position = Vector2(639, 739.00006)
+scale = Vector2(0.10836632, 0.117577225)
+texture = ExtResource("6_4h4b5")
+
+[node name="Poster4" type="Sprite2D" parent="backgroundStuff" unique_id=440757807]
+position = Vector2(288.25, 1011.25)
+scale = Vector2(0.11808367, 0.12093863)
+texture = ExtResource("7_47cf7")
+
+[node name="Poster5" type="Sprite2D" parent="backgroundStuff" unique_id=533541385]
+position = Vector2(546, 736.00006)
+scale = Vector2(0.11808367, 0.12093863)
+texture = ExtResource("7_47cf7")
+
+[node name="Poster6" type="Sprite2D" parent="backgroundStuff" unique_id=2051965063]
+position = Vector2(335, 476)
+scale = Vector2(0.11808367, 0.12093863)
+texture = ExtResource("7_47cf7")
+
+[node name="Poster10" type="Sprite2D" parent="backgroundStuff" unique_id=1220316679]
+position = Vector2(381, 216)
+scale = Vector2(0.11808367, 0.12093863)
+texture = ExtResource("7_47cf7")
+
+[node name="Poster2" type="Sprite2D" parent="backgroundStuff" unique_id=462561947]
+position = Vector2(192.25, 1008.25)
+scale = Vector2(0.12450593, 0.11950059)
+texture = ExtResource("8_kcm4r")
+
+[node name="Poster7" type="Sprite2D" parent="backgroundStuff" unique_id=940768284]
+position = Vector2(253, 741)
+scale = Vector2(0.12450593, 0.11950059)
+texture = ExtResource("8_kcm4r")
+
+[node name="Poster13" type="Sprite2D" parent="backgroundStuff" unique_id=380391145]
+position = Vector2(581, 483)
+scale = Vector2(0.12450593, 0.11950059)
+texture = ExtResource("8_kcm4r")
+
+[node name="Poster12" type="Sprite2D" parent="backgroundStuff" unique_id=2009583096]
+position = Vector2(651, 216)
+scale = Vector2(0.12450593, 0.11950059)
+texture = ExtResource("8_kcm4r")
+
 [node name="upgradesArcade" type="TextureButton" parent="." unique_id=1534130102]
 layout_mode = 0
 offset_left = 342.0
@@ -158,7 +257,7 @@ text = "ARCADE"
 
 [node name="ArcadeMachine" type="Sprite2D" parent="." unique_id=24772928]
 z_index = 2
-position = Vector2(144, 280)
+position = Vector2(144, 280.00003)
 scale = Vector2(0.2631772, 0.25911164)
 texture = ExtResource("21_7m144")
 script = ExtResource("22_o5qsb")

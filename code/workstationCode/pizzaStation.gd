@@ -81,7 +81,7 @@ func spawnSmoke(delta: float) -> void:
 	smoke.z_index = 30
 	add_child(smoke)
 	smoke.global_position = global_position + Vector2(-150,-100)
-	print(smoke.global_position)
+	#print(smoke.global_position)
 	smoke.scale = Vector2(0.05, 0.05)
 	
 	var tween: Tween = smoke.create_tween().set_parallel(true)

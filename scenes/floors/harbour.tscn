@@ -1,0 +1,400 @@
+[gd_scene format=3 uid="uid://dc5iw6i2ctche"]
+
+[ext_resource type="Script" uid="uid://crbjxie7lwvgm" path="res://code/floorCode/SUSHISTORE.gd" id="1_qobt4"]
+[ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="2_5b78q"]
+[ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="3_v8bm8"]
+[ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="4_ks3mw"]
+[ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="5_fjmgr"]
+[ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="6_rlvfq"]
+[ext_resource type="Texture2D" uid="uid://ce38nsgvx71eh" path="res://assets/UI/upgradeButtonBaseNoHover.png" id="7_p23x7"]
+[ext_resource type="Texture2D" uid="uid://c8jg7wj0aays4" path="res://assets/UI/upgradeButtonBase.png" id="8_cjfsl"]
+[ext_resource type="Texture2D" uid="uid://ur6vpegsr3tx" path="res://assets/sushiStore/speedKnifeButtonIcon.png" id="9_yda4i"]
+[ext_resource type="Texture2D" uid="uid://byw76uvuav8vs" path="res://assets/sushiStore/largeFishButtonIcon.png" id="10_rkkq2"]
+[ext_resource type="Texture2D" uid="uid://dyj7d2plr4k4l" path="res://assets/sushiStore/goldenFishButtonIcon.png" id="11_c83uc"]
+[ext_resource type="Texture2D" uid="uid://q4q1g1l7ab5x" path="res://assets/sushiStore/qualityFishButtonIcon.png" id="12_1pcf2"]
+[ext_resource type="Texture2D" uid="uid://bbre17gnpjqp" path="res://assets/sushiStore/moreSushiButtonIcon.png" id="13_sjkxn"]
+[ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="14_v84dc"]
+[ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="15_7yskv"]
+[ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="16_htyg0"]
+[ext_resource type="Texture2D" uid="uid://betb4n5rb2klk" path="res://assets/harbour/dock.png" id="17_8y3q3"]
+[ext_resource type="Texture2D" uid="uid://bs7okjbbp5rjd" path="res://assets/harbour/booth.png" id="18_j67cs"]
+[ext_resource type="Texture2D" uid="uid://bcj8ob5gyq0xd" path="res://assets/harbour/theTipsyTurtle.png" id="19_qngsk"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
+
+[node name="HARBOUR" type="Control" unique_id=1272905067]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 720.0
+offset_bottom = 1280.0
+scale = Vector2(0.99876344, 1)
+script = ExtResource("1_qobt4")
+worker_offset = Vector2(70, -50)
+floorSpecialHats = Array[int]([53, 54, 55])
+buttonOffset = Vector2(-70, -100)
+
+[node name="name" type="Label" parent="." unique_id=1765488633]
+layout_mode = 0
+offset_left = 44.054474
+offset_top = 31.000002
+offset_right = 283.0545
+offset_bottom = 97.0
+scale = Vector2(1.116595, 1.3287073)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 65
+text = "HARBOUR"
+
+[node name="variousDecor" type="Control" parent="." unique_id=1616937153]
+anchors_preset = 0
+offset_right = 40.000004
+offset_bottom = 40.0
+
+[node name="variousLines" type="Control" parent="." unique_id=1233713521]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LineNoBg" type="Sprite2D" parent="variousLines" unique_id=44826936]
+position = Vector2(369.87503, 937.376)
+scale = Vector2(0.38928586, 0.26820475)
+texture = ExtResource("2_5b78q")
+
+[node name="LineNoBg3" type="Sprite2D" parent="variousLines" unique_id=1663107759]
+position = Vector2(373.87503, 672.375)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("2_5b78q")
+
+[node name="LineNoBg4" type="Sprite2D" parent="variousLines" unique_id=1066940645]
+position = Vector2(368.87503, 411.375)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("2_5b78q")
+
+[node name="LineNoBg5" type="Sprite2D" parent="variousLines" unique_id=1375499702]
+position = Vector2(373.87503, 148.375)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("2_5b78q")
+
+[node name="LineNoBg2" type="Sprite2D" parent="variousLines" unique_id=289249438]
+position = Vector2(374.87503, 1211.375)
+scale = Vector2(0.38928574, 0.26820475)
+texture = ExtResource("2_5b78q")
+
+[node name="upgradesPizzaStore" type="TextureButton" parent="." unique_id=992866552]
+layout_mode = 0
+offset_left = 347.0012
+offset_top = 41.000004
+offset_right = 1477.0012
+offset_bottom = 555.33105
+scale = Vector2(0.14273988, 0.16455439)
+texture_normal = ExtResource("3_v8bm8")
+texture_hover = ExtResource("4_ks3mw")
+
+[node name="HarbourUI" type="Control" parent="." unique_id=2031361458]
+visible = false
+z_index = 200
+anchors_preset = 0
+offset_left = 27.0
+offset_top = 197.0
+offset_right = 723.0
+offset_bottom = 1180.0
+
+[node name="UiUpgradesBg3" type="Sprite2D" parent="HarbourUI" unique_id=432537070]
+position = Vector2(337, 471)
+scale = Vector2(1.564655, 1.6847825)
+texture = ExtResource("5_fjmgr")
+
+[node name="BackImage" type="Sprite2D" parent="HarbourUI" unique_id=883577344]
+z_index = 20
+position = Vector2(339.69202, 490.59766)
+scale = Vector2(1.5503967, 1.6441398)
+texture = SubResource("CompressedTexture2D_roort")
+
+[node name="Upgrades" type="Sprite2D" parent="HarbourUI" unique_id=537187160]
+z_index = 21
+position = Vector2(181.94205, 94.72266)
+scale = Vector2(0.2630435, 0.28794006)
+texture = ExtResource("6_rlvfq")
+
+[node name="upgrade1" type="TextureButton" parent="HarbourUI" unique_id=1877600424]
+z_index = 21
+layout_mode = 0
+offset_left = 36.48004
+offset_top = 174.34644
+offset_right = 1342.48
+offset_bottom = 1343.3464
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("7_p23x7")
+texture_hover = ExtResource("8_cjfsl")
+
+[node name="SpeedKnifeButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade1" unique_id=785878508]
+position = Vector2(860.35614, 598.33636)
+scale = Vector2(1.0914103, 1.0917332)
+texture = ExtResource("9_yda4i")
+
+[node name="upgrade2" type="TextureButton" parent="HarbourUI" unique_id=1813302603]
+z_index = 21
+layout_mode = 0
+offset_left = 36.94203
+offset_top = 315.72266
+offset_right = 1342.942
+offset_bottom = 1484.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("7_p23x7")
+texture_hover = ExtResource("8_cjfsl")
+
+[node name="LargeFishButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade2" unique_id=1286905925]
+position = Vector2(929.006, 597.4668)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("10_rkkq2")
+
+[node name="upgrade3" type="TextureButton" parent="HarbourUI" unique_id=1409348260]
+z_index = 21
+layout_mode = 0
+offset_left = 37.94203
+offset_top = 462.72266
+offset_right = 1343.942
+offset_bottom = 1631.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("7_p23x7")
+texture_hover = ExtResource("8_cjfsl")
+
+[node name="GoldenFishButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade3" unique_id=1464269889]
+position = Vector2(841.2969, 570.5807)
+scale = Vector2(1.1818354, 1.0971162)
+texture = ExtResource("11_c83uc")
+
+[node name="upgrade4" type="TextureButton" parent="HarbourUI" unique_id=191596296]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 607.72266
+offset_right = 1344.942
+offset_bottom = 1776.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("7_p23x7")
+texture_hover = ExtResource("8_cjfsl")
+
+[node name="QualityFishButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade4" unique_id=1489896325]
+position = Vector2(958.3248, 515.09247)
+scale = Vector2(1.4425522, 1.3134078)
+texture = ExtResource("12_1pcf2")
+
+[node name="upgrade5" type="TextureButton" parent="HarbourUI" unique_id=1594813412]
+z_index = 21
+layout_mode = 0
+offset_left = 38.94203
+offset_top = 764.72266
+offset_right = 1344.942
+offset_bottom = 1933.7227
+scale = Vector2(0.10253414, 0.109256834)
+texture_normal = ExtResource("7_p23x7")
+texture_hover = ExtResource("8_cjfsl")
+
+[node name="MoreSushiButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade5" unique_id=24112475]
+position = Vector2(948.56, 487.6338)
+scale = Vector2(1.1287701, 1.1235412)
+texture = ExtResource("13_sjkxn")
+
+[node name="upgrade1Cost" type="Label" parent="HarbourUI" unique_id=1799831616]
+z_index = 22
+layout_mode = 0
+offset_left = 195.94202
+offset_top = 185.72266
+offset_right = 322.94202
+offset_bottom = 266.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade1Desc" type="Label" parent="HarbourUI" unique_id=1852166991]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 220.72266
+offset_right = 553.942
+offset_bottom = 249.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Chopping and conveyor speed"
+
+[node name="upgrade1Value" type="Label" parent="HarbourUI" unique_id=154269780]
+z_index = 22
+layout_mode = 0
+offset_left = 196.94202
+offset_top = 254.72266
+offset_right = 548.942
+offset_bottom = 293.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current speed: XXX"
+
+[node name="upgrade2Cost" type="Label" parent="HarbourUI" unique_id=1491195539]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 319.72266
+offset_right = 324.94202
+offset_bottom = 400.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade2Desc" type="Label" parent="HarbourUI" unique_id=2116525087]
+z_index = 22
+layout_mode = 0
+offset_left = 197.94202
+offset_top = 358.72266
+offset_right = 549.942
+offset_bottom = 387.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Bigger fish "
+
+[node name="upgrade2Value" type="Label" parent="HarbourUI" unique_id=2106307881]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 394.72266
+offset_right = 551.942
+offset_bottom = 433.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current size: XXXx"
+
+[node name="upgrade3Cost" type="Label" parent="HarbourUI" unique_id=686603528]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 471.72266
+offset_right = 325.94202
+offset_bottom = 552.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade3Desc" type="Label" parent="HarbourUI" unique_id=1439197699]
+z_index = 22
+layout_mode = 0
+offset_left = 198.94202
+offset_top = 510.72266
+offset_right = 550.942
+offset_bottom = 539.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Golden fish chance"
+
+[node name="upgrade3Value" type="Label" parent="HarbourUI" unique_id=1304104194]
+z_index = 22
+layout_mode = 0
+offset_left = 200.94202
+offset_top = 546.72266
+offset_right = 552.942
+offset_bottom = 585.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current chance: XXX"
+
+[node name="upgrade4Cost" type="Label" parent="HarbourUI" unique_id=529166526]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 614.72266
+offset_right = 326.94202
+offset_bottom = 695.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade4Desc" type="Label" parent="HarbourUI" unique_id=932572774]
+z_index = 22
+layout_mode = 0
+offset_left = 199.94202
+offset_top = 653.72266
+offset_right = 554.942
+offset_bottom = 682.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Better quality ingredients"
+
+[node name="upgrade4Value" type="Label" parent="HarbourUI" unique_id=707795056]
+z_index = 22
+layout_mode = 0
+offset_left = 201.94202
+offset_top = 689.72266
+offset_right = 553.942
+offset_bottom = 728.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current multiplier: XXX"
+
+[node name="upgrade5Cost" type="Label" parent="HarbourUI" unique_id=855153585]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 774.72266
+offset_right = 330.94202
+offset_bottom = 855.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Cost: XXX
+"
+
+[node name="upgrade5Desc" type="Label" parent="HarbourUI" unique_id=1383357302]
+z_index = 22
+layout_mode = 0
+offset_left = 203.94202
+offset_top = 813.72266
+offset_right = 558.942
+offset_bottom = 842.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "More Sushi per fish"
+
+[node name="upgrade5Value" type="Label" parent="HarbourUI" unique_id=978051064]
+z_index = 22
+layout_mode = 0
+offset_left = 205.94202
+offset_top = 849.72266
+offset_right = 557.942
+offset_bottom = 888.72266
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "current amount: XXX"
+
+[node name="xButton" type="TextureButton" parent="HarbourUI" unique_id=7463655]
+layout_mode = 0
+offset_left = 626.0
+offset_top = -24.0
+offset_right = 981.0
+offset_bottom = 317.0
+scale = Vector2(0.1531572, 0.1365385)
+texture_normal = ExtResource("14_v84dc")
+texture_hover = ExtResource("15_7yskv")
+script = ExtResource("16_htyg0")
+
+[node name="Dock" type="Sprite2D" parent="." unique_id=916257173]
+position = Vector2(134.1659, 374)
+scale = Vector2(0.22178479, 0.1867286)
+texture = ExtResource("17_8y3q3")
+
+[node name="202612260MtKleki" type="Sprite2D" parent="." unique_id=1730746977]
+position = Vector2(76.09409, 318.00003)
+scale = Vector2(0.1890002, 0.1975089)
+texture = ExtResource("18_j67cs")
+
+[node name="TheTipsyTurtle" type="Sprite2D" parent="." unique_id=1776410667]
+position = Vector2(527.6524, 315.00003)
+scale = Vector2(0.15000276, 0.15482399)
+texture = ExtResource("19_qngsk")
+
+[connection signal="pressed" from="upgradesPizzaStore" to="." method="onUpgradesStorePressed"]
+[connection signal="pressed" from="HarbourUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="HarbourUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="HarbourUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="HarbourUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="HarbourUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="HarbourUI/xButton" to="HarbourUI/xButton" method="_onPressed"]

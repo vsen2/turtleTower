@@ -115,7 +115,7 @@ func _update_visible_plants() -> void:
 	if not is_node_ready():
 		return  # setter can run before the nodes exist
 	for i in wheatPlants.size():
-		wheatPlants[i].visible = i < (get_parent().upgrade5Multiplier+1) * 2
+		wheatPlants[i].visible = i < (get_parent().upgrade5Multiplier + 1)
 		wheatPlants[i].z_index = -2
 
 

@@ -58,7 +58,7 @@ extends Node
 	preload("res://assets/hats/hat-salmonNigiri.png"), #HAT NO. 53 salmon nigiri hat
 	preload("res://assets/hats/hat-chopstick.png"), #HAT NO. 54 chopstick hat
 	preload("res://assets/hats/hat-fish.png"), #HAT NO. 55 fish hat
-	
+	preload("res://assets/hats/hat-MagicChristmasColor.png"), #HAT NO. 56 magic christmas colored
 	]
 
 @export var hatsCentered: Array[Texture2D] = [
@@ -118,6 +118,7 @@ extends Node
 	preload("res://assets/hats/hatCentered-salmonNigiri.png"),
 	preload("res://assets/hats/hatCentered-chopstick.png"),
 	preload("res://assets/hats/hatCentered-fish.png"),
+	preload("res://assets/hats/hatCentered-MagicChristmasColor.png")
 	]
 	
 @export var hatNames: Array[String] = [
@@ -127,7 +128,7 @@ extends Node
 	"Steampunk Hat", "Special Steampunk Hat", "Joystick hat", "Pixel hat", "VR headset", "Cherry Hat", "Sprinkle Cone", "Big Flower Hat", 
 	"Special Big Flower Hat", "Flower Pot Hat", "Bee Hat", "Safety Goggles", "Hard Hat", "Mining Hat", "Straw Hat", "Tie", "Cone Straw Hat",
 	"Sun Hat", "Pizza Hat", "Tomato Sauce Hat", "Beach Ball Hat", "Umbrella Hat", "Gas Mask", "Oni Mask", "Special Oni Mask", "Salmon Nigiri Hat",
-	"Chopstick Hat", "Fish Hat"
+	"Chopstick Hat", "Fish Hat", "Special Christmas Color"
 	]
 		
 signal hats_changed

@@ -47,7 +47,7 @@ func updateLabels() -> void:
 	upgrade1ValueLabel.text = "current multiplier: %.2fx" % upgrade1Multiplier
 	upgrade2ValueLabel.text = "current multiplier: %.2fx" % upgrade2Multiplier
 	upgrade3ValueLabel.text = "current multiplier: %.2fx" % upgrade3Multiplier
-	upgrade4ValueLabel.text = "chance of jackpot: %d%" % upgrade4Multiplier
+	upgrade4ValueLabel.text = "chance of jackpot: %d%%" % upgrade4Multiplier
 	upgrade5ValueLabel.text = "current multiplier: %dx" % upgrade5Multiplier
 
 func onUpgradesMinePressed() -> void:

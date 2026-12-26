@@ -89,9 +89,9 @@ func _cleanBeach(delta: float) -> void:
 				phase = Phase.WALK_TO_GARBAGE
 				amountEarned = 2 * get_parent().upgrade2Multiplier * get_parent().upgrade4Multiplier/8 * (get_parent().upgrade5Multiplier+1) * get_parent().getEarningsMultiplier()
 				GameManager.addCoins(amountEarned)
-				GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(amountEarned), global_position+ Vector2(-520,-30), Color.BLACK, 25)
+				GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(amountEarned), global_position+ Vector2(-520,-30), Color.WEB_GREEN, 25, "", true)
 				if get_parent().upgrade4Multiplier > 0:
-					GameManager.spawnFloatingLabel(self, "+$%d from extra coins!" % int(get_parent().upgrade4Multiplier*get_parent().upgrade2Multiplier), global_position+ Vector2(-520,0), Color.GOLDENROD, 25)
+					GameManager.spawnFloatingLabel(self, "+$%d from extra coins!" % int(get_parent().upgrade4Multiplier*get_parent().upgrade2Multiplier), global_position+ Vector2(-520,0), Color.WEB_GREEN, 25, "", true)
 				for i in mini(get_parent().upgrade2Multiplier, allGarbage.size()):
 					allGarbage[randi_range(0, mini(get_parent().upgrade5Multiplier + 1, allGarbage.size() - 1))].texture = garbageTextures.pick_random()
 				for i in mini(get_parent().upgrade4Multiplier, coinsInGarbage.size()):

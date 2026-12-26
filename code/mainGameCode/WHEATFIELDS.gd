@@ -47,8 +47,6 @@ var dropTimer := 0.0
 @export var wheatTexture: Texture2D = preload("res://assets/wheatfields/wheatfields-wheat.png")
 @export var flourTexture: Texture2D = preload("res://assets/wheatfields/wheatfields-flour.png")
 
-var max: String = ""
-
 func _ready() -> void:
 	super()
 	floorType = "workFloor"
@@ -77,9 +75,7 @@ func updateLabels() -> void:
 	upgrade2ValueLabel.text = "current multiplier: %.2fx" % upgrade2Multiplier
 	upgrade3ValueLabel.text = "current multiplier: %.2fx" % upgrade3Multiplier
 	upgrade4ValueLabel.text = "current multiplier: %.2fx" % upgrade4Multiplier
-	if upgrade5Multiplier == 6:
-		max = "(max)"
-	upgrade5ValueLabel.text = "current multiplier: %dx %s" % [upgrade5Multiplier, max]
+	upgrade5ValueLabel.text = "current multiplier: %dx" % upgrade5Multiplier
 	amountEarned = 4 * upgrade2Multiplier * upgrade4Multiplier * (upgrade5Multiplier+1)
 	
 func spawnProcessedWheat() -> void:
@@ -111,7 +107,7 @@ func spawnProcessedWheat() -> void:
 	# pay the player
 	var earned: float = amountEarned * getEarningsMultiplier()
 	GameManager.addCoins(earned)
-	GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), global_position + Vector2(200, 1100), Color.BLACK, 25)
+	GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), global_position + Vector2(200, 1100), Color.WEB_GREEN, 25, "", true)
 	
 func onUpgradesWheatfieldPressed() -> void:
 	wheatUI.visible = not wheatUI.visible
@@ -145,9 +141,6 @@ func onUpgrade4Pressed() -> void:
 		requestSave()
 		
 func onUpgrade5Pressed() -> void:
-	if upgrade5Multiplier >= 6:
-		GameManager.spawnNopeLabel("Desk is full of coffee!")
-		return
 	if GameManager.spendCoins(scaledCost(upgrade5Cost)):
 		upgrade5Cost = upgrade5Cost * 2
 		upgrade5Multiplier += 1 

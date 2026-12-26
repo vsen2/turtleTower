@@ -183,7 +183,7 @@ frame_progress = 0.7424565
 
 [node name="waterLine3" type="AnimatedSprite2D" parent="decor" unique_id=486454816]
 z_index = 30
-position = Vector2(585, 603)
+position = Vector2(513, 599.00006)
 scale = Vector2(0.203108, 0.13916706)
 sprite_frames = SubResource("SpriteFrames_tc087")
 frame_progress = 0.7424565

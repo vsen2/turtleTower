@@ -94,6 +94,7 @@ position = Vector2(612, 316.00003)
 scale = Vector2(0.18315507, 0.17450981)
 texture = ExtResource("57_eh25q")
 script = ExtResource("58_joh2r")
+baseCost = 625
 
 [node name="wheatGroup1" type="Control" parent="WheatfieldsChute" unique_id=2105330561]
 layout_mode = 3
@@ -239,6 +240,7 @@ position = Vector2(628, 592)
 scale = Vector2(0.18315507, 0.17450981)
 texture = ExtResource("57_eh25q")
 script = ExtResource("58_joh2r")
+baseCost = 15853
 
 [node name="wheatGroup1" type="Control" parent="WheatfieldsChute2" unique_id=1723574759]
 layout_mode = 3
@@ -384,6 +386,7 @@ position = Vector2(615, 886)
 scale = Vector2(0.18315507, 0.17450981)
 texture = ExtResource("57_eh25q")
 script = ExtResource("58_joh2r")
+baseCost = 390625
 
 [node name="wheatGroup1" type="Control" parent="WheatfieldsChute3" unique_id=1303034738]
 layout_mode = 3

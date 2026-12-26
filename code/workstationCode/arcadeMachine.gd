@@ -109,7 +109,7 @@ func gameCycle() -> void:
 	var earned: float = baseGameEarnings * gameLibrary * (1 + (energyDrinksAmount * 0.5)) * (1 + ((highStreakScore - 1) / 4.0)) * get_parent().getEarningsMultiplier()
 	gameTitle.text = gameName()
 	GameManager.addCoins(earned)
-	GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), global_position + Vector2(100,-100), Color.WEB_GREEN, 25)
+	GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), global_position + Vector2(100,-100), Color.WEB_GREEN, 25, "", true)
 
 func _process(_delta: float) -> void:
 	if not (unlocked and hasWorker):
@@ -155,4 +155,4 @@ func gameName() -> String:
 func spawnCodeLabel(text: String, color: Color, offsetY: float) -> void:
 	var amount: float = get_parent().amountEarned * get_parent().getEarningsMultiplier()
 	GameManager.addCoins(amount)
-	GameManager.spawnFloatingLabel(self, text + GameManager.coinCount(amount), global_position + Vector2(-130, offsetY), color, 15, "code")
+	GameManager.spawnFloatingLabel(self, text + GameManager.coinCount(amount), global_position + Vector2(-130, offsetY), Color.WEB_GREEN, 15, "code", true)
