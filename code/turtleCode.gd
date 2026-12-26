@@ -42,6 +42,8 @@ func _process(delta: float) -> void:
 	# moves the turtle around so it can look like it roams the pen around but the turtles have hats
 	if is_assigned_to_store or bounds == Rect2():
 		return
+	if not is_dragging and not GameManager.isYOnScreen(global_position.y):
+		return
 	var min_x: float = bounds.position.x + turtle_radius
 	var max_x: float = bounds.end.x - turtle_radius
 	var min_y: float = bounds.position.y + turtle_radius

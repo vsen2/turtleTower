@@ -123,6 +123,9 @@ func _process(_delta: float) -> void:
 	elif gameTimer.time_left > target_wait:
 		gameTimer.start(target_wait)
 
+	if not GameManager.isYOnScreen(global_position.y):
+		return
+
 	timer_label.visible = true
 	timer_label.text = "%.1fs" % gameTimer.time_left
 	timer_label.global_position = global_position + Vector2(-170, -100)

@@ -39,9 +39,13 @@ func _ready() -> void:
 	GameManager.hats_changed.connect(rebuildHatGrid)
 	rebuildHatGrid()
 
+var _last_hat_coins: int = -1
+
 # Called every frame. 'delta' is the elapsed time since the previous frame. wh
 func _process(delta: float) -> void:
-	hatCoinLabel.text = "HAT COINS: %d" % GameManager.hat_coins
+	if GameManager.hat_coins != _last_hat_coins:
+		_last_hat_coins = GameManager.hat_coins
+		hatCoinLabel.text = "HAT COINS: %d" % _last_hat_coins
 	if prize and isHolding: 
 		return
 		

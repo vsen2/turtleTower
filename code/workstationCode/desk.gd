@@ -58,7 +58,7 @@ func _process(_delta: float) -> void:
 			customer_timer.start(customer_timer.wait_time * randf_range(0.3, 1.0))
 		elif customer_timer.time_left > target_wait:
 			customer_timer.start(target_wait)
-		if timerLabel:
+		if timerLabel and GameManager.isYOnScreen(global_position.y):
 			timerLabel.visible = true
 			timerLabel.text = "%.1fs" % customer_timer.time_left
 	else:

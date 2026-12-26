@@ -85,8 +85,9 @@ func _process(delta: float) -> void:
 	if growing:
 		var speed_mult: float = getGrowthSpeed()
 		timeLeft = maxf(timeLeft - delta * speed_mult, 0.0)
-		timerLabel.visible = true
-		timerLabel.text = "%.1fs" % (timeLeft / speed_mult)
+		if GameManager.isYOnScreen(global_position.y):
+			timerLabel.visible = true
+			timerLabel.text = "%.1fs" % (timeLeft / speed_mult)
 
 		if timeLeft <= 0.0:
 			_onGrowthFinished()

@@ -25,6 +25,8 @@ func _ready() -> void:
 	z_index = 5
 
 func _process(delta: float) -> void:
+	if not GameManager.isYOnScreen(global_position.y):
+		return
 	# How far the eel's body reaches from its origin, so the whole eel
 	# (not just its center point) stays inside the tank. 
 	var body: Rect2 = bodyRect()

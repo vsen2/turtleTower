@@ -49,14 +49,15 @@ func _process(_delta: float) -> void:
 		belt.play("default")
 	var target_wait: float = maxf(0.5, timerLength / maxf(get_parent().upgrade1Multiplier, 0.1))
 	pizza_timer.wait_time = target_wait
-	timer_label.visible = true
-	timer_label.text = "%.1fs" % pizza_timer.time_left
-	timer_label.global_position = global_position + Vector2(200, -140)
 	if pizza_timer.is_stopped() and hasWorker:
 		# First wait is random so registers don't all send pizzas at once.
 		pizza_timer.start(pizza_timer.wait_time * randf_range(0.3, 1.0))
 	elif pizza_timer.time_left > target_wait:
 		pizza_timer.start(target_wait)
+	if GameManager.isYOnScreen(global_position.y):
+		timer_label.visible = true
+		timer_label.text = "%.1fs" % pizza_timer.time_left
+		timer_label.global_position = global_position + Vector2(200, -140)
 		
 func spawnSmoke(delta: float) -> void:
 	var smoke: Sprite2D = Sprite2D.new()

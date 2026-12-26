@@ -14,32 +14,15 @@
 [ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="15_mg1fi"]
 [ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="16_v1wui"]
 [ext_resource type="Texture2D" uid="uid://r7df5pdrelrn" path="res://assets/sushiStore/table.png" id="20_dv72g"]
-[ext_resource type="Texture2D" uid="uid://bcotlm24rig5x" path="res://assets/pizzaStore/pizzaStore-betterMovingTable.png" id="21_35iue"]
+[ext_resource type="Texture2D" uid="uid://basdv5xf2d7cf" path="res://assets/sushiStore/salmonSushi.png" id="21_7h5fk"]
 [ext_resource type="Script" uid="uid://djuc21mwdlvcs" path="res://code/workstationCode/sushiTable.gd" id="21_88dlb"]
-[ext_resource type="Texture2D" uid="uid://dtt0kj0we2yo5" path="res://assets/pizzaStore/pizzaStore-smallCircl.png" id="22_3nnkv"]
 [ext_resource type="Texture2D" uid="uid://c7x3ohxmo5o6b" path="res://assets/sushiStore/choppingKnife.png" id="22_4wyuf"]
 [ext_resource type="Texture2D" uid="uid://fdwer6i7fhcg" path="res://assets/sushiStore/fish1.png" id="23_88dlb"]
-[ext_resource type="Texture2D" uid="uid://bm35h6tyor12w" path="res://assets/pizzaStore/pizzaStore-belt1.png" id="23_a00q8"]
-[ext_resource type="Texture2D" uid="uid://dlp3d8ri2uwh" path="res://assets/pizzaStore/pizzaStore-belt2.png" id="24_72fnp"]
 [ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="27_0it6s"]
 [ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="28_knf0q"]
 [ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="29_6ln3q"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_gjp4r"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("23_a00q8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("24_72fnp")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
 
 [node name="SUSHISTORE" type="Control" unique_id=1272905067]
 layout_mode = 3
@@ -103,6 +86,7 @@ texture_normal = ExtResource("13_q5jsu")
 texture_hover = ExtResource("14_ym7tl")
 
 [node name="SushiUI" type="Control" parent="." unique_id=2031361458]
+visible = false
 z_index = 200
 anchors_preset = 0
 offset_left = 27.0
@@ -224,8 +208,8 @@ z_index = 22
 layout_mode = 0
 offset_left = 197.94202
 offset_top = 220.72266
-offset_right = 549.942
-offset_bottom = 259.72266
+offset_right = 553.942
+offset_bottom = 249.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Chopping and conveyor speed"
@@ -259,7 +243,7 @@ layout_mode = 0
 offset_left = 197.94202
 offset_top = 358.72266
 offset_right = 549.942
-offset_bottom = 397.72266
+offset_bottom = 387.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Bigger fish "
@@ -327,7 +311,7 @@ layout_mode = 0
 offset_left = 199.94202
 offset_top = 653.72266
 offset_right = 554.942
-offset_bottom = 692.72266
+offset_bottom = 682.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Better quality ingredients"
@@ -361,7 +345,7 @@ layout_mode = 0
 offset_left = 203.94202
 offset_top = 813.72266
 offset_right = 558.942
-offset_bottom = 852.72266
+offset_bottom = 842.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "More Sushi per fish"
@@ -406,25 +390,83 @@ texture = ExtResource("22_4wyuf")
 centered = false
 offset = Vector2(-470, -400)
 
-[node name="beltTable" type="Sprite2D" parent="." unique_id=801292894]
-position = Vector2(274.83984, 337.625)
-scale = Vector2(0.47441438, 0.1242515)
-texture = ExtResource("21_35iue")
+[node name="sushi" type="Control" parent="sushiTable" unique_id=587921883]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="PizzaStoreSmallCircl" type="Sprite2D" parent="beltTable" unique_id=71022717]
-position = Vector2(-630.8441, 208.96094)
-scale = Vector2(0.698846, 1.1987579)
-texture = ExtResource("22_3nnkv")
+[node name="sushi1" type="Sprite2D" parent="sushiTable/sushi" unique_id=1277507149]
+visible = false
+position = Vector2(-107.50208, -224.25781)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
 
-[node name="PizzaStoreSmallCircl2" type="Sprite2D" parent="beltTable" unique_id=2002323744]
-position = Vector2(754.41144, 197.13672)
-scale = Vector2(0.6275352, 1.0123057)
-texture = ExtResource("22_3nnkv")
+[node name="sushi2" type="Sprite2D" parent="sushiTable/sushi" unique_id=1443344962]
+visible = false
+position = Vector2(-89.19043, -214.19199)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
 
-[node name="conveyorBelt" type="AnimatedSprite2D" parent="beltTable" unique_id=1023540493]
-position = Vector2(-0.00012207031, 0)
-scale = Vector2(1.0000001, 1)
-sprite_frames = SubResource("SpriteFrames_gjp4r")
+[node name="sushi3" type="Sprite2D" parent="sushiTable/sushi" unique_id=704723964]
+visible = false
+position = Vector2(-70.87877, -204.12616)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi4" type="Sprite2D" parent="sushiTable/sushi" unique_id=1920762641]
+visible = false
+position = Vector2(-52.567112, -194.06033)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi5" type="Sprite2D" parent="sushiTable/sushi" unique_id=557030536]
+visible = false
+position = Vector2(-155.11238, -209.15895)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi6" type="Sprite2D" parent="sushiTable/sushi" unique_id=2143099330]
+visible = false
+position = Vector2(-144.12508, -199.09254)
+scale = Vector2(0.14483391, 0.21041386)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi7" type="Sprite2D" parent="sushiTable/sushi" unique_id=244736215]
+visible = false
+position = Vector2(-129.47664, -189.02614)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi8" type="Sprite2D" parent="sushiTable/sushi" unique_id=1033664761]
+visible = false
+position = Vector2(-111.16413, -178.96169)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi9" type="Sprite2D" parent="sushiTable/sushi" unique_id=1475104367]
+visible = false
+position = Vector2(-221.03435, -194.06026)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi10" type="Sprite2D" parent="sushiTable/sushi" unique_id=1921773777]
+visible = false
+position = Vector2(-206.38503, -183.99443)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi11" type="Sprite2D" parent="sushiTable/sushi" unique_id=160732494]
+visible = false
+position = Vector2(-191.7357, -173.9286)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
+
+[node name="sushi12" type="Sprite2D" parent="sushiTable/sushi" unique_id=1835419922]
+visible = false
+position = Vector2(-177.08638, -163.86278)
+scale = Vector2(0.1448338, 0.21041386)
+texture = ExtResource("21_7h5fk")
 
 [connection signal="pressed" from="upgradesPizzaStore" to="." method="onUpgradesStorePressed"]
 [connection signal="pressed" from="SushiUI/upgrade1" to="." method="onUpgrade1Pressed"]

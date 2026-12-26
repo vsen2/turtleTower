@@ -54,6 +54,8 @@ func calculateTurtleSize() -> void:
 func _process(delta: float) -> void:
 	if is_assigned_to_store or bounds == Rect2():
 		return
+	if not is_dragging and not GameManager.isYOnScreen(global_position.y):
+		return
 	var min_x: float = bounds.position.x + half_size.x + edge_padding.x
 	var max_x: float = bounds.end.x - half_size.x - edge_padding.x
 	var min_y: float = bounds.position.y + half_size.y + edge_padding.y

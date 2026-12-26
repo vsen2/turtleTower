@@ -10,13 +10,16 @@ var fishyLevel: int = 1
 
 @onready var knife: Sprite2D = $ChoppingKnife
 @onready var fishy: Sprite2D = $fishy
+@onready var allSushi: Control = $sushi
+@onready var sushiList: Array[Sprite2D] = [$sushi/sushi1, $sushi/sushi2, $sushi/sushi3, $sushi/sushi4, $sushi/sushi5, $sushi/sushi6,
+$sushi/sushi7, $sushi/sushi8, $sushi/sushi9, $sushi/sushi10, $sushi/sushi11, $sushi/sushi12]
 
 @export var fish1: Texture2D = preload("res://assets/sushiStore/fish1.png")
 @export var fish2: Texture2D = preload("res://assets/sushiStore/fish2.png")
 @export var fish3: Texture2D = preload("res://assets/sushiStore/fish3.png")
 @export var fish4: Texture2D = preload("res://assets/sushiStore/fish4.png")
 @export var fish5: Texture2D = preload("res://assets/sushiStore/fish5.png")
-@export var fish6: Texture2D = preload("res://assets/sushiStore/salmonNigiri.png")
+
  
 func _ready() -> void:
 	super()
@@ -31,6 +34,10 @@ func _process(_delta: float) -> void:
 	# goes to the left once it hits -100 x value it then does
 	if is_instance_valid(worker):
 		worker.rotation_degrees = 40
+		
+	hasWorker = true
+	unlocked = true
+	
 	if unlocked and hasWorker:
 		# chopping the fish goes up then back down
 		# each time it goes to the bottom it switches to the next stage
@@ -58,15 +65,21 @@ func nextFish(choppingFish: Sprite2D) -> void:
 	elif fishyLevel == 4: # chop 4 fillets the fish into a sushi fish shape
 		choppingFish.texture = fish5
 		fishyLevel = 5
-	elif fishyLevel == 5: # last chop, adds rice somehow and it becomes nigiri 
-		choppingFish.texture = fish6
+	elif fishyLevel == 5: # last chop, adds rice somehow and it becomes nigiri make sthe first fishy (actual fish) dissapear and shows the magic sushi with deaweed somehow
+		choppingFish.visible = false
+		allSushi.visible = true
+		showSushi()
 		fishyLevel = 6
-	elif fishyLevel == 6: # reseets the fist to the begiining phase it needs to go on the conveyor belt
+	elif fishyLevel == 6: # resets the fist to the begiining phase it needs to go on the conveyor belt
+		allSushi.visible = false
 		fishyLevel = 1
-		choppingFish.texture = fish1 # fishy level 6 returns to 1
+		choppingFish.visible = true
+		choppingFish.texture = fish1 # fishy level 6 returns to 1 
 					
 					
-					
+func showSushi() -> void:
+	for i in get_parent().upgrade5Multiplier:
+		sushiList[i].visible = true
 					
 					
 					

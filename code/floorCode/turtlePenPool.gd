@@ -29,6 +29,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if turtlePen == null or turtlePen.texture == null:
 		return
+	if not GameManager.isYOnScreen(turtlePen.global_position.y):
+		return
 	var pen_rect: Rect2 = getPenBounds()
 
 	for i in waterLines.size():

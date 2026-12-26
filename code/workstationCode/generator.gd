@@ -72,7 +72,7 @@ func refresh() -> void:
 		_updateLabels()  # show the labels as soon as this generator is unlocked
 
 func _process(delta: float) -> void:
-	if not available():
+	if not available() or not GameManager.isYOnScreen(global_position.y):
 		return
 	activateGenerator(delta)
 

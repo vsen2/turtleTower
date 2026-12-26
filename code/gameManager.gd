@@ -226,16 +226,19 @@ func spawnNopeLabel(words: String) -> void:
 		return  # don't stack the same warning
 	spawnFloatingLabel(self, words, get_viewport().get_mouse_position(), Color.BLACK, 25, "cantBuyLabel")
 
+## Fast check for whether a world-space Y coordinate is near the active camera view.
+func isYOnScreen(y: float, margin: float = 900.0) -> bool:
+	var cam: Camera2D = get_viewport().get_camera_2d()
+	return cam == null or absf(y - cam.get_screen_center_position().y) <= margin
+
 ## Shared helper for every "+5 coins" / warning style popup text.
 ## Creates a label at globalPos, floats it up and fades it out, then deletes it.
 func spawnFloatingLabel(parent: Node, text: String, globalPos: Vector2,
 		color: Color = Color.BLACK, fontSize: int = 25, labelName: String = "",
 		outline: bool = false, rise: float = 20.0, riseTime: float = 0.5, fadeTime: float = 0.8) -> Label:
 	# Skip spawning world-space popups on off-screen floors.
-	if parent != self and not (parent is CanvasLayer):
-		var cam: Camera2D = get_viewport().get_camera_2d()
-		if cam != null and absf(globalPos.y - cam.get_screen_center_position().y) > 900.0:
-			return null
+	if parent != self and not (parent is CanvasLayer) and not isYOnScreen(globalPos.y):
+		return null
 	var label: Label = Label.new()
 	if labelName != "":
 		label.name = labelName
