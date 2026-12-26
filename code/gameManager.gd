@@ -137,11 +137,11 @@ var hat_coins: int = 0
 var owned_hats: Array[int] = []
 ## How many special (magic) hats you've ever got. Goes up in addHat().
 var special_hats: int = 0
-## Hat numbers that count as special: 17 = Magic Christmas, 29 = Magic Steampunk, 36 = Special Big Flower.
-const SPECIAL_HAT_IDS: Array[int] = [17, 29, 36]
+## Hat numbers that count as special: 17 = Magic Christmas, 29 = Magic Steampunk, 36 = Special Big Flower, 51 - specail oni mask 
+const SPECIAL_HAT_IDS: Array[int] = [17, 29, 36, 51]
 
 func coinCount(amount: float) -> String:
-	var num = ""
+	var num = "" 
 	var multi = ""
 	if (amount > 1000000000000):
 		return "%.2ft" % (amount / 1000000000000.0)

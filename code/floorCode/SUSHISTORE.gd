@@ -26,9 +26,9 @@ var upgrade3Cost = 5
 var upgrade4Cost = 5
 var upgrade5Cost = 100
 
-@export var upgrade1Multiplier: float = 1.0 # coonveyor belt speed 
-@export var upgrade2Multiplier: float = 1.0 # add topping then just pizza cost upgrade
-@export var upgrade3Multiplier: float = 1.0 # higher quality ingredients (organic... ) pizza money upgrade
+@export var upgrade1Multiplier: float = 1.0 # 
+@export var upgrade2Multiplier: float = 1.0 # 
+@export var upgrade3Multiplier: float = 1.0 # 
 @export var upgrade4Multiplier: int = 10    # tip jar + 10% eeach time
 @export var upgrade5Multiplier: int = 1     # another pizza at once, pizza pizza is bad
 
@@ -50,7 +50,7 @@ func updateLabels() -> void:
 	upgrade2ValueLabel.text = "current multiplier: %.2fx" % upgrade2Multiplier
 	upgrade3ValueLabel.text = "current multiplier: %.2fx" % upgrade3Multiplier
 	upgrade4ValueLabel.text = "current multiplier: %d%%" % upgrade4Multiplier
-	upgrade5ValueLabel.text = "current multiplier: %dx" % upgrade5Multiplier
+	upgrade5ValueLabel.text = "current multiplier: %dx" % upgrade5Multiplier 
 
 func onUpgradesStorePressed() -> void:
 	SushiUI.visible = not SushiUI.visible

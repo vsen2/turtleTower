@@ -52,6 +52,6 @@ offset_bottom = 1239.9999
 scale = Vector2(1, 1.1336719)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
-text = "v0.08.1"
+text = "v0.09.1"
 
 [connection signal="pressed" from="Button" to="Button" method="onButtonPressed"]
