@@ -39,6 +39,7 @@ const FLOOR_TYPES: Dictionary = {
 	"greenhouse":     {"name": "Greenhouse",       "scene": "res://scenes/floors/greenhouse.tscn",      "node": "GREENHOUSE"},
 	"iceCreamParlor": {"name": "Ice Cream Parlor", "scene": "res://scenes/floors/iceCreamParlour.tscn", "node": "PARLOR"},
 	"sushiShop": {"name": "Sushi Shop", "scene": "res://scenes/floors/sushiStore.tscn", "node": "SUSHI SHOP"},
+	"harbour": {"name": "Harbour", "scene": "res://scenes/floors/harbour.tscn", "node": "HARBOUR"},
 }
 
 ## The preset loadout: the tower as it used to be, level -> floor type.
@@ -58,13 +59,14 @@ const PRESET_LAYOUT: Dictionary = {
 	8: "greenhouse",
 	9: "iceCreamParlor",
 	10: "sushiShop",
+	11: "harbour",
 }
 
 ## Order the floors sit in the scene tree, which decides what draws on top.
 ## Same order they had back when they all lived in main.tscn.
 const DRAW_ORDER: Array[String] = [
 	"turtlePen", "pool", "hatMachine", "mine", "wheatfields", "powerplant",
-	"store", "pizzaStore", "office", "beach", "arcade", "greenhouse", "iceCreamParlor", "sushiShop"
+	"store", "pizzaStore", "office", "beach", "arcade", "greenhouse", "iceCreamParlor", "sushiShop", "harbour"
 ]
 
 const PLUS_NORMAL_TEXTURE = preload("res://assets/UI/UI-plusButtonWhite.png")

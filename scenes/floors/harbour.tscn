@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dc5iw6i2ctche"]
 
-[ext_resource type="Script" uid="uid://crbjxie7lwvgm" path="res://code/floorCode/SUSHISTORE.gd" id="1_qobt4"]
+[ext_resource type="Script" uid="uid://btu0iywult2p1" path="res://code/floorCode/HARBOUR.gd" id="1_5b78q"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="2_5b78q"]
 [ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="3_v8bm8"]
 [ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="4_ks3mw"]
@@ -18,9 +18,36 @@
 [ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="16_htyg0"]
 [ext_resource type="Texture2D" uid="uid://betb4n5rb2klk" path="res://assets/harbour/dock.png" id="17_8y3q3"]
 [ext_resource type="Texture2D" uid="uid://bs7okjbbp5rjd" path="res://assets/harbour/booth.png" id="18_j67cs"]
+[ext_resource type="Script" uid="uid://dlfl5amq14q5c" path="res://code/workstationCode/dock.gd" id="18_v8bm8"]
 [ext_resource type="Texture2D" uid="uid://bcj8ob5gyq0xd" path="res://assets/harbour/theTipsyTurtle.png" id="19_qngsk"]
+[ext_resource type="Texture2D" uid="uid://drj5t1tpexuhj" path="res://assets/harbour/CargoShipGOld.png" id="20_fjmgr"]
+[ext_resource type="Texture2D" uid="uid://dytt7xfhmmlk7" path="res://assets/harbour/beltBase.png" id="21_rlvfq"]
+[ext_resource type="Texture2D" uid="uid://v7fl3vpmsarg" path="res://assets/harbour/conveyorBelt3.png" id="22_p23x7"]
+[ext_resource type="Texture2D" uid="uid://dj5fhlsl80mt2" path="res://assets/harbour/conveyorBelt.png" id="23_cjfsl"]
+[ext_resource type="Texture2D" uid="uid://dkesxc68dg5eg" path="res://assets/harbour/conveyorBelt2.png" id="24_yda4i"]
+[ext_resource type="Texture2D" uid="uid://bb16djx0g6k0q" path="res://assets/harbour/beltEnd.png" id="25_rkkq2"]
+[ext_resource type="Texture2D" uid="uid://bdmr6vi3ynpd2" path="res://assets/harbour/beltArrow.png" id="26_c83uc"]
+[ext_resource type="Texture2D" uid="uid://dgj38phedpnuv" path="res://assets/UI/mediumButtonLongNohover.png" id="29_1pcf2"]
+[ext_resource type="Texture2D" uid="uid://vaqg5v1gl3hh" path="res://assets/harbour/CargoShip.png" id="29_5b78q"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6snss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_p23x7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_cjfsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_yda4i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="HARBOUR" type="Control" unique_id=1272905067]
 layout_mode = 3
@@ -28,10 +55,9 @@ anchors_preset = 0
 offset_right = 720.0
 offset_bottom = 1280.0
 scale = Vector2(0.99876344, 1)
-script = ExtResource("1_qobt4")
-worker_offset = Vector2(70, -50)
-floorSpecialHats = Array[int]([53, 54, 55])
-buttonOffset = Vector2(-70, -100)
+script = ExtResource("1_5b78q")
+worker_offset = Vector2(-50, -70)
+buttonOffset = Vector2(0, -130)
 
 [node name="name" type="Label" parent="." unique_id=1765488633]
 layout_mode = 0
@@ -89,7 +115,7 @@ scale = Vector2(0.14273988, 0.16455439)
 texture_normal = ExtResource("3_v8bm8")
 texture_hover = ExtResource("4_ks3mw")
 
-[node name="HarbourUI" type="Control" parent="." unique_id=2031361458]
+[node name="harbourUI" type="Control" parent="." unique_id=2031361458]
 visible = false
 z_index = 200
 anchors_preset = 0
@@ -98,24 +124,24 @@ offset_top = 197.0
 offset_right = 723.0
 offset_bottom = 1180.0
 
-[node name="UiUpgradesBg3" type="Sprite2D" parent="HarbourUI" unique_id=432537070]
+[node name="UiUpgradesBg3" type="Sprite2D" parent="harbourUI" unique_id=432537070]
 position = Vector2(337, 471)
 scale = Vector2(1.564655, 1.6847825)
 texture = ExtResource("5_fjmgr")
 
-[node name="BackImage" type="Sprite2D" parent="HarbourUI" unique_id=883577344]
+[node name="BackImage" type="Sprite2D" parent="harbourUI" unique_id=883577344]
 z_index = 20
 position = Vector2(339.69202, 490.59766)
 scale = Vector2(1.5503967, 1.6441398)
 texture = SubResource("CompressedTexture2D_roort")
 
-[node name="Upgrades" type="Sprite2D" parent="HarbourUI" unique_id=537187160]
+[node name="Upgrades" type="Sprite2D" parent="harbourUI" unique_id=537187160]
 z_index = 21
 position = Vector2(181.94205, 94.72266)
 scale = Vector2(0.2630435, 0.28794006)
 texture = ExtResource("6_rlvfq")
 
-[node name="upgrade1" type="TextureButton" parent="HarbourUI" unique_id=1877600424]
+[node name="upgrade1" type="TextureButton" parent="harbourUI" unique_id=1877600424]
 z_index = 21
 layout_mode = 0
 offset_left = 36.48004
@@ -126,12 +152,12 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("7_p23x7")
 texture_hover = ExtResource("8_cjfsl")
 
-[node name="SpeedKnifeButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade1" unique_id=785878508]
+[node name="SpeedKnifeButtonIcon" type="Sprite2D" parent="harbourUI/upgrade1" unique_id=785878508]
 position = Vector2(860.35614, 598.33636)
 scale = Vector2(1.0914103, 1.0917332)
 texture = ExtResource("9_yda4i")
 
-[node name="upgrade2" type="TextureButton" parent="HarbourUI" unique_id=1813302603]
+[node name="upgrade2" type="TextureButton" parent="harbourUI" unique_id=1813302603]
 z_index = 21
 layout_mode = 0
 offset_left = 36.94203
@@ -142,12 +168,12 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("7_p23x7")
 texture_hover = ExtResource("8_cjfsl")
 
-[node name="LargeFishButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade2" unique_id=1286905925]
+[node name="LargeFishButtonIcon" type="Sprite2D" parent="harbourUI/upgrade2" unique_id=1286905925]
 position = Vector2(929.006, 597.4668)
 scale = Vector2(1.0000001, 1.0000001)
 texture = ExtResource("10_rkkq2")
 
-[node name="upgrade3" type="TextureButton" parent="HarbourUI" unique_id=1409348260]
+[node name="upgrade3" type="TextureButton" parent="harbourUI" unique_id=1409348260]
 z_index = 21
 layout_mode = 0
 offset_left = 37.94203
@@ -158,12 +184,12 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("7_p23x7")
 texture_hover = ExtResource("8_cjfsl")
 
-[node name="GoldenFishButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade3" unique_id=1464269889]
+[node name="GoldenFishButtonIcon" type="Sprite2D" parent="harbourUI/upgrade3" unique_id=1464269889]
 position = Vector2(841.2969, 570.5807)
 scale = Vector2(1.1818354, 1.0971162)
 texture = ExtResource("11_c83uc")
 
-[node name="upgrade4" type="TextureButton" parent="HarbourUI" unique_id=191596296]
+[node name="upgrade4" type="TextureButton" parent="harbourUI" unique_id=191596296]
 z_index = 21
 layout_mode = 0
 offset_left = 38.94203
@@ -174,12 +200,12 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("7_p23x7")
 texture_hover = ExtResource("8_cjfsl")
 
-[node name="QualityFishButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade4" unique_id=1489896325]
+[node name="QualityFishButtonIcon" type="Sprite2D" parent="harbourUI/upgrade4" unique_id=1489896325]
 position = Vector2(958.3248, 515.09247)
 scale = Vector2(1.4425522, 1.3134078)
 texture = ExtResource("12_1pcf2")
 
-[node name="upgrade5" type="TextureButton" parent="HarbourUI" unique_id=1594813412]
+[node name="upgrade5" type="TextureButton" parent="harbourUI" unique_id=1594813412]
 z_index = 21
 layout_mode = 0
 offset_left = 38.94203
@@ -190,12 +216,12 @@ scale = Vector2(0.10253414, 0.109256834)
 texture_normal = ExtResource("7_p23x7")
 texture_hover = ExtResource("8_cjfsl")
 
-[node name="MoreSushiButtonIcon" type="Sprite2D" parent="HarbourUI/upgrade5" unique_id=24112475]
+[node name="MoreSushiButtonIcon" type="Sprite2D" parent="harbourUI/upgrade5" unique_id=24112475]
 position = Vector2(948.56, 487.6338)
 scale = Vector2(1.1287701, 1.1235412)
 texture = ExtResource("13_sjkxn")
 
-[node name="upgrade1Cost" type="Label" parent="HarbourUI" unique_id=1799831616]
+[node name="upgrade1Cost" type="Label" parent="harbourUI" unique_id=1799831616]
 z_index = 22
 layout_mode = 0
 offset_left = 195.94202
@@ -207,7 +233,7 @@ theme_override_font_sizes/font_size = 28
 text = "Cost: XXX
 "
 
-[node name="upgrade1Desc" type="Label" parent="HarbourUI" unique_id=1852166991]
+[node name="upgrade1Desc" type="Label" parent="harbourUI" unique_id=1852166991]
 z_index = 22
 layout_mode = 0
 offset_left = 197.94202
@@ -218,7 +244,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Chopping and conveyor speed"
 
-[node name="upgrade1Value" type="Label" parent="HarbourUI" unique_id=154269780]
+[node name="upgrade1Value" type="Label" parent="harbourUI" unique_id=154269780]
 z_index = 22
 layout_mode = 0
 offset_left = 196.94202
@@ -229,7 +255,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "current speed: XXX"
 
-[node name="upgrade2Cost" type="Label" parent="HarbourUI" unique_id=1491195539]
+[node name="upgrade2Cost" type="Label" parent="harbourUI" unique_id=1491195539]
 z_index = 22
 layout_mode = 0
 offset_left = 197.94202
@@ -241,7 +267,7 @@ theme_override_font_sizes/font_size = 28
 text = "Cost: XXX
 "
 
-[node name="upgrade2Desc" type="Label" parent="HarbourUI" unique_id=2116525087]
+[node name="upgrade2Desc" type="Label" parent="harbourUI" unique_id=2116525087]
 z_index = 22
 layout_mode = 0
 offset_left = 197.94202
@@ -252,7 +278,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Bigger fish "
 
-[node name="upgrade2Value" type="Label" parent="HarbourUI" unique_id=2106307881]
+[node name="upgrade2Value" type="Label" parent="harbourUI" unique_id=2106307881]
 z_index = 22
 layout_mode = 0
 offset_left = 199.94202
@@ -263,7 +289,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "current size: XXXx"
 
-[node name="upgrade3Cost" type="Label" parent="HarbourUI" unique_id=686603528]
+[node name="upgrade3Cost" type="Label" parent="harbourUI" unique_id=686603528]
 z_index = 22
 layout_mode = 0
 offset_left = 198.94202
@@ -275,7 +301,7 @@ theme_override_font_sizes/font_size = 28
 text = "Cost: XXX
 "
 
-[node name="upgrade3Desc" type="Label" parent="HarbourUI" unique_id=1439197699]
+[node name="upgrade3Desc" type="Label" parent="harbourUI" unique_id=1439197699]
 z_index = 22
 layout_mode = 0
 offset_left = 198.94202
@@ -286,7 +312,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Golden fish chance"
 
-[node name="upgrade3Value" type="Label" parent="HarbourUI" unique_id=1304104194]
+[node name="upgrade3Value" type="Label" parent="harbourUI" unique_id=1304104194]
 z_index = 22
 layout_mode = 0
 offset_left = 200.94202
@@ -297,7 +323,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "current chance: XXX"
 
-[node name="upgrade4Cost" type="Label" parent="HarbourUI" unique_id=529166526]
+[node name="upgrade4Cost" type="Label" parent="harbourUI" unique_id=529166526]
 z_index = 22
 layout_mode = 0
 offset_left = 199.94202
@@ -309,7 +335,7 @@ theme_override_font_sizes/font_size = 28
 text = "Cost: XXX
 "
 
-[node name="upgrade4Desc" type="Label" parent="HarbourUI" unique_id=932572774]
+[node name="upgrade4Desc" type="Label" parent="harbourUI" unique_id=932572774]
 z_index = 22
 layout_mode = 0
 offset_left = 199.94202
@@ -320,7 +346,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Better quality ingredients"
 
-[node name="upgrade4Value" type="Label" parent="HarbourUI" unique_id=707795056]
+[node name="upgrade4Value" type="Label" parent="harbourUI" unique_id=707795056]
 z_index = 22
 layout_mode = 0
 offset_left = 201.94202
@@ -331,7 +357,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "current multiplier: XXX"
 
-[node name="upgrade5Cost" type="Label" parent="HarbourUI" unique_id=855153585]
+[node name="upgrade5Cost" type="Label" parent="harbourUI" unique_id=855153585]
 z_index = 22
 layout_mode = 0
 offset_left = 203.94202
@@ -343,7 +369,7 @@ theme_override_font_sizes/font_size = 28
 text = "Cost: XXX
 "
 
-[node name="upgrade5Desc" type="Label" parent="HarbourUI" unique_id=1383357302]
+[node name="upgrade5Desc" type="Label" parent="harbourUI" unique_id=1383357302]
 z_index = 22
 layout_mode = 0
 offset_left = 203.94202
@@ -354,7 +380,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "More Sushi per fish"
 
-[node name="upgrade5Value" type="Label" parent="HarbourUI" unique_id=978051064]
+[node name="upgrade5Value" type="Label" parent="harbourUI" unique_id=978051064]
 z_index = 22
 layout_mode = 0
 offset_left = 205.94202
@@ -365,7 +391,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "current amount: XXX"
 
-[node name="xButton" type="TextureButton" parent="HarbourUI" unique_id=7463655]
+[node name="xButton" type="TextureButton" parent="harbourUI" unique_id=7463655]
 layout_mode = 0
 offset_left = 626.0
 offset_top = -24.0
@@ -380,21 +406,101 @@ script = ExtResource("16_htyg0")
 position = Vector2(134.1659, 374)
 scale = Vector2(0.22178479, 0.1867286)
 texture = ExtResource("17_8y3q3")
+script = ExtResource("18_v8bm8")
 
-[node name="202612260MtKleki" type="Sprite2D" parent="." unique_id=1730746977]
-position = Vector2(76.09409, 318.00003)
-scale = Vector2(0.1890002, 0.1975089)
-texture = ExtResource("18_j67cs")
+[node name="CargoShip" type="Sprite2D" parent="Dock" unique_id=1343702061]
+position = Vector2(3395.3916, -478.13373)
+scale = Vector2(1.2486622, 1.2738699)
+texture = ExtResource("29_5b78q")
 
-[node name="TheTipsyTurtle" type="Sprite2D" parent="." unique_id=1776410667]
-position = Vector2(527.6524, 315.00003)
-scale = Vector2(0.15000276, 0.15482399)
+[node name="CargoShipGold" type="Sprite2D" parent="Dock" unique_id=1450164897]
+position = Vector2(3372.3, -481.14615)
+scale = Vector2(1.2475257, 1.2695591)
+texture = ExtResource("20_fjmgr")
+
+[node name="belt" type="Control" parent="Dock" unique_id=880210686]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 812.6026
+offset_top = -412.36316
+offset_right = 1181.0583
+offset_bottom = -325.36316
+
+[node name="BeltBase" type="Sprite2D" parent="Dock/belt" unique_id=1348382407]
+position = Vector2(192.73834, 43.50001)
+scale = Vector2(0.26312974, 0.3108107)
+texture = ExtResource("21_rlvfq")
+
+[node name="movingBelt" type="AnimatedSprite2D" parent="Dock/belt" unique_id=761196129]
+position = Vector2(191.23663, 47)
+scale = Vector2(0.26310354, 0.3043478)
+sprite_frames = SubResource("SpriteFrames_6snss")
+frame_progress = 0.20775774
+
+[node name="BeltEnd" type="Sprite2D" parent="Dock/belt" unique_id=2002058149]
+z_index = 5
+position = Vector2(347.4297, 32)
+scale = Vector2(0.30039763, 0.28797457)
+texture = ExtResource("25_rkkq2")
+
+[node name="BeltEnd2" type="Sprite2D" parent="Dock/belt" unique_id=2073930406]
+z_index = 5
+position = Vector2(34.042236, 61.00003)
+rotation = -0.15112917
+scale = Vector2(0.3012617, 0.28735408)
+skew = 0.03780532
+texture = ExtResource("25_rkkq2")
+flip_h = true
+
+[node name="beltArrow" type="Sprite2D" parent="Dock/belt" unique_id=1497854840]
+position = Vector2(93.11517, 55.00003)
+rotation = 0.1129387
+scale = Vector2(0.16797923, 0.20380448)
+skew = -0.028377533
+texture = ExtResource("26_c83uc")
+
+[node name="beltArrow2" type="Sprite2D" parent="Dock/belt" unique_id=1281252658]
+position = Vector2(255.3158, 40)
+rotation = 0.11293871
+scale = Vector2(0.16797934, 0.20380448)
+skew = -0.028377533
+texture = ExtResource("26_c83uc")
+
+[node name="TheTipsyTurtle" type="Sprite2D" parent="Dock" unique_id=1776410667]
+position = Vector2(3038.2302, -326.6773)
+scale = Vector2(0.70658684, 0.86143225)
 texture = ExtResource("19_qngsk")
 
+[node name="harbourStand" type="Sprite2D" parent="Dock" unique_id=1730746977]
+z_index = 30
+position = Vector2(-313.5887, -392.28052)
+scale = Vector2(1.0141068, 1.3674287)
+texture = ExtResource("18_j67cs")
+
+[node name="Label" type="Label" parent="Dock/harbourStand" unique_id=630903]
+offset_left = -127.141205
+offset_top = -15.189344
+offset_right = 17.858795
+offset_bottom = 69.81065
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Harbour
+Master"
+metadata/_edit_use_anchors_ = true
+
+[node name="button" type="TextureButton" parent="Dock" unique_id=633050579]
+offset_left = -94.80347
+offset_top = -1017.5196
+offset_right = 621.19653
+offset_bottom = -681.5196
+scale = Vector2(0.7347265, 0.7091187)
+texture_normal = ExtResource("29_1pcf2")
+
 [connection signal="pressed" from="upgradesPizzaStore" to="." method="onUpgradesStorePressed"]
-[connection signal="pressed" from="HarbourUI/upgrade1" to="." method="onUpgrade1Pressed"]
-[connection signal="pressed" from="HarbourUI/upgrade2" to="." method="onUpgrade2Pressed"]
-[connection signal="pressed" from="HarbourUI/upgrade3" to="." method="onUpgrade3Pressed"]
-[connection signal="pressed" from="HarbourUI/upgrade4" to="." method="onUpgrade4Pressed"]
-[connection signal="pressed" from="HarbourUI/upgrade5" to="." method="onUpgrade5Pressed"]
-[connection signal="pressed" from="HarbourUI/xButton" to="HarbourUI/xButton" method="_onPressed"]
+[connection signal="pressed" from="harbourUI/upgrade1" to="." method="onUpgrade1Pressed"]
+[connection signal="pressed" from="harbourUI/upgrade2" to="." method="onUpgrade2Pressed"]
+[connection signal="pressed" from="harbourUI/upgrade3" to="." method="onUpgrade3Pressed"]
+[connection signal="pressed" from="harbourUI/upgrade4" to="." method="onUpgrade4Pressed"]
+[connection signal="pressed" from="harbourUI/upgrade5" to="." method="onUpgrade5Pressed"]
+[connection signal="pressed" from="harbourUI/xButton" to="harbourUI/xButton" method="_onPressed"]
+[connection signal="pressed" from="Dock/button" to="Dock" method="_on_button_pressed"]

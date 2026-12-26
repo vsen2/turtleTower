@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1l0thr31ri3y"
-path="res://.godot/imported/cargoShip.png-f3f4147366b034bef679453e2f5ed194.ctex"
+uid="uid://vaqg5v1gl3hh"
+path="res://.godot/imported/CargoShip.png-9cf9801e41a8448f123c1ce9d494939c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/harbour/cargoShip.png"
-dest_files=["res://.godot/imported/cargoShip.png-f3f4147366b034bef679453e2f5ed194.ctex"]
+source_file="res://assets/harbour/CargoShip.png"
+dest_files=["res://.godot/imported/CargoShip.png-9cf9801e41a8448f123c1ce9d494939c.ctex"]
 
 [params]
 

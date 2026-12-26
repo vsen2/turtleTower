@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kj3xempqkj"
-path="res://.godot/imported/2026_12_26_0n1_Kleki.png-c5b9367d66200267dec44f76c8e48ce2.ctex"
+uid="uid://bdmr6vi3ynpd2"
+path="res://.godot/imported/beltArrow.png-a27de7d23e343f880401210ae9c3e58f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/harbour/2026_12_26_0n1_Kleki.png"
-dest_files=["res://.godot/imported/2026_12_26_0n1_Kleki.png-c5b9367d66200267dec44f76c8e48ce2.ctex"]
+source_file="res://assets/harbour/beltArrow.png"
+dest_files=["res://.godot/imported/beltArrow.png-a27de7d23e343f880401210ae9c3e58f.ctex"]
 
 [params]
 
