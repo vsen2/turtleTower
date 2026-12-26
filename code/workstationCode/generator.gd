@@ -74,8 +74,6 @@ func refresh() -> void:
 func _process(delta: float) -> void:
 	if not available():
 		return
-	if unlocked:
-		_updateLabels()
 	activateGenerator(delta)
 
 func _updateLabels() -> void:
@@ -92,6 +90,8 @@ func _updateLabels() -> void:
 	levelLabel.text = ("Level: " + str(generatorLevel))
 	wattLabel.text = (GameManager.coinCount(powerOutput) + "W")
 	costLabel.text = ("cost: " + GameManager.coinCount(upgradeCost) + ' coins')
+	if get_parent() and get_parent().has_method("updateTotalPower"):
+		get_parent().updateTotalPower()
 	
 	
 func activateGenerator(delta: float) -> void:
@@ -139,6 +139,9 @@ func activateGenerator(delta: float) -> void:
 			nuclearEnergy.rotation_degrees += nuclearSpeed
 		
 func spawnSmoke(delta: float) -> void:
+	var cam: Camera2D = get_viewport().get_camera_2d()
+	if cam != null and absf(global_position.y - cam.get_screen_center_position().y) > 900.0:
+		return
 	var smoke: Sprite2D = Sprite2D.new()
 	smoke.texture = smokeTexture
 	smoke.top_level = true

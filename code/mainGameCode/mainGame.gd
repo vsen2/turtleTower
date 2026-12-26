@@ -82,10 +82,21 @@ func _process(_delta: float) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
-		saveGame()
+		if saveSystem:
+			saveSystem.saveGame()
 
-## Other scripts call this (floors, workstations), so it stays here as a shortcut. what 
+var _save_queued: bool = false
+
+## Other scripts call this (floors, workstations), so it stays here as a shortcut.
+## Coalesces multiple save requests in the same frame into a single disk write.
 func saveGame() -> void:
+	if not saveSystem or _save_queued:
+		return
+	_save_queued = true
+	_flushSaveGame.call_deferred()
+
+func _flushSaveGame() -> void:
+	_save_queued = false
 	if saveSystem:
 		saveSystem.saveGame()
 

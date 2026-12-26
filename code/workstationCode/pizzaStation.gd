@@ -30,6 +30,9 @@ func _ready() -> void:
 	timer_label.position = Vector2(-40, -45)
 	timer_label.add_theme_color_override("font_color", Color.BLACK)
 	timer_label.add_theme_constant_override("outline_size", 4)
+	timer_label.add_theme_font_size_override("font_size", 25)
+	timer_label.z_index = 15
+	timer_label.top_level = true
 	timer_label.visible = false
 	add_child(timer_label)
 	
@@ -42,18 +45,12 @@ func _process(_delta: float) -> void:
 		pizza_timer.wait_time = timerLength
 		timer_label.visible = false
 		return
-	belt.play("default")
+	if not belt.is_playing():
+		belt.play("default")
 	var target_wait: float = maxf(0.5, timerLength / maxf(get_parent().upgrade1Multiplier, 0.1))
 	pizza_timer.wait_time = target_wait
-	# makes the timer on top of everything else but below the 
-	timer_label.z_index = 15
-	# makes the label ignore effects from parent like stretch and whatnot
-	timer_label.top_level = true
-	# makes sure the timer label to display the actual timer is visible
 	timer_label.visible = true
-	# makes the updates the text to make sure the timer is decreasing and you can see it
 	timer_label.text = "%.1fs" % pizza_timer.time_left
-	timer_label.add_theme_font_size_override("font_size", 25) 
 	timer_label.global_position = global_position + Vector2(200, -140)
 	if pizza_timer.is_stopped() and hasWorker:
 		# First wait is random so registers don't all send pizzas at once.

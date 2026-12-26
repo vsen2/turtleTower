@@ -29,6 +29,7 @@ var beltY: float = 317.0
 var amountEarned: int
 var madeMoney: bool = false
 var toppingsShown: bool = false
+var baking: bool = false
 
 func _ready() -> void:
 	amountEarned = dollars*ingredientQuality*(1 + toppingsAmount/4.0)
@@ -57,7 +58,6 @@ func _process(delta: float) -> void:
 		if global_position.x < -100:
 			queue_free()
 		elif global_position.x < 20 and not madeMoney:
-			print("made money")
 			var floor_node := get_parent()
 			if floor_node and not floor_node.has_method("getEarningsMultiplier"):
 				floor_node = floor_node.get_parent()
@@ -71,9 +71,11 @@ func _process(delta: float) -> void:
 				GameManager.spawnFloatingLabel(self, "+$%s tips" % GameManager.coinCount(tip_earned), get_parent().global_position + Vector2(-100,-50), Color.LIGHT_GREEN, 25)
 			madeMoney = true
 		elif global_position.x < 180:
-			var tween := create_tween()
-			tween.tween_property(pizzaBase, "modulate", Color(0.878, 0.643, 0.171, 1.0), 2.0)
-			tween.tween_property(cheese, "modulate", Color(0.872, 0.839, 0.621, 1.0), 2.0)
+			if not baking:
+				baking = true
+				var tween := create_tween()
+				tween.tween_property(pizzaBase, "modulate", Color(0.878, 0.643, 0.171, 1.0), 2.0)
+				tween.tween_property(cheese, "modulate", Color(0.872, 0.839, 0.621, 1.0), 2.0)
 		elif global_position.x < 300:
 			showToppings()
 		elif global_position.x < 400:

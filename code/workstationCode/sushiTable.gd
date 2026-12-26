@@ -29,7 +29,8 @@ func _process(_delta: float) -> void:
 	# the fish has 5 stages going from full fresh fish to suhsi
 	# when its done and turner into a salmon it goes on teh conveyor belt and 
 	# goes to the left once it hits -100 x value it then does
-	worker.rotation_degrees = 40
+	if is_instance_valid(worker):
+		worker.rotation_degrees = 40
 	if unlocked and hasWorker:
 		# chopping the fish goes up then back down
 		# each time it goes to the bottom it switches to the next stage

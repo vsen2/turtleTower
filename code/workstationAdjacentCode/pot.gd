@@ -49,6 +49,7 @@ func _ready() -> void:
 	flowerNumber = randi_range(1,3)
 	if growing:
 		timeLeft = timerLength * randf_range(0.3, 1.0)
+	refreshVis()
 
 func getGrowthSpeed() -> float:
 	var lamp: float = maxf(float(get_parent().sunlampMulti), 0.1)
@@ -71,7 +72,6 @@ func _onGrowthFinished() -> void:
  
 # Called every frame. 'delta' is the elapsed time since the previous frame. 
 func _process(delta: float) -> void:
-	refreshVis()
 	if not visible:
 		timerLabel.visible = false
 		return
@@ -106,6 +106,7 @@ func _process(delta: float) -> void:
 
 		if level != last_level:
 			last_level = level
+			refreshVis()
 			if level >= 1 and level <= 4:
 				var stage_time: float = (timerLength * 0.2) / speed_mult  # time per stage at current speed
 				var sprites: Array[Sprite2D] = [plant1, plant2, plant3, plant4, plant5]

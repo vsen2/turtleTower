@@ -18,14 +18,18 @@ func _ready() -> void:
 	floorType = "workFloor"
 	turtleType = "basic"
 	workerScale = 0.4
-	
-func _process(_delta: float) -> void:
+	updateTotalPower.call_deferred()
+
+func updateTotalPower() -> void:
+	if not is_node_ready():
+		return
 	var total_watts: float = 0.0
 	for generator in [generator1, generator2, generator3, generator4,
 			generator5, generator6, generator7, generator8]:
-		if generator.unlocked and generator.on and generator.visible:
+		if generator and generator.unlocked and generator.on and generator.visible:
 			total_watts += generator.powerOutput
-	totalPower.text = "Output: " + GameManager.coinCount(total_watts) + "w"
+	if totalPower:
+		totalPower.text = "Output: " + GameManager.coinCount(total_watts) + "w"
 	
 func getUpgradesData() -> Dictionary:
 	return {
@@ -85,4 +89,5 @@ func loadUpgradesData(data: Dictionary) -> void:
 	for generator in [generator1, generator2, generator3, generator4,
 			generator5, generator6, generator7, generator8]:
 		generator._updateLabels()
+	updateTotalPower()
 	

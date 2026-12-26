@@ -1,30 +1,45 @@
 [gd_scene format=3 uid="uid://0xcdjt6qnbm4"]
 
 [ext_resource type="Script" uid="uid://crbjxie7lwvgm" path="res://code/floorCode/SUSHISTORE.gd" id="1_2p5sk"]
+[ext_resource type="Texture2D" uid="uid://ce38nsgvx71eh" path="res://assets/UI/upgradeButtonBaseNoHover.png" id="7_4wyuf"]
+[ext_resource type="Texture2D" uid="uid://c8jg7wj0aays4" path="res://assets/UI/upgradeButtonBase.png" id="8_hs4ms"]
+[ext_resource type="Texture2D" uid="uid://ur6vpegsr3tx" path="res://assets/sushiStore/speedKnifeButtonIcon.png" id="9_p3xmt"]
+[ext_resource type="Texture2D" uid="uid://byw76uvuav8vs" path="res://assets/sushiStore/largeFishButtonIcon.png" id="10_caag1"]
+[ext_resource type="Texture2D" uid="uid://dyj7d2plr4k4l" path="res://assets/sushiStore/goldenFishButtonIcon.png" id="11_x1c8g"]
+[ext_resource type="Texture2D" uid="uid://q4q1g1l7ab5x" path="res://assets/sushiStore/qualityFishButtonIcon.png" id="12_n0n4o"]
 [ext_resource type="Texture2D" uid="uid://6uo7lv6bc8g7" path="res://assets/UI/UI-lineNoBG.png" id="12_sj7w1"]
+[ext_resource type="Texture2D" uid="uid://bbre17gnpjqp" path="res://assets/sushiStore/moreSushiButtonIcon.png" id="13_hlw1l"]
 [ext_resource type="Texture2D" uid="uid://bh0b8jc0aq3gd" path="res://assets/UI/UI-upgrades.png" id="13_q5jsu"]
 [ext_resource type="Texture2D" uid="uid://bcp82eb14g1jl" path="res://assets/UI/UI-upgradesHover.png" id="14_ym7tl"]
 [ext_resource type="Texture2D" uid="uid://dsp76uocxbu2v" path="res://assets/UI/UI-upgradesBG.png" id="15_mg1fi"]
 [ext_resource type="Texture2D" uid="uid://bkyy3ynlsnh3q" path="res://assets/UI/UI-upgradesText.png" id="16_v1wui"]
-[ext_resource type="Texture2D" uid="uid://batiudp76y4om" path="res://assets/pizzaStore/button-beltSpeed.png" id="17_pg85g"]
-[ext_resource type="Texture2D" uid="uid://c5fv1skv1idlj" path="res://assets/pizzaStore/button-beltSpeedHover.png" id="18_ax8fa"]
-[ext_resource type="Texture2D" uid="uid://bhc2jld3xcu38" path="res://assets/pizzaStore/button-moreToppings.png" id="19_x4k1y"]
 [ext_resource type="Texture2D" uid="uid://r7df5pdrelrn" path="res://assets/sushiStore/table.png" id="20_dv72g"]
-[ext_resource type="Texture2D" uid="uid://rb56ye88bnwa" path="res://assets/pizzaStore/button-moreToppingsHover.png" id="20_ug65r"]
+[ext_resource type="Texture2D" uid="uid://bcotlm24rig5x" path="res://assets/pizzaStore/pizzaStore-betterMovingTable.png" id="21_35iue"]
 [ext_resource type="Script" uid="uid://djuc21mwdlvcs" path="res://code/workstationCode/sushiTable.gd" id="21_88dlb"]
-[ext_resource type="Texture2D" uid="uid://c6ybf233xgp2w" path="res://assets/pizzaStore/button-qualityIngredients.png" id="21_re4t5"]
+[ext_resource type="Texture2D" uid="uid://dtt0kj0we2yo5" path="res://assets/pizzaStore/pizzaStore-smallCircl.png" id="22_3nnkv"]
 [ext_resource type="Texture2D" uid="uid://c7x3ohxmo5o6b" path="res://assets/sushiStore/choppingKnife.png" id="22_4wyuf"]
-[ext_resource type="Texture2D" uid="uid://8bs8o7hnqlkg" path="res://assets/pizzaStore/button-qualityIngredientsHover.png" id="22_kgp8x"]
-[ext_resource type="Texture2D" uid="uid://dade68shqm432" path="res://assets/store/store-timer.png" id="23_4viig"]
 [ext_resource type="Texture2D" uid="uid://fdwer6i7fhcg" path="res://assets/sushiStore/fish1.png" id="23_88dlb"]
-[ext_resource type="Texture2D" uid="uid://7ypx1qde2uj" path="res://assets/store/store-timerHover.png" id="24_0wm4h"]
-[ext_resource type="Texture2D" uid="uid://b0ae226bpkb6l" path="res://assets/store/store-moreApples.png" id="25_yqnn3"]
-[ext_resource type="Texture2D" uid="uid://c26tfcuf3xgsb" path="res://assets/store/store-moreApplesGrey.png" id="26_phtw3"]
+[ext_resource type="Texture2D" uid="uid://bm35h6tyor12w" path="res://assets/pizzaStore/pizzaStore-belt1.png" id="23_a00q8"]
+[ext_resource type="Texture2D" uid="uid://dlp3d8ri2uwh" path="res://assets/pizzaStore/pizzaStore-belt2.png" id="24_72fnp"]
 [ext_resource type="Texture2D" uid="uid://bca310olj3uhj" path="res://assets/UI/UI-xButton.png" id="27_0it6s"]
 [ext_resource type="Texture2D" uid="uid://7wvs48okeejs" path="res://assets/UI/UI-xButtonHover.png" id="28_knf0q"]
 [ext_resource type="Script" uid="uid://b0cp6l6wv8qh6" path="res://code/mainGameCode/xButton.gd" id="29_6ln3q"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_roort"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gjp4r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_a00q8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_72fnp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="SUSHISTORE" type="Control" unique_id=1272905067]
 layout_mode = 3
@@ -88,7 +103,6 @@ texture_normal = ExtResource("13_q5jsu")
 texture_hover = ExtResource("14_ym7tl")
 
 [node name="SushiUI" type="Control" parent="." unique_id=2031361458]
-visible = false
 z_index = 200
 anchors_preset = 0
 offset_left = 27.0
@@ -121,8 +135,13 @@ offset_top = 174.34644
 offset_right = 1342.48
 offset_bottom = 1343.3464
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("17_pg85g")
-texture_hover = ExtResource("18_ax8fa")
+texture_normal = ExtResource("7_4wyuf")
+texture_hover = ExtResource("8_hs4ms")
+
+[node name="SpeedKnifeButtonIcon" type="Sprite2D" parent="SushiUI/upgrade1" unique_id=785878508]
+position = Vector2(860.35614, 598.33636)
+scale = Vector2(1.0914103, 1.0917332)
+texture = ExtResource("9_p3xmt")
 
 [node name="upgrade2" type="TextureButton" parent="SushiUI" unique_id=1813302603]
 z_index = 21
@@ -132,8 +151,13 @@ offset_top = 315.72266
 offset_right = 1342.942
 offset_bottom = 1484.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("19_x4k1y")
-texture_hover = ExtResource("20_ug65r")
+texture_normal = ExtResource("7_4wyuf")
+texture_hover = ExtResource("8_hs4ms")
+
+[node name="LargeFishButtonIcon" type="Sprite2D" parent="SushiUI/upgrade2" unique_id=1286905925]
+position = Vector2(929.006, 597.4668)
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("10_caag1")
 
 [node name="upgrade3" type="TextureButton" parent="SushiUI" unique_id=1409348260]
 z_index = 21
@@ -143,8 +167,13 @@ offset_top = 462.72266
 offset_right = 1343.942
 offset_bottom = 1631.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("21_re4t5")
-texture_hover = ExtResource("22_kgp8x")
+texture_normal = ExtResource("7_4wyuf")
+texture_hover = ExtResource("8_hs4ms")
+
+[node name="GoldenFishButtonIcon" type="Sprite2D" parent="SushiUI/upgrade3" unique_id=1464269889]
+position = Vector2(841.2969, 570.5807)
+scale = Vector2(1.1818354, 1.0971162)
+texture = ExtResource("11_x1c8g")
 
 [node name="upgrade4" type="TextureButton" parent="SushiUI" unique_id=191596296]
 z_index = 21
@@ -154,8 +183,13 @@ offset_top = 607.72266
 offset_right = 1344.942
 offset_bottom = 1776.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("23_4viig")
-texture_hover = ExtResource("24_0wm4h")
+texture_normal = ExtResource("7_4wyuf")
+texture_hover = ExtResource("8_hs4ms")
+
+[node name="QualityFishButtonIcon" type="Sprite2D" parent="SushiUI/upgrade4" unique_id=1489896325]
+position = Vector2(958.3248, 515.09247)
+scale = Vector2(1.4425522, 1.3134078)
+texture = ExtResource("12_n0n4o")
 
 [node name="upgrade5" type="TextureButton" parent="SushiUI" unique_id=1594813412]
 z_index = 21
@@ -165,8 +199,13 @@ offset_top = 764.72266
 offset_right = 1344.942
 offset_bottom = 1933.7227
 scale = Vector2(0.10253414, 0.109256834)
-texture_normal = ExtResource("25_yqnn3")
-texture_hover = ExtResource("26_phtw3")
+texture_normal = ExtResource("7_4wyuf")
+texture_hover = ExtResource("8_hs4ms")
+
+[node name="MoreSushiButtonIcon" type="Sprite2D" parent="SushiUI/upgrade5" unique_id=24112475]
+position = Vector2(948.56, 487.6338)
+scale = Vector2(1.1287701, 1.1235412)
+texture = ExtResource("13_hlw1l")
 
 [node name="upgrade1Cost" type="Label" parent="SushiUI" unique_id=1799831616]
 z_index = 22
@@ -189,7 +228,7 @@ offset_right = 549.942
 offset_bottom = 259.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Conveyor belt speed"
+text = "Chopping and conveyor speed"
 
 [node name="upgrade1Value" type="Label" parent="SushiUI" unique_id=154269780]
 z_index = 22
@@ -223,7 +262,7 @@ offset_right = 549.942
 offset_bottom = 397.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Add a topping"
+text = "Bigger fish "
 
 [node name="upgrade2Value" type="Label" parent="SushiUI" unique_id=2106307881]
 z_index = 22
@@ -234,7 +273,7 @@ offset_right = 551.942
 offset_bottom = 433.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "current speed: XXX"
+text = "current size: XXXx"
 
 [node name="upgrade3Cost" type="Label" parent="SushiUI" unique_id=686603528]
 z_index = 22
@@ -254,11 +293,10 @@ layout_mode = 0
 offset_left = 198.94202
 offset_top = 510.72266
 offset_right = 550.942
-offset_bottom = 591.72266
+offset_bottom = 539.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Better quality ingredients
-"
+text = "Golden fish chance"
 
 [node name="upgrade3Value" type="Label" parent="SushiUI" unique_id=1304104194]
 z_index = 22
@@ -269,7 +307,7 @@ offset_right = 552.942
 offset_bottom = 585.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "current multiplier: XXX"
+text = "current chance: XXX"
 
 [node name="upgrade4Cost" type="Label" parent="SushiUI" unique_id=529166526]
 z_index = 22
@@ -292,7 +330,7 @@ offset_right = 554.942
 offset_bottom = 692.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Higher tip rate"
+text = "Better quality ingredients"
 
 [node name="upgrade4Value" type="Label" parent="SushiUI" unique_id=707795056]
 z_index = 22
@@ -303,7 +341,7 @@ offset_right = 553.942
 offset_bottom = 728.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "current speed: XXX"
+text = "current multiplier: XXX"
 
 [node name="upgrade5Cost" type="Label" parent="SushiUI" unique_id=855153585]
 z_index = 22
@@ -326,7 +364,7 @@ offset_right = 558.942
 offset_bottom = 852.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "Another pizza"
+text = "More Sushi per fish"
 
 [node name="upgrade5Value" type="Label" parent="SushiUI" unique_id=978051064]
 z_index = 22
@@ -337,7 +375,7 @@ offset_right = 557.942
 offset_bottom = 888.72266
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "current speed: XXX"
+text = "current amount: XXX"
 
 [node name="xButton" type="TextureButton" parent="SushiUI" unique_id=7463655]
 layout_mode = 0
@@ -367,6 +405,26 @@ scale = Vector2(0.49999994, 0.5)
 texture = ExtResource("22_4wyuf")
 centered = false
 offset = Vector2(-470, -400)
+
+[node name="beltTable" type="Sprite2D" parent="." unique_id=801292894]
+position = Vector2(274.83984, 337.625)
+scale = Vector2(0.47441438, 0.1242515)
+texture = ExtResource("21_35iue")
+
+[node name="PizzaStoreSmallCircl" type="Sprite2D" parent="beltTable" unique_id=71022717]
+position = Vector2(-630.8441, 208.96094)
+scale = Vector2(0.698846, 1.1987579)
+texture = ExtResource("22_3nnkv")
+
+[node name="PizzaStoreSmallCircl2" type="Sprite2D" parent="beltTable" unique_id=2002323744]
+position = Vector2(754.41144, 197.13672)
+scale = Vector2(0.6275352, 1.0123057)
+texture = ExtResource("22_3nnkv")
+
+[node name="conveyorBelt" type="AnimatedSprite2D" parent="beltTable" unique_id=1023540493]
+position = Vector2(-0.00012207031, 0)
+scale = Vector2(1.0000001, 1)
+sprite_frames = SubResource("SpriteFrames_gjp4r")
 
 [connection signal="pressed" from="upgradesPizzaStore" to="." method="onUpgradesStorePressed"]
 [connection signal="pressed" from="SushiUI/upgrade1" to="." method="onUpgrade1Pressed"]

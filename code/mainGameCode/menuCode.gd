@@ -31,6 +31,10 @@ func _ready() -> void:
 	hatCost.text = "COST: %d" % hatCoinCost
 	
 	GameManager.coins_spent.connect(spawnSpentCoinsLabel)
+	GameManager.coins_changed.connect(_onCoinsChanged)
+	GameManager.hats_changed.connect(_updateGlobalMultiLabel)
+	_onCoinsChanged(GameManager.turtle_coins)
+	_updateGlobalMultiLabel()
 	populateAllHatsGrid()
 
 func getFloorByNumber(number: int) -> Node:
@@ -47,8 +51,10 @@ func updateSpecialHats(new_floor: int) -> void:
 	hatSpace2.texture = GameManager.hatsCentered[floor_node.floorSpecialHats[1]]
 	hatSpace3.texture = GameManager.hatsCentered[floor_node.floorSpecialHats[2]]
 
-func _process(_delta: float) -> void:
-	turtleCoinsLabel.text = "Turtle Coins: " + GameManager.coinCount(GameManager.turtle_coins)
+func _onCoinsChanged(new_amount: float) -> void:
+	turtleCoinsLabel.text = "Turtle Coins: " + GameManager.coinCount(new_amount)
+
+func _updateGlobalMultiLabel() -> void:
 	globalMulti.text = "Global Multiplier: %.2fx" % GameManager.getGlobalMultiplier()
 	
 
@@ -135,6 +141,8 @@ func updateTurtleUiPages() -> void:
 
 func _onPressedMenu() -> void:
 	menu.visible = not menu.visible
+	if menu.visible:
+		_updateGlobalMultiLabel()
 
 ## Fills the "All available hats" GridContainer in the exact order of GameManager.hatsCentered.
 func populateAllHatsGrid() -> void:

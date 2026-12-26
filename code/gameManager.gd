@@ -231,6 +231,11 @@ func spawnNopeLabel(words: String) -> void:
 func spawnFloatingLabel(parent: Node, text: String, globalPos: Vector2,
 		color: Color = Color.BLACK, fontSize: int = 25, labelName: String = "",
 		outline: bool = false, rise: float = 20.0, riseTime: float = 0.5, fadeTime: float = 0.8) -> Label:
+	# Skip spawning world-space popups on off-screen floors.
+	if parent != self and not (parent is CanvasLayer):
+		var cam: Camera2D = get_viewport().get_camera_2d()
+		if cam != null and absf(globalPos.y - cam.get_screen_center_position().y) > 900.0:
+			return null
 	var label: Label = Label.new()
 	if labelName != "":
 		label.name = labelName

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5jn5xab7jotc"
-path="res://.godot/imported/2026_12_25_0xa_Kleki.png-c1b64db182c979af3f9ec70a2bc2e53e.ctex"
+uid="uid://bbre17gnpjqp"
+path="res://.godot/imported/moreSushiButtonIcon.png-f0cde15fc386bed9c9e4d16f0ee1c386.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sushiStore/2026_12_25_0xa_Kleki.png"
-dest_files=["res://.godot/imported/2026_12_25_0xa_Kleki.png-c1b64db182c979af3f9ec70a2bc2e53e.ctex"]
+source_file="res://assets/sushiStore/moreSushiButtonIcon.png"
+dest_files=["res://.godot/imported/moreSushiButtonIcon.png-f0cde15fc386bed9c9e4d16f0ee1c386.ctex"]
 
 [params]
 

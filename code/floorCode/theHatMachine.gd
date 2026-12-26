@@ -116,7 +116,16 @@ func getHatName(hat_id: int) -> String:
 	var tex: Texture2D = hatsCentered[hat_id]
 	return tex.resource_path.get_file().get_basename().capitalize()
 
+var _rebuild_queued: bool = false
+
 func rebuildHatGrid() -> void:
+	if grid == null or _rebuild_queued:
+		return
+	_rebuild_queued = true
+	_doRebuildHatGrid.call_deferred()
+
+func _doRebuildHatGrid() -> void:
+	_rebuild_queued = false
 	if grid == null:
 		return
 	for child in grid.get_children():

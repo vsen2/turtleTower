@@ -26,11 +26,16 @@ var upgrade3Cost = 5
 var upgrade4Cost = 5
 var upgrade5Cost = 100
 
-@export var upgrade1Multiplier: float = 1.0 # 
-@export var upgrade2Multiplier: float = 1.0 # 
-@export var upgrade3Multiplier: float = 1.0 # 
-@export var upgrade4Multiplier: int = 10    # tip jar + 10% eeach time
-@export var upgrade5Multiplier: int = 1     # another pizza at once, pizza pizza is bad
+@export var upgrade1Multiplier: float = 1.0 # faster chopping speed for the knife and belt
+@export var upgrade2Multiplier: float = 1.0 # bigger fish - better suppling fishing boats 
+@export var upgrade3Multiplier: float = 1.0 # chance for a golden fish 
+@export var upgrade4Multiplier: int = 10    # better quality ingredients
+@export var upgrade5Multiplier: int = 1     # more sushi per fish
+
+# need to draw: i?"
+
+
+@onready var conveyorBelts: Array[Sprite2D] = [$beltTable/conveyorBelt]
 
 func _ready() -> void:
 	super()
@@ -38,7 +43,11 @@ func _ready() -> void:
 	turtleType = "sea"
 	updateLabels()
 
-
+func _process(delta: float) -> void:
+	pass
+	#for table in conveyorBelts:
+	#	table.play("default")
+	
 func updateLabels() -> void:
 	# sets all the different costs and multipliers, called after 
 	upgrade1CostLabel.text = "Cost: $%s" % GameManager.coinCount(scaledCost(upgrade1Cost))
@@ -46,11 +55,11 @@ func updateLabels() -> void:
 	upgrade3CostLabel.text = "Cost: $%s" % GameManager.coinCount(scaledCost(upgrade3Cost))
 	upgrade4CostLabel.text = "Cost: $%s" % GameManager.coinCount(scaledCost(upgrade4Cost))
 	upgrade5CostLabel.text = "Cost: $%s" % GameManager.coinCount(scaledCost(upgrade5Cost))
-	upgrade1ValueLabel.text = "current multiplier: %.2fx" % upgrade1Multiplier
-	upgrade2ValueLabel.text = "current multiplier: %.2fx" % upgrade2Multiplier
-	upgrade3ValueLabel.text = "current multiplier: %.2fx" % upgrade3Multiplier
+	upgrade1ValueLabel.text = "current speed: %.2fx" % upgrade1Multiplier
+	upgrade2ValueLabel.text = "current size: %.2fx" % upgrade2Multiplier
+	upgrade3ValueLabel.text = "current chance: %.2fx" % upgrade3Multiplier
 	upgrade4ValueLabel.text = "current multiplier: %d%%" % upgrade4Multiplier
-	upgrade5ValueLabel.text = "current multiplier: %dx" % upgrade5Multiplier 
+	upgrade5ValueLabel.text = "current amount: %dx" % upgrade5Multiplier 
 
 func onUpgradesStorePressed() -> void:
 	SushiUI.visible = not SushiUI.visible
