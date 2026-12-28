@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bcj8ob5gyq0xd" path="res://assets/harbour/theTipsyTurtle.png" id="19_qngsk"]
 [ext_resource type="Texture2D" uid="uid://drj5t1tpexuhj" path="res://assets/harbour/CargoShipGOld.png" id="20_fjmgr"]
 [ext_resource type="Texture2D" uid="uid://dytt7xfhmmlk7" path="res://assets/harbour/beltBase.png" id="21_rlvfq"]
+[ext_resource type="Texture2D" uid="uid://bahigyr6uf6lr" path="res://assets/harbour/CargoShipBand.png" id="21_v8bm8"]
 [ext_resource type="Texture2D" uid="uid://v7fl3vpmsarg" path="res://assets/harbour/conveyorBelt3.png" id="22_p23x7"]
 [ext_resource type="Texture2D" uid="uid://dj5fhlsl80mt2" path="res://assets/harbour/conveyorBelt.png" id="23_cjfsl"]
 [ext_resource type="Texture2D" uid="uid://dkesxc68dg5eg" path="res://assets/harbour/conveyorBelt2.png" id="24_yda4i"]
@@ -69,6 +70,17 @@ scale = Vector2(1.116595, 1.3287073)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 65
 text = "HARBOUR"
+
+[node name="name2" type="Label" parent="." unique_id=1733688797]
+layout_mode = 0
+offset_left = 242.29959
+offset_top = 217.0
+offset_right = 481.29962
+offset_bottom = 283.0
+scale = Vector2(1.116595, 1.3287073)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 65
+text = "IN PROGRESS"
 
 [node name="variousDecor" type="Control" parent="." unique_id=1616937153]
 anchors_preset = 0
@@ -413,55 +425,116 @@ position = Vector2(3395.3916, -478.13373)
 scale = Vector2(1.2486622, 1.2738699)
 texture = ExtResource("29_5b78q")
 
+[node name="Label" type="Label" parent="Dock/CargoShip" unique_id=1082244833]
+offset_left = -108.8788
+offset_top = -99.71394
+offset_right = 317.12122
+offset_bottom = -58.713943
+theme_override_font_sizes/font_size = 40
+text = "Packages remaining: XXX"
+
 [node name="CargoShipGold" type="Sprite2D" parent="Dock" unique_id=1450164897]
-position = Vector2(3372.3, -481.14615)
+position = Vector2(3954.665, -1777.9816)
 scale = Vector2(1.2475257, 1.2695591)
 texture = ExtResource("20_fjmgr")
+
+[node name="CargoShipBand" type="Sprite2D" parent="Dock" unique_id=1657589266]
+position = Vector2(3392.814, -474.6195)
+scale = Vector2(1.2180862, 1.2674043)
+texture = ExtResource("21_v8bm8")
 
 [node name="belt" type="Control" parent="Dock" unique_id=880210686]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 812.6026
-offset_top = -412.36316
-offset_right = 1181.0583
-offset_bottom = -325.36316
+offset_left = 776.4868
+offset_top = -273.12366
+offset_right = 1139.054
+offset_bottom = -186.12366
+scale = Vector2(5.157465, 4.446846)
 
 [node name="BeltBase" type="Sprite2D" parent="Dock/belt" unique_id=1348382407]
-position = Vector2(192.73834, 43.50001)
+position = Vector2(191.98552, 62.124683)
+rotation = -0.09599311
 scale = Vector2(0.26312974, 0.3108107)
 texture = ExtResource("21_rlvfq")
 
 [node name="movingBelt" type="AnimatedSprite2D" parent="Dock/belt" unique_id=761196129]
-position = Vector2(191.23663, 47)
+position = Vector2(190.48381, 65.62467)
+rotation = -0.09599311
 scale = Vector2(0.26310354, 0.3043478)
 sprite_frames = SubResource("SpriteFrames_6snss")
-frame_progress = 0.20775774
+frame_progress = 0.6900829
 
 [node name="BeltEnd" type="Sprite2D" parent="Dock/belt" unique_id=2002058149]
 z_index = 5
-position = Vector2(347.4297, 32)
+position = Vector2(342.25208, 36.12918)
+rotation = -0.09599311
 scale = Vector2(0.30039763, 0.28797457)
 texture = ExtResource("25_rkkq2")
 
 [node name="BeltEnd2" type="Sprite2D" parent="Dock/belt" unique_id=2073930406]
 z_index = 5
-position = Vector2(34.042236, 61.00003)
-rotation = -0.15112917
+position = Vector2(35.01301, 91.5273)
+rotation = -0.09599311
 scale = Vector2(0.3012617, 0.28735408)
 skew = 0.03780532
 texture = ExtResource("25_rkkq2")
 flip_h = true
 
 [node name="beltArrow" type="Sprite2D" parent="Dock/belt" unique_id=1497854840]
-position = Vector2(93.11517, 55.00003)
-rotation = 0.1129387
+position = Vector2(99.78706, 80.68853)
+rotation = 0.0034906585
 scale = Vector2(0.16797923, 0.20380448)
 skew = -0.028377533
 texture = ExtResource("26_c83uc")
 
 [node name="beltArrow2" type="Sprite2D" parent="Dock/belt" unique_id=1281252658]
-position = Vector2(255.3158, 40)
-rotation = 0.11293871
+position = Vector2(275.72733, 46.96795)
+rotation = -0.05235988
+scale = Vector2(0.16797934, 0.20380448)
+skew = -0.028377533
+texture = ExtResource("26_c83uc")
+
+[node name="belt2" type="Control" parent="Dock" unique_id=817876632]
+z_index = 20
+layout_mode = 3
+anchors_preset = 0
+offset_left = -830.6602
+offset_top = -74.97511
+offset_right = -468.09308
+offset_bottom = 12.024887
+scale = Vector2(5.157465, 4.446846)
+
+[node name="BeltBase" type="Sprite2D" parent="Dock/belt2" unique_id=178268460]
+position = Vector2(192.73834, 43.50001)
+rotation = 0.099483766
+scale = Vector2(0.26312974, 0.3108107)
+texture = ExtResource("21_rlvfq")
+
+[node name="movingBelt" type="AnimatedSprite2D" parent="Dock/belt2" unique_id=1937392848]
+position = Vector2(191.23663, 47)
+rotation = 0.099483766
+scale = Vector2(0.26310354, 0.3043478)
+sprite_frames = SubResource("SpriteFrames_6snss")
+frame_progress = 0.2560793
+
+[node name="BeltEnd" type="Sprite2D" parent="Dock/belt2" unique_id=1232121663]
+z_index = 5
+position = Vector2(345.6523, 46.608376)
+rotation = 0.099483766
+scale = Vector2(0.25180322, 0.28797457)
+texture = ExtResource("25_rkkq2")
+
+[node name="beltArrow" type="Sprite2D" parent="Dock/belt2" unique_id=1324250393]
+position = Vector2(110.29097, 44.559338)
+rotation = 0.24783675
+scale = Vector2(0.16797923, 0.20380448)
+skew = -0.028377533
+texture = ExtResource("26_c83uc")
+
+[node name="beltArrow2" type="Sprite2D" parent="Dock/belt2" unique_id=267036953]
+position = Vector2(254.71959, 44.559334)
+rotation = 0.19896753
 scale = Vector2(0.16797934, 0.20380448)
 skew = -0.028377533
 texture = ExtResource("26_c83uc")
