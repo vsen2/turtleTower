@@ -14,6 +14,8 @@ Play it in your browser here: [victortheturtle.itch.io/turtletower](https://vict
 - After that, pick a turtle from the menu to give it a job.
 - Finally, buy upgrades for each floor to earn coins faster.
 
+-NOTE: the beach and the sushi bar are for sea turtles found on floor 2
+
 Your progress saves automatically.
 
 ## Turtles
