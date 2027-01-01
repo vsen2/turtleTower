@@ -23,8 +23,12 @@ var hatCoinCost: int = 100
 
 @onready var allHatsScroll: ScrollContainer = $menu/showAllHats/hatBox/ScrollContainer
 @onready var allHatsGrid: GridContainer = $menu/showAllHats/hatBox/ScrollContainer/GridContainer
+@onready var allHatsTitle: Label = $menu/showAllHats/hatBox/allAvailableHats
+
+var _hat_pokedex_queued: bool = false
 
 var floorNumber
+var cpsLabel: Label = null
 
 func _ready() -> void:
 	hatCoin.text = "Hat Coins: %d" % GameManager.hat_coins
@@ -33,8 +37,10 @@ func _ready() -> void:
 	GameManager.coins_spent.connect(spawnSpentCoinsLabel)
 	GameManager.coins_changed.connect(_onCoinsChanged)
 	GameManager.hats_changed.connect(_updateGlobalMultiLabel)
+	GameManager.hats_changed.connect(queueRefreshHatPokedex)
 	_onCoinsChanged(GameManager.turtle_coins)
 	_updateGlobalMultiLabel()
+	_setupCpsLabel()
 	populateAllHatsGrid()
 
 func getFloorByNumber(number: int) -> Node:
@@ -56,6 +62,33 @@ func _onCoinsChanged(new_amount: float) -> void:
 
 func _updateGlobalMultiLabel() -> void:
 	globalMulti.text = "Global Multiplier: %.2fx" % GameManager.getGlobalMultiplier()
+
+func _setupCpsLabel() -> void:
+	if menu == null or globalMulti == null:
+		return
+	cpsLabel = Label.new()
+	cpsLabel.name = "coinsPerSecondLabel"
+	cpsLabel.position = Vector2(globalMulti.position.x + 285.0, globalMulti.position.y)
+	cpsLabel.size = Vector2(165.0, globalMulti.size.y)
+	cpsLabel.scale = globalMulti.scale
+	cpsLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	cpsLabel.add_theme_color_override("font_color", Color.WEB_GREEN)
+	cpsLabel.add_theme_font_size_override("font_size", 28)
+	menu.add_child(cpsLabel)
+	_updateCpsLabel()
+
+	var cps_timer := Timer.new()
+	cps_timer.wait_time = 0.5
+	cps_timer.autostart = true
+	cps_timer.timeout.connect(func() -> void:
+		if menu.visible:
+			_updateCpsLabel()
+	)
+	add_child(cps_timer)
+
+func _updateCpsLabel() -> void:
+	if cpsLabel:
+		cpsLabel.text = "+%s/s" % GameManager.coinCount(GameManager.getCoinsPerSecond())
 	
 
 func spawnSpentCoinsLabel(coins: float) -> void:
@@ -141,9 +174,20 @@ func _onPressedMenu() -> void:
 	menu.visible = not menu.visible
 	if menu.visible:
 		_updateGlobalMultiLabel()
+		_updateCpsLabel()
+
+func queueRefreshHatPokedex() -> void:
+	if _hat_pokedex_queued:
+		return
+	_hat_pokedex_queued = true
+	_doRefreshHatPokedex.call_deferred()
+
+func _doRefreshHatPokedex() -> void:
+	_hat_pokedex_queued = false
+	populateAllHatsGrid()
 
 ## Fills the "All available hats" GridContainer in the exact order of GameManager.hatsCentered.
-# for showing all available hats in the menu
+## Unowned/undiscovered hats appear as dark silhouettes ("???") with a Collected X / Y counter.
 func populateAllHatsGrid() -> void:
 	if allHatsGrid == null or allHatsScroll == null:
 		return
@@ -157,14 +201,21 @@ func populateAllHatsGrid() -> void:
 	for child in allHatsGrid.get_children():
 		allHatsGrid.remove_child(child)
 		child.queue_free()
-	
-	# variables for the hat grid lik seperation distance
+
+	var total_hats: int = GameManager.hatsCentered.size()
+	var collected_count: int = 0
+
+	# variables for the hat grid like separation distance
 	var sep: int = allHatsGrid.get_theme_constant("h_separation")
 	var available: float = allHatsScroll.size.x - 60.0
 	var cell_w: float = floor((available - sep * (allHatsGrid.columns - 1)) / allHatsGrid.columns)
 
-# for each hat in the game manager make a new box fo rit 
-	for hat_id in GameManager.hatsCentered.size():
+	# for each hat in the game manager make a new box for it
+	for hat_id in total_hats:
+		var discovered: bool = GameManager.isHatDiscovered(hat_id)
+		if discovered:
+			collected_count += 1
+
 		var item_container: VBoxContainer = VBoxContainer.new()
 		item_container.alignment = BoxContainer.ALIGNMENT_CENTER
 		item_container.custom_minimum_size = Vector2(cell_w, 0)
@@ -175,26 +226,125 @@ func populateAllHatsGrid() -> void:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.custom_minimum_size = Vector2(cell_w * 0.85, cell_w * 0.85)
 		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		
+		icon.modulate = Color.WHITE if discovered else Color(0.06, 0.06, 0.06, 0.85)
+
 		# setting up the label text saying what each hat is under the hat in the show all hats menu
 		var name_label: Label = Label.new()
-		if hat_id < GameManager.hatNames.size():
-			name_label.text = GameManager.hatNames[hat_id]
+		if discovered:
+			if hat_id < GameManager.hatNames.size():
+				name_label.text = GameManager.hatNames[hat_id]
+			else:
+				name_label.text = GameManager.hatsCentered[hat_id].resource_path.get_file().get_basename().capitalize()
 		else:
-			name_label.text = GameManager.hatsCentered[hat_id].resource_path.get_file().get_basename().capitalize()
+			name_label.text = "???"
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		name_label.custom_minimum_size = Vector2(cell_w, 0)
-		name_label.add_theme_color_override("font_color", Color.BLACK)
+		name_label.add_theme_color_override("font_color", Color.BLACK if discovered else Color(0.35, 0.35, 0.35, 1.0))
 		name_label.add_theme_font_size_override("font_size", 75)
 
 		item_container.add_child(icon)
 		item_container.add_child(name_label)
 		allHatsGrid.add_child(item_container)
 
+	if allHatsTitle:
+		allHatsTitle.text = "Collected: %d / %d" % [collected_count, total_hats]
+
 func onShowHatGridPressed() -> void:
+	GameManager.syncDiscoveredHats()
+	populateAllHatsGrid()
 	$menu/showAllHats/hatBox.visible = true
 	
 func onAddAllHatsPressed() -> void:
 	for i in GameManager.hats.size():
 		GameManager.addHat(i)
+
+## Shows the "Welcome Back!" offline earnings popup when returning after >= 60s away.
+func showWelcomeBackPopup(away_seconds: float, earned: float) -> void:
+	if has_node("WelcomeBackPopup"):
+		return
+
+	var overlay := ColorRect.new()
+	overlay.name = "WelcomeBackPopup"
+	overlay.color = Color(0, 0, 0, 0.45)
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.size = Vector2(720, 1280)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	overlay.z_index = 250
+	add_child(overlay)
+
+	var card := PanelContainer.new()
+	var card_style := StyleBoxFlat.new()
+	card_style.bg_color = Color(0.97, 0.96, 0.92, 1.0)
+	card_style.border_color = Color.BLACK
+	card_style.set_border_width_all(6)
+	card_style.set_corner_radius_all(20)
+	card_style.content_margin_left = 32
+	card_style.content_margin_right = 32
+	card_style.content_margin_top = 28
+	card_style.content_margin_bottom = 28
+	card.add_theme_stylebox_override("panel", card_style)
+	card.custom_minimum_size = Vector2(540, 360)
+	card.position = Vector2(90, 440)
+	overlay.add_child(card)
+
+	var vbox := VBoxContainer.new()
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_theme_constant_override("separation", 18)
+	card.add_child(vbox)
+
+	var title := Label.new()
+	title.text = "Welcome Back!"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Color.BLACK)
+	title.add_theme_font_size_override("font_size", 46)
+	vbox.add_child(title)
+
+	var away_label := Label.new()
+	away_label.text = "While you were away (%s),\nyour turtles earned:" % _formatDuration(away_seconds)
+	away_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	away_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	away_label.add_theme_color_override("font_color", Color(0.2, 0.2, 0.2, 1.0))
+	away_label.add_theme_font_size_override("font_size", 26)
+	vbox.add_child(away_label)
+
+	var coins_label := Label.new()
+	coins_label.text = "+%s coins" % GameManager.coinCount(earned)
+	coins_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	coins_label.add_theme_color_override("font_color", Color.WEB_GREEN)
+	coins_label.add_theme_font_size_override("font_size", 44)
+	vbox.add_child(coins_label)
+
+	var btn := Button.new()
+	btn.text = "Collect!"
+	btn.custom_minimum_size = Vector2(240, 68)
+	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	btn.add_theme_font_size_override("font_size", 32)
+	btn.add_theme_color_override("font_color", Color.BLACK)
+	var btn_style := StyleBoxFlat.new()
+	btn_style.bg_color = Color(0.85, 0.96, 0.82, 1.0)
+	btn_style.border_color = Color.BLACK
+	btn_style.set_border_width_all(4)
+	btn_style.set_corner_radius_all(12)
+	btn.add_theme_stylebox_override("normal", btn_style)
+	var btn_hover := btn_style.duplicate()
+	btn_hover.bg_color = Color(0.72, 0.92, 0.68, 1.0)
+	btn.add_theme_stylebox_override("hover", btn_hover)
+	btn.pressed.connect(func() -> void:
+		GameManager.addCoins(earned, false)
+		if get_parent() and get_parent().has_method("saveGame"):
+			get_parent().saveGame()
+		overlay.queue_free()
+	)
+	vbox.add_child(btn)
+
+func _formatDuration(seconds: float) -> String:
+	var total: int = int(seconds)
+	var hours: int = total / 3600
+	var mins: int = (total % 3600) / 60
+	var secs: int = total % 60
+	if hours > 0:
+		return "%dh %dm" % [hours, mins]
+	elif mins > 0:
+		return "%dm %ds" % [mins, secs]
+	return "%ds" % secs

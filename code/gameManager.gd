@@ -59,6 +59,15 @@ extends Node
 	preload("res://assets/hats/hat-chopstick.png"), #HAT NO. 54 chopstick hat
 	preload("res://assets/hats/hat-fish.png"), #HAT NO. 55 fish hat
 	preload("res://assets/hats/hat-MagicChristmasColor.png"), #HAT NO. 56 magic christmas colored
+	#preload("res://assets/hats/hat-captainHat"), 
+	#preload("res://assets/hats/hat-MagicCaptainHat"),
+	#preload("res://assets/hats/hat-parrot),
+	#preload("res://assets/hats/hat-pirate),
+	#preload("res://assets/hats/hat-paperBoat"),
+	#preload("res://assets/hats/hat-ducky"),
+	#preload("res://assets/hats/hat-lookOut"),
+	#preload("res://assets/hats/hat-bottleBoat"),
+	#preload("res://assets/hats/hat-testHat")
 	]
 
 @export var hatsCentered: Array[Texture2D] = [
@@ -136,8 +145,17 @@ signal hats_changed
 var turtle_coins: float = 1000000000.0
 var hat_coins: int = 0
 var owned_hats: Array[int] = []
+## Unique hat IDs the player has ever collected or worn (for the Hat Pokédex).
+var discovered_hats: Array[int] = []
 ## How many special (magic) hats you've ever got. Goes up in addHat().
 var special_hats: int = 0
+## Rolling earning samples [time_sec, amount] used to estimate coins/sec for offline & seagull rewards.
+var _recent_earnings: Array = []
+var saved_cps: float = 0.0
+var _session_start_time: float = 0.0
+
+func _ready() -> void:
+	_session_start_time = Time.get_ticks_msec() / 1000.0
 ## Hat numbers that count as special: 17 = Magic Christmas, 29 = Magic Steampunk, 36 = Special Big Flower, 51 - specail oni mask 
 const SPECIAL_HAT_IDS: Array[int] = [17, 29, 36, 51]
 
@@ -161,9 +179,35 @@ func coinCount(amount: float) -> String:
 signal coins_changed(new_amount: float)
 signal coins_spent(amount: float)
 		
-func addCoins(amount: float) -> void:
+func addCoins(amount: float, track_cps: bool = true) -> void:
 	turtle_coins += amount
+	if track_cps and amount > 0.0:
+		var now: float = Time.get_ticks_msec() / 1000.0
+		_recent_earnings.append([now, amount])
+		_pruneRecentEarnings(now)
 	coins_changed.emit(turtle_coins)
+
+func _pruneRecentEarnings(now: float) -> void:
+	var cutoff: float = now - 30.0
+	while not _recent_earnings.is_empty() and _recent_earnings[0][0] < cutoff:
+		_recent_earnings.pop_front()
+
+## Estimated coins earned per second over the last 30 seconds (falls back to saved_cps on fresh load).
+func getCoinsPerSecond() -> float:
+	var now: float = Time.get_ticks_msec() / 1000.0
+	_pruneRecentEarnings(now)
+	var elapsed: float = now - _session_start_time
+	if _recent_earnings.is_empty():
+		return saved_cps
+	var total: float = 0.0
+	for entry in _recent_earnings:
+		total += float(entry[1])
+	var window: float = clampf(elapsed, 5.0, 30.0)
+	var live_cps: float = total / window
+	# Blend with saved_cps during the first 10s so saving right after opening keeps a fair rate.
+	if elapsed < 10.0 and saved_cps > 0.0:
+		return maxf(live_cps, saved_cps)
+	return live_cps
 
 func getGlobalMultiplier() -> float:
 	return special_hats*0.10 + 1
@@ -184,15 +228,38 @@ func spendHatCoins(amount: int) -> bool:
 	return false
 	
 
+func discoverHat(hat_id: int) -> void:
+	if hat_id >= 0 and hat_id < hatsCentered.size() and not discovered_hats.has(hat_id):
+		discovered_hats.append(hat_id)
+
+func isHatDiscovered(hat_id: int) -> bool:
+	return discovered_hats.has(hat_id)
+
+func setDiscoveredHats(list: Array) -> void:
+	discovered_hats.clear()
+	for h in list:
+		discoverHat(int(h))
+
+func syncDiscoveredHats() -> void:
+	for hat_id in owned_hats:
+		discoverHat(hat_id)
+	for pen in get_tree().get_nodes_in_group("turtlePens"):
+		for turtle in pen.getPenTurtles():
+			if "random_hat" in turtle and turtle.turtleHat != null and turtle.turtleHat.visible and turtle.turtleHat.texture != null:
+				discoverHat(int(turtle.random_hat))
+
 func addHat(hat_id: int) -> void:
 	owned_hats.append(hat_id)
+	discoverHat(hat_id)
 	recountSpecialHats()
 	hats_changed.emit()
 
 func setOwnedHats(list: Array) -> void:
 	owned_hats.clear()
 	for h in list:
-		owned_hats.append(int(h))  # JSON loads numbers as floats
+		var hid: int = int(h)
+		owned_hats.append(hid)  # JSON loads numbers as floats
+		discoverHat(hid)
 	hats_changed.emit()
 
 func isSpecialHat(hat_id: int) -> bool:

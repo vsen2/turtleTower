@@ -1,6 +1,6 @@
 extends "res://code/workstationCode/workstation.gd"
 
-
+@onready var theTipsyTurtle: Sprite2D = $TheTipsyTurtle
 @onready var cargo: Sprite2D = $CargoShipBand
 @onready var cargoGold: Sprite2D = $CargoShipGold
 @onready var beltAnimated: AnimatedSprite2D = $belt/movingBelt
@@ -42,8 +42,9 @@ func moveBoat(boatType: String) -> void:
 		if cargo.global_position.x > 575:
 			cargo.global_position.x -= boatSpeed
 	print("testing coding")
-	if boatType == "tiny boat the tipsy tur":
-		pass 
+	if boatType == "tiny boat the tipsy turtle":
+		if theTipsyTurtle.global_position.x > 575:
+			theTipsyTurtle
 
 
 

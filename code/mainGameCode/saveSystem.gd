@@ -14,6 +14,7 @@ func saveGame() -> void:
 	if not _save_loaded:
 		return
 	GameManager.recountSpecialHats()  # make sure the saved number is up to date
+	GameManager.syncDiscoveredHats()
 	print("saved game")
 	var allTurtlesData: Dictionary = {}
 	var penData: Dictionary = {}
@@ -36,6 +37,9 @@ func saveGame() -> void:
 		"hat_coins": GameManager.hat_coins,
 		"special_hats": GameManager.special_hats,
 		"owned_hats": GameManager.owned_hats,
+		"discovered_hats": GameManager.discovered_hats,
+		"last_saved_time": Time.get_unix_time_from_system(),
+		"last_cps": GameManager.getCoinsPerSecond(),
 		"pens": penData,
 		"tower": main.tower.getSaveData(),
 		"floors": floors_data,
@@ -74,6 +78,8 @@ func loadGame(data: Dictionary) -> void:
 		GameManager.hat_coins = int(data["hat_coins"])
 	GameManager.special_hats = int(data.get("special_hats", 0))
 
+	GameManager.setDiscoveredHats(data.get("discovered_hats", []))
+	GameManager.saved_cps = float(data.get("last_cps", 0.0))
 	GameManager.setOwnedHats(data.get("owned_hats", []))
 
 	# Restore each floor's own slice, then clear its spot staffing so the
@@ -117,11 +123,31 @@ func loadGame(data: Dictionary) -> void:
 		pen.updateLabels()
 
 	GameManager.recountSpecialHats()  # all hats and turtles are loaded now
+	GameManager.syncDiscoveredHats()
 	_save_loaded = true
+
+	# Calculate offline earnings if the player was away for at least 60 seconds.
+	if data.has("last_saved_time"):
+		var away_seconds: float = Time.get_unix_time_from_system() - float(data["last_saved_time"])
+		if away_seconds >= 60.0:
+			var capped_seconds: float = minf(away_seconds, 28800.0)  # cap at 8 hours
+			var rate: float = GameManager.saved_cps
+			if rate <= 0.0:
+				var working_turtles: int = 0
+				for floor_node in main.getFloors():
+					for spot in floor_node.getSpots():
+						if spot.hasWorker:
+							working_turtles += 1
+				rate = float(working_turtles) * 1.5
+			var offline_earned: float = rate * capped_seconds * 0.5
+			if offline_earned >= 1.0 and main and main.ui and main.ui.has_method("showWelcomeBackPopup"):
+				main.ui.showWelcomeBackPopup.call_deferred(away_seconds, offline_earned)
 
 ## Wipes the save and restarts the scene.
 func clearData() -> void:
 	#sets the owned hats to a empty string
+	GameManager.discovered_hats.clear()
+	GameManager.saved_cps = 0.0
 	GameManager.setOwnedHats([])
 	# sets hat coins to 0
 	GameManager.hat_coins = 0

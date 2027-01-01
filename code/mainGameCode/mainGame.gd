@@ -14,6 +14,7 @@ const TurtleMenus = preload("res://code/turtleMenus.gd")
 const FloorNavigator = preload("res://code/mainGameCode/floorNavigator.gd")
 const Tower = preload("res://code/tower.gd")
 const PlanningDocument = preload("res://comingSoon.gd")
+const BonusEvents = preload("res://code/mainGameCode/bonusEvents.gd")
 
 ## Preset loadout: a NEW game starts with every floor in the old order (no progress).
 ## Turn off to start with only the turtle pen, and pick each floor with the + buttons.
@@ -67,6 +68,11 @@ func _ready() -> void:
 	# Loads the save AND builds every spot's unlock/add buttons (via updateUiState).
 	saveSystem.loadGame(saveData)
 	GameManager.hats_changed.connect(saveGame)
+
+	# Occasional clickable bonus events (placeholder seagull) flying across the screen.
+	var bonus_events := BonusEvents.new()
+	bonus_events.name = "BonusEvents"
+	ui.add_child(bonus_events)
 
 	# Autosave every 5 seconds so earned coins aren't lost.
 	var autosave := Timer.new()

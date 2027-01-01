@@ -80,4 +80,4 @@ func spawnCode() -> void:
 func spawnCodeLabel(text: String, color: Color, offsetY: float) -> void:
 	var amount: float = get_parent().amountEarned * get_parent().getEarningsMultiplier()
 	GameManager.addCoins(amount)
-	GameManager.spawnFloatingLabel(self, text + GameManager.coinCount(amount), global_position + Vector2(-130, offsetY), Color.WEB_GREEN, 15, "code", true)
+	GameManager.spawnFloatingLabel(self, text + GameManager.coinCount(amount), global_position + Vector2(-130, offsetY), Color.WEB_GREEN, 15, "code")

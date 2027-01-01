@@ -73,4 +73,4 @@ func spawnCoinLabel(amount: float) -> void:
 	var text: String = ("+%s JACKPOT" if jackpot else "+%s coins") % GameManager.coinCount(amount)
 	# Added to the parent so the label stays put when the cart moves away.
 	GameManager.spawnFloatingLabel(get_parent(), text, global_position + Vector2(40, -80),
-		Color.WEB_GREEN, 25, "", true, 25.0, 0.8, 0.8)
+		Color.WEB_GREEN, 25, "", false, 25.0, 0.8, 0.8)

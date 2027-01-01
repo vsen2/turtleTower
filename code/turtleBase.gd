@@ -100,6 +100,7 @@ func setHat(hat_id: int, from_inventory: bool) -> void:
 	if icon_hat:
 		icon_hat.texture = hats[hat_id]
 		icon_hat.visible = true
+	GameManager.discoverHat(hat_id)
 	GameManager.recountSpecialHats()  # hat changed, so recount the magic ones
 	get_tree().call_group("floors", "updateHatMultiplierLabel")
 

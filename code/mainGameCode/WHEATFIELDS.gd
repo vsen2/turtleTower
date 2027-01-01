@@ -107,7 +107,7 @@ func spawnProcessedWheat() -> void:
 	# pay the player
 	var earned: float = amountEarned * getEarningsMultiplier()
 	GameManager.addCoins(earned)
-	GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), global_position + Vector2(200, 1100), Color.WEB_GREEN, 25, "", true)
+	GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), global_position + Vector2(200, 1100), Color.WEB_GREEN, 25)
 	
 func onUpgradesWheatfieldPressed() -> void:
 	wheatUI.visible = not wheatUI.visible

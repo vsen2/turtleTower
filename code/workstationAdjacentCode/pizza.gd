@@ -65,11 +65,11 @@ func _process(delta: float) -> void:
 			var floor_mult: float = floor_node.getEarningsMultiplier() if floor_node and floor_node.has_method("getEarningsMultiplier") else 1.0
 			var earned: float = amountEarned * floor_mult
 			GameManager.addCoins(earned)
-			GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), get_parent().global_position + Vector2(-100,-70), Color.WEB_GREEN, 25, "", true)
+			GameManager.spawnFloatingLabel(self, "+$%s" % GameManager.coinCount(earned), get_parent().global_position + Vector2(-100,-70), Color.WEB_GREEN, 25)
 			if tips > 0:
 				var tip_earned: float = earned * (tips / 100.0)
 				GameManager.addCoins(tip_earned)
-				GameManager.spawnFloatingLabel(self, "+$%s tips" % GameManager.coinCount(tip_earned), get_parent().global_position + Vector2(-100,-50), Color.WEB_GREEN, 25, "", true)
+				GameManager.spawnFloatingLabel(self, "+$%s tips" % GameManager.coinCount(tip_earned), get_parent().global_position + Vector2(-100,-50), Color.WEB_GREEN, 25)
 			madeMoney = true
 		elif global_position.x < 180:
 			if not baking:

@@ -148,7 +148,7 @@ func onWorkerHit() -> void:
 		if rareSeed:
 			earned *= 40
 		GameManager.addCoins(earned)
-		GameManager.spawnFloatingLabel(self, "+SOLD $%s" % GameManager.coinCount(earned), global_position + Vector2(0, -150), Color.WEB_GREEN, 25, "", true)
+		GameManager.spawnFloatingLabel(self, "+SOLD $%s" % GameManager.coinCount(earned), global_position + Vector2(0, -150), Color.WEB_GREEN, 25)
 		level = 0
 		refreshVis()
 	# next hit after selling: plant a new seed
