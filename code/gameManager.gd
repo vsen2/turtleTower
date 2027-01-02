@@ -59,15 +59,15 @@ extends Node
 	preload("res://assets/hats/hat-chopstick.png"), #HAT NO. 54 chopstick hat
 	preload("res://assets/hats/hat-fish.png"), #HAT NO. 55 fish hat
 	preload("res://assets/hats/hat-MagicChristmasColor.png"), #HAT NO. 56 magic christmas colored
-	#preload("res://assets/hats/hat-captainHat"), 
-	#preload("res://assets/hats/hat-MagicCaptainHat"),
-	#preload("res://assets/hats/hat-parrot),
-	#preload("res://assets/hats/hat-pirate),
-	#preload("res://assets/hats/hat-paperBoat"),
-	#preload("res://assets/hats/hat-ducky"),
-	#preload("res://assets/hats/hat-lookOut"),
-	#preload("res://assets/hats/hat-bottleBoat"),
-	#preload("res://assets/hats/hat-testHat")
+	preload("res://assets/hats/hat-CaptainHat.png"), #HAT NO. 57 Captain Hat
+	preload("res://assets/hats/hat-MagicCaptainHat.png"), #HAT NO. 58 Magic Captain Hat
+	preload("res://assets/hats/hat-Parrot.png"), #HAT NO. 59 Parrot
+	preload("res://assets/hats/hat-Pirate.png"), #HAT NO. 60 Pirate
+	preload("res://assets/hats/hat-PaperBoat.png"), #HAT NO. 61 Origami Boat
+	preload("res://assets/hats/hat-Ducky.png"), #HAT NO. 62 Ducky
+	preload("res://assets/hats/hat-LookOut.png"), #HAT NO. 63 Look out
+	preload("res://assets/hats/hat-BottleShip.png"), #HAT NO. 64 ship in a bottle
+	preload("res://assets/hats/hat-TestHat.png"), #HAT NO. 65 testing
 	]
 
 @export var hatsCentered: Array[Texture2D] = [
@@ -127,7 +127,16 @@ extends Node
 	preload("res://assets/hats/hatCentered-salmonNigiri.png"),
 	preload("res://assets/hats/hatCentered-chopstick.png"),
 	preload("res://assets/hats/hatCentered-fish.png"),
-	preload("res://assets/hats/hatCentered-MagicChristmasColor.png")
+	preload("res://assets/hats/hatCentered-MagicChristmasColor.png"),
+	preload("res://assets/hats/hatCentered-CaptainHat.png"), 
+	preload("res://assets/hats/hatCentered-MagicCaptainHat.png"),
+	preload("res://assets/hats/hatCentered-Parrot.png"),
+	preload("res://assets/hats/hatCentered-Pirate.png"),
+	preload("res://assets/hats/hatCentered-PaperBoat.png"),
+	preload("res://assets/hats/hatCentered-Ducky.png"),
+	preload("res://assets/hats/hatCentered-LookOut.png"),
+	preload("res://assets/hats/hatCentered-BottleShip.png"),
+	preload("res://assets/hats/hatCentered-TestHat.png")
 	]
 	
 @export var hatNames: Array[String] = [
@@ -137,7 +146,8 @@ extends Node
 	"Steampunk Hat", "Special Steampunk Hat", "Joystick hat", "Pixel hat", "VR headset", "Cherry Hat", "Sprinkle Cone", "Big Flower Hat", 
 	"Special Big Flower Hat", "Flower Pot Hat", "Bee Hat", "Safety Goggles", "Hard Hat", "Mining Hat", "Straw Hat", "Tie", "Cone Straw Hat",
 	"Sun Hat", "Pizza Hat", "Tomato Sauce Hat", "Beach Ball Hat", "Umbrella Hat", "Gas Mask", "Oni Mask", "Special Oni Mask", "Salmon Nigiri Hat",
-	"Chopstick Hat", "Fish Hat", "Special Christmas Color"
+	"Chopstick Hat", "Fish Hat", "Special Christmas Color", "Captain Hat", "Special Captain Hat", "Parrot", "Pirate", "Paper Boat", "Rubber Ducky",
+	"Look Out Tower", "Ship in a Bottle", "Testing Hat" 
 	]
 		
 signal hats_changed
@@ -267,6 +277,28 @@ func isSpecialHat(hat_id: int) -> bool:
 		return false
 	var path: String = hats[hat_id].resource_path
 	return "Magic" in path or "Special" in path
+
+## Returns true for hats that should never be rolled randomly (like the testing hat).
+func isNonRandomHat(hat_id: int) -> bool:
+	if hat_id < 0 or hat_id >= hats.size():
+		return true
+	var tex: Texture2D = hats[hat_id]
+	if tex != null and "TestHat" in tex.resource_path:
+		return true
+	if hat_id < hatNames.size() and "test" in hatNames[hat_id].to_lower():
+		return true
+	return false
+
+## Picks a random hat ID, excluding any non-random hats (like the testing hat).
+func getRandomHatId(max_count: int = -1) -> int:
+	var limit: int = hats.size() if max_count < 0 else mini(max_count, hats.size())
+	var pool: Array[int] = []
+	for i in limit:
+		if not isNonRandomHat(i):
+			pool.append(i)
+	if pool.is_empty():
+		return 0
+	return pool.pick_random()
 
 ## Counts every magic hat: the ones in your hat inventory
 ## plus the ones turtles are wearing in every pen.

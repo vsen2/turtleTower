@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://td26ohfawdaw"]
+
+[ext_resource type="Texture2D" uid="uid://i5uun4vcwx0u" path="res://assets/harbour/package1.png" id="1_4f863"]
+
+[node name="package" type="Node2D" unique_id=362192995]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=159990144]
+position = Vector2(-3.8146973e-06, 1.0000019)
+scale = Vector2(0.16228077, 0.1535327)
+texture = ExtResource("1_4f863")

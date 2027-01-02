@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 		if spinner.rotation_degrees > 355 and GameManager.spendHatCoins(hatCost):
 			spinner.rotation_degrees = 0
 			prizeBall.visible = true
-			prizeNo = randi_range(0, numHats - 1)
+			prizeNo = GameManager.getRandomHatId(hatsCentered.size())
 			# makes the invisible 
 			$HatMachinePrizeBall/HatPrize.texture = hatsCentered[prizeNo]			
 			prize = true

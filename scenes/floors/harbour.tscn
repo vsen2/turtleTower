@@ -463,7 +463,7 @@ position = Vector2(190.48381, 65.62467)
 rotation = -0.09599311
 scale = Vector2(0.26310354, 0.3043478)
 sprite_frames = SubResource("SpriteFrames_6snss")
-frame_progress = 0.6900829
+frame_progress = 0.39235863
 
 [node name="BeltEnd" type="Sprite2D" parent="Dock/belt" unique_id=2002058149]
 z_index = 5

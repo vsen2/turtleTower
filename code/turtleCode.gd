@@ -11,8 +11,9 @@ func _ready() -> void:
 	super()
 	if hats.size() > 0:
 		if random_hat < 0 or random_hat >= hats.size():
-			random_hat = randi_range(-10, hats.size() - 1)
-		if random_hat > 0:
+			var roll: int = randi_range(-10, hats.size() - 1)
+			random_hat = GameManager.getRandomHatId() if roll > 0 else -1
+		if random_hat >= 0:
 			turtleHat.texture = hats[random_hat]
 			turtleHat.visible = true
 	else:

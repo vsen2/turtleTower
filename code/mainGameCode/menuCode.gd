@@ -29,6 +29,7 @@ var _hat_pokedex_queued: bool = false
 
 var floorNumber
 var cpsLabel: Label = null
+var cornerCpsLabel: Label = null
 
 func _ready() -> void:
 	hatCoin.text = "Hat Coins: %d" % GameManager.hat_coins
@@ -64,31 +65,46 @@ func _updateGlobalMultiLabel() -> void:
 	globalMulti.text = "Global Multiplier: %.2fx" % GameManager.getGlobalMultiplier()
 
 func _setupCpsLabel() -> void:
-	if menu == null or globalMulti == null:
-		return
-	cpsLabel = Label.new()
-	cpsLabel.name = "coinsPerSecondLabel"
-	cpsLabel.position = Vector2(globalMulti.position.x + 285.0, globalMulti.position.y)
-	cpsLabel.size = Vector2(165.0, globalMulti.size.y)
-	cpsLabel.scale = globalMulti.scale
-	cpsLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	cpsLabel.add_theme_color_override("font_color", Color.WEB_GREEN)
-	cpsLabel.add_theme_font_size_override("font_size", 28)
-	menu.add_child(cpsLabel)
+	if menu != null and globalMulti != null:
+		cpsLabel = Label.new()
+		cpsLabel.name = "coinsPerSecondLabel"
+		cpsLabel.position = Vector2(globalMulti.position.x + 285.0, globalMulti.position.y)
+		cpsLabel.size = Vector2(165.0, globalMulti.size.y)
+		cpsLabel.scale = globalMulti.scale
+		cpsLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		cpsLabel.add_theme_color_override("font_color", Color.WEB_GREEN)
+		cpsLabel.add_theme_font_size_override("font_size", 28)
+		menu.add_child(cpsLabel)
+
+	# Bottom-right corner label sitting right next to each floor's HatMultiplierLabel (x = 585..705, y = 1235).
+	cornerCpsLabel = Label.new()
+	cornerCpsLabel.name = "cornerCoinsPerSecondLabel"
+	cornerCpsLabel.position = Vector2(360, 1235)
+	cornerCpsLabel.size = Vector2(220, 35)
+	cornerCpsLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	cornerCpsLabel.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	cornerCpsLabel.z_index = 25
+	cornerCpsLabel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cornerCpsLabel.add_theme_color_override("font_color", Color.WEB_GREEN)
+	cornerCpsLabel.add_theme_color_override("font_outline_color", Color.WHITE)
+	cornerCpsLabel.add_theme_constant_override("outline_size", 3)
+	cornerCpsLabel.add_theme_font_size_override("font_size", 24)
+	add_child(cornerCpsLabel)
+
 	_updateCpsLabel()
 
 	var cps_timer := Timer.new()
 	cps_timer.wait_time = 0.5
 	cps_timer.autostart = true
-	cps_timer.timeout.connect(func() -> void:
-		if menu.visible:
-			_updateCpsLabel()
-	)
+	cps_timer.timeout.connect(_updateCpsLabel)
 	add_child(cps_timer)
 
 func _updateCpsLabel() -> void:
-	if cpsLabel:
-		cpsLabel.text = "+%s/s" % GameManager.coinCount(GameManager.getCoinsPerSecond())
+	var text: String = "+%s/s" % GameManager.coinCount(GameManager.getCoinsPerSecond())
+	if cpsLabel and menu and menu.visible:
+		cpsLabel.text = text
+	if cornerCpsLabel:
+		cornerCpsLabel.text = text
 	
 
 func spawnSpentCoinsLabel(coins: float) -> void:
